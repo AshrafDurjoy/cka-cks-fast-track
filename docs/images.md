@@ -13,7 +13,7 @@ Regenerate the list: `tools/check-arm64.sh --list`.
 | ghcr.io/ggml-org/llama.cpp:server-b6000 | ai-infra/llamacpp | not checked | Confirm the CPU server tag has arm64 |
 | golang:1.24.4 | cks/supply-chain | not checked | |
 | hashicorp/http-echo:1.0.0 | cka/networking | not checked | |
-| kindest/node:v1.34.0 | labs/versions.env | not checked | kind publishes multi-arch node images |
+| kindest/node:v1.37.0 | labs/versions.env | not checked | Tag existence not checked; kind publishes multi-arch node images |
 | kubesec/kubesec:v2.14.2 | cks/supply-chain | not checked | Possible amd64 only: run the binary instead if so |
 | nginx:1.27.3 | most scenarios | not checked | |
 | nginxinc/nginx-unprivileged:1.27.3 | security/pod-security | not checked | |

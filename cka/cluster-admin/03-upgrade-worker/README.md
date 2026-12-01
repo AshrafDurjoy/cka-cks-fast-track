@@ -16,13 +16,13 @@ cka/cluster-admin/03-upgrade-worker/setup.sh
 ```bash
 kubectl --context kubeadm-lab drain k8s-w1 --ignore-daemonsets --delete-emptydir-data
 labs/kubeadm/ssh.sh k8s-w1 -- bash
-sed -i 's#/v1.33/deb/#/v1.34/deb/#' /etc/apt/sources.list.d/kubernetes.list
-curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.34/deb/Release.key | gpg --dearmor --yes -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+sed -i 's#/v1.36/deb/#/v1.37/deb/#' /etc/apt/sources.list.d/kubernetes.list
+curl -fsSL https://pkgs.k8s.io/core:/stable:/v1.37/deb/Release.key | gpg --dearmor --yes -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
 apt-get update
 apt-mark unhold kubeadm kubelet kubectl
-apt-get install -y kubeadm=1.34.x-y.y
+apt-get install -y kubeadm=1.37.x-y.y
 kubeadm upgrade node
-apt-get install -y kubelet=1.34.x-y.y kubectl=1.34.x-y.y
+apt-get install -y kubelet=1.37.x-y.y kubectl=1.37.x-y.y
 apt-mark hold kubeadm kubelet kubectl
 systemctl daemon-reload && systemctl restart kubelet
 exit
