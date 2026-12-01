@@ -45,7 +45,7 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B12 | Security lesson for Project 1: IRSA, Pod Security restricted, image scan in CI (reference `cks/`) | M11 | 20 | Lesson plus CI step | written |
 | B13 | `ai-infra/llamacpp/`: llama.cpp server on kind, weights volume, Ingress, HPA, `tools/python/bench.py` run sheet, capacity maths lesson | M12 | 22 | Manifests parsed, lesson written | written |
 | B14 | `gpu/`: optional GPU session 1 runbook (budget first, one GPU node, device plugin, vLLM, bench, destroy) and GPU scheduling concepts note for when it is skipped | M13 | 23 | Runbook with cost and teardown steps | written |
-| B15 | Project 2 sandbox proof: deny-test script per guardrail in `terraform/modules/ai-guardrails` | M14 | 24 | Script and expected AccessDenied list | todo |
+| B15 | Project 2 sandbox proof: deny-test script per guardrail in `terraform/modules/ai-guardrails` | M14 | 24 | Script and expected AccessDenied list | written |
 | B16 | `distsys/`: Raft, replication, failure modes, how etcd uses Raft, with a small runnable Python model and tests | M15 | 25 | Tests compile | todo |
 | B17 | Linux and networking depth lesson: processes, memory, `strace`, `tcpdump`, conntrack, trace one request through a kind node | M04, M26 | 25 | Lesson with commands | todo |
 | B18 | `tools/go/`: Go taster, Kubernetes API CLI that lists pods and GPU allocation, with tests | M16 | 26 | `go vet` not run, files written | todo |
@@ -74,4 +74,5 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B12: security (Pod Security restricted, IRSA with terraform test, Trivy CI template) | ab62fef |
 | 2026-12-01 | Enterprise patterns: public sources per lesson and a work-only checklist | 57c8fc0 |
 | 2026-12-01 | B13: llama.cpp serving, download Job, GPU overlay, bench run sheet, capacity maths | 845a853 |
-| 2026-12-01 | B14: GPU session 1 runbook, vLLM manifest with tests, concepts note, spend log | see git log |
+| 2026-12-01 | B14: GPU session 1 runbook, vLLM manifest with tests, concepts note, spend log | c2a0d60 |
+| 2026-12-01 | B15: guardrail sandbox proof (deny-tests.sh, bats classifier tests, expected results) | see git log |
