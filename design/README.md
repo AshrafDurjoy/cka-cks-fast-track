@@ -24,6 +24,7 @@ Status: not run. Plan day 27 (3 designs, 40 minutes each, spoken and recorded). 
 | `18-service-discovery-dns.md` | DNS for 20 clusters and on-premises |
 | `19-cost-chargeback.md` | Spend per team across accounts, clusters and GPUs |
 | `20-paging-incidents.md` | Alert routing, escalation, incident records |
+| `21-serving-sizing.md` | 70B model at 150 ms TTFT and 40 tokens/s (with `tools/python/sizing.py`) |
 
 The 40-minute shape, every time:
 1. Requirements and what is out of scope (5 minutes).
