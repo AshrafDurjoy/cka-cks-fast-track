@@ -50,7 +50,7 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B17 | Linux and networking depth lesson: processes, memory, `strace`, `tcpdump`, conntrack, trace one request through a kind node | M04, M26 | 25 | Lesson with commands | written |
 | B18 | `tools/go/`: Go taster, Kubernetes API CLI that lists pods and GPU allocation, with tests | M16 | 26 | `go vet` not run, files written | written |
 | B19 | `docs/interview-questions.md`: 30 questions with "listen for" lines, at least 8 on serving and GPU; `design/` 3 system designs with a 40-minute script each | M17 | 27, 28 | 30 questions, 3 designs | written |
-| B20 | CKS remaining domains (cluster-hardening, system-hardening, supply-chain, runtime) and the missing READMEs for `cks/cluster-setup/03`, `04`. Low priority: CKS is deferred until 5 ads name it | phase 1+ | none | To convention | todo |
+| B20 | CKS remaining domains (cluster-hardening, system-hardening, supply-chain, runtime) and the missing READMEs for `cks/cluster-setup/03`, `04`. Low priority: CKS is deferred until 5 ads name it | phase 1+ | none | To convention | written |
 | B21 | Phase 1 modules M19-M23 materials (GPU scheduling, Kueue, vLLM at scale, GPU cost) | M19-M23 | after day 30 | One folder each | todo |
 | B22 | Add a "Sources" section to every lesson README citing the public sources in `docs/enterprise-patterns.md` that it borrows from (open each source first; mark unopened ones not checked). Never employer material | all | all | Every lesson README has Sources | todo |
 
@@ -79,4 +79,5 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B16: distsys Raft model with tests, quorum and failure modes lesson | 6e4253d |
 | 2026-12-01 | B17: linux lesson (request trace, signals, OOM) with worksheet | eeecd24 |
 | 2026-12-01 | B18: Go taster kgpu (pure functions with tests, client-go CLI) | d4d663f |
-| 2026-12-01 | B19: 30 interview questions, 3 system designs | see git log |
+| 2026-12-01 | B19: 30 interview questions, 3 system designs | 7940e60 |
+| 2026-12-01 | B20: CKS cluster-setup READMEs 03-04, first scenario in cluster-hardening, system-hardening, supply-chain, runtime | see git log |
