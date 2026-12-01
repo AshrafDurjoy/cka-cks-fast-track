@@ -169,4 +169,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B61: engine upgrade drill, compat checker, canary gate, Argo Rollout, CPU drill, runbook, six-level map (parts 6d07c05, 869aeb0) | 493e623 |
 | 2026-12-01 | B62: Kueue TAS lab, placement checker, MultiKueue manager and worker, six-level map (part 302329b) | 9f3ddbc |
 | 2026-12-01 | B63: GPU buying mix, commit calculator, memo, usage join, design 22, six-level map (parts b5367e3, 7db84a7) | ad67043 |
-| 2026-12-01 | B65: LWS and DisaggregatedSet lab, group availability model, six-level map (part a647c6d) | see git log |
+| 2026-12-01 | B65: LWS and DisaggregatedSet lab, group availability model, six-level map (part a647c6d) | 7d588a8 |
