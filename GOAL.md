@@ -2,7 +2,9 @@
 
 ## One line
 
-Become a highly paid UK AI infrastructure engineer, whatever the title. AI infrastructure is the target and the theme of every project. The skills come from what 20 real UK ads ask for, not from what sounds exciting. I learn from working solutions, then prove it by rebuilding cold.
+Land a £500k total-pay offer as a Staff AI infrastructure engineer in the UK, via a Senior AI infra role first. AI and GPU infrastructure is the target and the theme of every module. The skills come from what real UK ads ask for. I learn from working solutions, then prove it by rebuilding cold.
+
+Full path, phases, gates and every module (each with a GPU angle): `docs/roadmap.md`.
 
 ## The evidence (20 live UK ads, read in full, 2026-12-01)
 
@@ -47,6 +49,7 @@ Learn, in this order, the skills the ads ask for most:
 6. Networking and Linux internals.
 7. Go.
 8. Model serving and its capacity numbers (KV cache, batching, quantisation, memory sizing).
+9. GPU infrastructure, threaded through all of the above: GPU scheduling (device plugin, GPU Operator, time-slicing, MIG), GPU metrics and cost, then distributed training and inference at scale. GPU and training infra appear in 5 of the 10 lab and GPU-company ads, which are the £500k employers.
 
 ## The two moves
 
