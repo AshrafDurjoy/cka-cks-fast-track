@@ -1,0 +1,59 @@
+# Molecule verify: the tests for the role. Written before the role tasks. Status: not run.
+# Checks files the role must leave, so it works in a container where sysctls and modules cannot be applied.
+- name: Verify k8s_node
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Read the sysctl file
+      ansible.builtin.slurp:
+        src: /etc/sysctl.d/99-kubernetes.conf
+      register: sysctl_file
+
+    - name: Sysctls for pod networking are set
+      ansible.builtin.assert:
+        that:
+          - "'net.ipv4.ip_forward = 1' in (sysctl_file.content | b64decode)"
+          - "'net.bridge.bridge-nf-call-iptables = 1' in (sysctl_file.content | b64decode)"
+
+    - name: Read the modules file
+      ansible.builtin.slurp:
+        src: /etc/modules-load.d/kubernetes.conf
+      register: modules_file
+
+    - name: overlay and br_netfilter load at boot
+      ansible.builtin.assert:
+        that:
+          - "'overlay' in (modules_file.content | b64decode)"
+          - "'br_netfilter' in (modules_file.content | b64decode)"
+
+    - name: Read the containerd config
+      ansible.builtin.slurp:
+        src: /etc/containerd/config.toml
+      register: containerd_cfg
+
+    - name: containerd uses the systemd cgroup driver, like the kubelet
+      ansible.builtin.assert:
+        that:
+          - "'SystemdCgroup = true' in (containerd_cfg.content | b64decode)"
+
+    - name: Read the Kubernetes apt source
+      ansible.builtin.slurp:
+        src: /etc/apt/sources.list.d/kubernetes.list
+      register: apt_source
+
+    - name: The repo is pinned to one minor version
+      ansible.builtin.assert:
+        that:
+          - "'/v1.36/deb/' in (apt_source.content | b64decode)"
+
+    - name: kubeadm, kubelet and kubectl are on hold
+      ansible.builtin.command: apt-mark showhold
+      register: held
+      changed_when: false
+
+    - name: Holds are in place
+      ansible.builtin.assert:
+        that:
+          - "'kubeadm' in held.stdout"
+          - "'kubelet' in held.stdout"
+          - "'kubectl' in held.stdout"
