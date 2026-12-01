@@ -1,0 +1,59 @@
+# Build backlog
+
+The single work queue for building this repo. It connects the goal, roadmap, plan, research and conventions. The build loop takes the first `todo` item, builds it, sets it to `written`, and commits. A human sets `run YYYY-MM-DD` after running it on the personal Mac.
+
+## Sources of truth (in order, higher wins)
+
+1. `GOAL.md`: goal, phases, gates, learning order.
+2. `docs/roadmap.md`: modules M01-M33 and gates.
+3. `docs/30-day-plan.md`: day-by-day holiday plan. Every item below names the plan day that needs it.
+4. `docs/employers.md`: real employers by track.
+5. `docs/research/*`, `docs/ad-count-2026-12.md`: evidence. Read only.
+6. `docs/conventions.md`: how every file is written (scenario layout, script rules, labels).
+
+Older docs (`plan.md`, `study-plan.md`, `uk-market.md`, `frontier-labs-london.md`, `ai-infra-track.md`) lose to the files above. Do not rewrite items 1-3 without asking Ashraf.
+
+## Rules for every item
+
+- Nothing is installed or run on the build laptop. Every file says `Status: not run`.
+- Tests first: `verify.sh` before `solution.sh`; unittest or bats before tool code.
+- Allowed checks on the build laptop: `shellcheck`, `python3 -m py_compile`, `terraform fmt -check`, YAML parse. Nothing that needs a cluster, network or install.
+- Facts from opened official sources get `verified YYYY-MM-DD <source>`. Anything else is `not checked` or `snippet only`.
+- Pay only where an ad printed it.
+- No em dashes, no emojis, no employer material, no secrets.
+- Commit with `git -c user.name="AshrafDurjoy" -c user.email="AshrafDurjoy@users.noreply.github.com" commit -- <paths>`. Check `git status` first. Do not push.
+
+## Queue (in order)
+
+Order follows the 30-day plan: what is needed earliest comes first.
+
+| # | Item | Roadmap | Plan day | Done when | Status |
+| --- | --- | --- | --- | --- | --- |
+| B01 | Rework `cka/troubleshooting/08`-`15` to the convention (setup, verify, solution, reset, README sections, `kc` helper, namespaces `cka-ts-NN`) | M03 | 3, 4, 6 | `tests/scenarios.bats` structure checks would pass for them | todo |
+| B02 | Add `cka/troubleshooting/06` and `07` to close the numbering gap (pod crash from a bad command; image pull failure) | M03 | 2 | Same | todo |
+| B03 | `cka/workloads/` scenarios 01-06: rollout and rollback, probes, requests and limits, HPA, ConfigMap and Secret, node affinity and taints | M07 | 2, 6 | 6 scenarios to convention | todo |
+| B04 | `cka/storage/` scenarios 01-04: StorageClass and dynamic provisioning, access modes, reclaim policy, PVC Pending | M07 | 6 | 4 scenarios to convention | todo |
+| B05 | `observability/`: kube-prometheus-stack install script with pinned chart version, one PrometheusRule, alert fire-and-fix lesson, GPU metric names note (DCGM, not checked) | M05 | 5 | README, scripts, rule YAML parsed | todo |
+| B06 | `cka/cluster-admin/` scenarios on the kubeadm lab: etcd backup and restore, control-plane upgrade, worker upgrade, certificate expiry check, RBAC user via CSR | M06 | 8-11 | 5 scenarios, `Lab: kubeadm` | todo |
+| B07 | `cka/cluster-admin/` Helm, Kustomize, CRD and operator scenarios | M06 | 10 | 3 scenarios | todo |
+| B08 | CKA mock set: one own 2-hour timed set built from existing scenario folders, with a scoring sheet | M07 | 12-15 | `cka/mock/README.md`, runner list | todo |
+| B09 | `coding/`: Python practice set for days 1-30, pattern by pattern, each with a worked solution, a cold variant and unittest tests | M02, M19 | daily | 30 problems, tests compile | todo |
+| B10 | `gitops/`: GitHub Actions Terraform plan and apply workflow (OIDC, no stored keys), ArgoCD app-of-apps, one rollback lesson | M09 | 18 | Workflow and manifests parsed | todo |
+| B11 | `observability/` SLO, runbook template, incident write-up template, Argo Rollouts canary with an analysis that rolls back | M10 | 19 | Same | todo |
+| B12 | Security lesson for Project 1: IRSA, Pod Security restricted, image scan in CI (reference `cks/`) | M11 | 20 | Lesson plus CI step | todo |
+| B13 | `ai-infra/llamacpp/`: llama.cpp server on kind, weights volume, Ingress, HPA, `tools/python/bench.py` run sheet, capacity maths lesson | M12 | 22 | Manifests parsed, lesson written | todo |
+| B14 | `gpu/`: optional GPU session 1 runbook (budget first, one GPU node, device plugin, vLLM, bench, destroy) and GPU scheduling concepts note for when it is skipped | M13 | 23 | Runbook with cost and teardown steps | todo |
+| B15 | Project 2 sandbox proof: deny-test script per guardrail in `terraform/modules/ai-guardrails` | M14 | 24 | Script and expected AccessDenied list | todo |
+| B16 | `distsys/`: Raft, replication, failure modes, how etcd uses Raft, with a small runnable Python model and tests | M15 | 25 | Tests compile | todo |
+| B17 | Linux and networking depth lesson: processes, memory, `strace`, `tcpdump`, conntrack, trace one request through a kind node | M04, M26 | 25 | Lesson with commands | todo |
+| B18 | `tools/go/`: Go taster, Kubernetes API CLI that lists pods and GPU allocation, with tests | M16 | 26 | `go vet` not run, files written | todo |
+| B19 | `docs/interview-questions.md`: 30 questions with "listen for" lines, at least 8 on serving and GPU; `design/` 3 system designs with a 40-minute script each | M17 | 27, 28 | 30 questions, 3 designs | todo |
+| B20 | CKS remaining domains (cluster-hardening, system-hardening, supply-chain, runtime) and the missing READMEs for `cks/cluster-setup/03`, `04`. Low priority: CKS is deferred until 5 ads name it | phase 1+ | none | To convention | todo |
+| B21 | Phase 1 modules M19-M23 materials (GPU scheduling, Kueue, vLLM at scale, GPU cost) | M19-M23 | after day 30 | One folder each | todo |
+
+## Done log
+
+| Date | Item | Commit |
+| --- | --- | --- |
+| 2026-12-01 | `tools/python` tools with tests (M02 part) | 610cf8c |
+| 2026-12-01 | Plan scenario references, module status, verified CKA facts | b3063b0 |
