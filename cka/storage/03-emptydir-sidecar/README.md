@@ -57,3 +57,7 @@ Variant: move the log-shipper into `initContainers` with `restartPolicy: Always`
 ## Cloud Foundation tie-back
 
 This is the CloudWatch agent or Fluent Bit sidecar pattern: the app writes locally, a separate process ships it. In a landing zone the shipper sends to a central log archive account, and the sidecar is where you enforce that every workload logs, without touching app code.
+
+## Sources
+
+- Kubernetes docs pages on StorageClasses, Persistent Volumes, Volumes and StatefulSets (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

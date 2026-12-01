@@ -62,3 +62,7 @@ Variant: restore into `/var/lib/etcd-restore-2` the second time, and get the cer
 ## Cloud Foundation tie-back
 
 This is the disaster-recovery runbook you would write for any state store: scheduled snapshots, stored off the host (on EKS AWS runs etcd for you, so the equivalent is Velero backups to S3 in a backup account with object lock), and a restore that is practised, timed and written down. An untested backup is a hope, not a control.
+
+## Sources
+
+- Kubernetes docs pages on kubeadm upgrade, etcd operations, certificates, CSR, Helm and Kustomize (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

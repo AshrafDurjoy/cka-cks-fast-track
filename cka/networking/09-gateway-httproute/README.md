@@ -123,3 +123,7 @@ Break variants: set the route hostname to `other.acme.local` and read the `Accep
 ## Cloud Foundation tie-back
 
 Gateway API encodes the ownership model you already run in a landing zone. GatewayClass is the platform-provided load balancer product (like the network account owning the shared ALB pattern), Gateway is the listener the network or platform team controls (ports, certificates, which accounts may attach), and HTTPRoute is the listener rule an application team adds. `allowedRoutes` is the Kubernetes version of a RAM share or a VPC Lattice service network association policy: you decide which tenants may attach routes, rather than letting every team edit one shared Ingress. That split also fits Terraform ownership: the Gateway in the platform repo, routes in each workload repo, with no shared file both teams must edit.
+
+## Sources
+
+- Kubernetes docs pages on Services, EndpointSlices, NetworkPolicy, Ingress, Gateway API and DNS (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

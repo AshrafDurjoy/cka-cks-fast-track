@@ -91,3 +91,7 @@ Break variant: put the block inside the `.:53 { }` braces instead of after them,
 ## Cloud Foundation tie-back
 
 This is a Route 53 Resolver forwarding rule. In a hub-and-spoke landing zone you create outbound resolver endpoints in the network account, a forwarding rule for `corp.acme.internal` pointing at on-premises DNS, and share the rule with every spoke account through RAM so VPCs reach it across the Transit Gateway. The CoreDNS server block is that rule, the `forward` IP is the target IP list, and the cluster-wide ConfigMap is the shared rule association. The risks match as well: one bad edit breaks name resolution for every workload, so changes go through review, rollout is watched, and you keep a known-good copy for rollback (here `reset.sh`, in AWS the previous Terraform state).
+
+## Sources
+
+- Kubernetes docs pages on Services, EndpointSlices, NetworkPolicy, Ingress, Gateway API and DNS (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

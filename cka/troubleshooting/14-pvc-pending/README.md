@@ -58,3 +58,7 @@ Variant: ask for `ReadWriteMany` on the `standard` class and read why it fails, 
 ## Cloud Foundation tie-back
 
 On EKS the class maps to EBS through the EBS CSI driver. A missing driver add-on, or an IRSA role without the EBS permissions, gives the same Pending. A landing-zone guardrail that requires encrypted volumes shows up here too: a class without encryption may be denied by policy, and the PVC stays Pending with an access-denied event.
+
+## Sources
+
+- Kubernetes docs task pages "Debug Pods", "Debug Services", "Troubleshooting Clusters" (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

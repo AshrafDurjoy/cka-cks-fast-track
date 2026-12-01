@@ -55,3 +55,7 @@ Variant: move the client into another namespace and fix the policy with a `names
 ## Cloud Foundation tie-back
 
 The same trap as a security group rule that references the wrong source security group or a mistyped prefix list: the rule is there, it matches nothing. Default deny plus explicit allows is the same model as an SCP or firewall baseline. Fix the allow, never remove the baseline.
+
+## Sources
+
+- Kubernetes docs task pages "Debug Pods", "Debug Services", "Troubleshooting Clusters" (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

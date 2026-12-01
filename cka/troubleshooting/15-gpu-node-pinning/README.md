@@ -54,3 +54,7 @@ Variant: replace `nodeSelector` with `requiredDuringSchedulingIgnoredDuringExecu
 ## Cloud Foundation tie-back
 
 GPU cost control. A GPU node running ordinary pods is money spent on nothing. In EKS the node group carries the label and taint from Terraform, and a guardrail (the GPU cost-tag rule in `terraform/modules/ai-guardrails`) makes sure the instances are tagged to a cost centre. Same idea as dedicated tenancy: attract the right workload, repel everything else.
+
+## Sources
+
+- Kubernetes docs task pages "Debug Pods", "Debug Services", "Troubleshooting Clusters" (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

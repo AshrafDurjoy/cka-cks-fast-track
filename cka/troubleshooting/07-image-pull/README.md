@@ -54,3 +54,7 @@ Variant: point the image at a private registry name, read the "unauthorized" eve
 ## Cloud Foundation tie-back
 
 On EKS the same three causes map to cloud parts: a bad tag; the node role missing ECR pull permissions; or a private subnet with no route to ECR (no NAT gateway and no ECR VPC endpoints). The last one is a landing-zone design choice: private clusters need the `ecr.api`, `ecr.dkr` and S3 gateway endpoints (endpoint names not checked).
+
+## Sources
+
+- Kubernetes docs task pages "Debug Pods", "Debug Services", "Troubleshooting Clusters" (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

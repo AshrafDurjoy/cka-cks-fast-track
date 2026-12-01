@@ -100,3 +100,7 @@ Target: under 3 minutes from a blank editor.
 This is the pod level version of the IMDS controls you already enforce at account level: require IMDSv2 (`HttpTokens=required`) and set the hop limit to 1 (`HttpPutResponseHopLimit=1`) in launch templates, with an SCP that denies `ec2:RunInstances` when `ec2:MetadataHttpTokens` is not `required`. With hop limit 1 the IMDSv2 token response cannot cross the extra hop into a pod's network namespace, so pods cannot get a token. The NetworkPolicy adds a second layer that also covers IMDSv1 and nodes you do not control.
 
 On EKS the end state is: pods get AWS credentials only through IRSA or EKS Pod Identity (see `system-hardening/08`), never from the node role, and the node role keeps only what the kubelet and CNI need. Put this policy in the namespace vending baseline next to `default-deny-all`, the same way the account baseline ships the IMDS launch template defaults.
+
+## Sources
+
+- Kubernetes docs security pages, CIS Kubernetes Benchmark, `aquasecurity/kube-bench` README (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

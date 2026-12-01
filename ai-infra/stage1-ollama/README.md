@@ -33,3 +33,7 @@ Measure and record (do not guess):
 
 Next (stage 2): HPA on CPU, RBAC for who may deploy, Pod Security `restricted`, Ingress.
 Check first: the image `ollama/ollama` and the model name `qwen2.5:0.5b` are from memory.
+
+## Sources
+
+- Ollama documentation (model library and Docker image): not opened this cycle, not checked. Superseded by `ai-infra/llamacpp` as the main serving lesson.

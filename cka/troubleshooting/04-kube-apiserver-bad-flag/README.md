@@ -87,3 +87,7 @@ This is a control-plane outage with no API to debug through, the same shape as l
 - Kubernetes break-glass is node access plus `crictl` and `/var/log/pods`. AWS break-glass is a root or emergency IAM user in the management account with hardware MFA, documented and tested. Both need a runbook written before the incident.
 - The pattern "the logs live somewhere the failed thing does not control" is why CloudTrail goes to a separate log archive account. Same reason the kubelet keeps `/var/log/pods` on disk.
 - Flag changes to the API server are config changes to a shared control plane. In a landing zone they go through the same review as an SCP change: pull request, plan, sandbox first.
+
+## Sources
+
+- Kubernetes docs task pages "Debug Pods", "Debug Services", "Troubleshooting Clusters" (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

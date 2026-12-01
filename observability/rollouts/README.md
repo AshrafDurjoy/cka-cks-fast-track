@@ -42,3 +42,7 @@ Interview points: a canary limits blast radius; the analysis makes rollback auto
 ## Cloud Foundation tie-back
 
 Same idea as CodeDeploy canary or linear deployments with CloudWatch alarms as the rollback trigger, or a phased landing-zone change rolled to one OU before all of them, with a health signal deciding whether to continue.
+
+## Sources
+
+- `argoproj/argo-rollouts` docs and examples (canary steps, AnalysisTemplate with Prometheus), per `docs/enterprise-patterns.md`: not opened this cycle, not checked.

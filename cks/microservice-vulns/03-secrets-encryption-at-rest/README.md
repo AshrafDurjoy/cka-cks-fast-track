@@ -103,3 +103,7 @@ Target: under 10 minutes. Common breakage to practise recovering from: forget th
 ## Cloud Foundation tie-back
 
 This is the Kubernetes version of KMS customer managed keys on EBS and S3. In a landing zone you enforce encryption with an SCP that denies `ec2:CreateVolume` without encryption or `s3:PutObject` without the CMK, and you turn on EBS default encryption per account in the vending baseline. On EKS the equivalent is the cluster `encryptionConfig` with a KMS key ARN (the `kms` v2 provider under the hood), which a Terraform module should set by default. The `replace` step is the same lesson as enabling S3 default encryption: it only applies to new writes, so old objects need a batch copy. Key rotation (`key2` first, then rewrite, then drop `key1`) matches KMS rotation thinking. Encrypting etcd protects backups the same way encrypted EBS snapshots do when shared across accounts.
+
+## Sources
+
+- Kubernetes docs "Pod Security Standards", "Encrypting Confidential Data at Rest", "Secrets" and multi-tenancy pages (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

@@ -57,3 +57,7 @@ Variant: run the upgrade without `-f values-prod.yaml` and see replicas fall bac
 ## Cloud Foundation tie-back
 
 Helm values files per environment are the same idea as Terraform tfvars per environment: one module, many configurations, and the risk of an upgrade silently dropping a setting. Pin chart versions the way you pin module versions, and review the rendered output (`helm template`) the way you review a `terraform plan`.
+
+## Sources
+
+- Kubernetes docs pages on kubeadm upgrade, etcd operations, certificates, CSR, Helm and Kustomize (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

@@ -57,3 +57,7 @@ Variant: fix it the second way, with a ConfigMap mounted at `/config`, and check
 ## Cloud Foundation tie-back
 
 Like an EC2 instance whose user data script fails on a missing file from S3, so the service never starts and the Auto Scaling group keeps replacing it. Read the first failure in the boot log, not the last line.
+
+## Sources
+
+- Kubernetes docs task pages "Debug Pods", "Debug Services", "Troubleshooting Clusters" (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

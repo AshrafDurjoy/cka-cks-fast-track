@@ -52,3 +52,7 @@ Variant: fix it from the other side instead, renaming the container port to `htt
 ## Cloud Foundation tie-back
 
 Like a security group rule that references a prefix list or a named port mapping that was renamed: the rule exists, it just points at nothing. Names make change safer, but only if everyone uses the same name. That is a naming-standard problem as much as a technical one.
+
+## Sources
+
+- Kubernetes docs task pages "Debug Pods", "Debug Services", "Troubleshooting Clusters" (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

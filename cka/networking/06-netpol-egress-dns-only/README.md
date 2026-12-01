@@ -97,3 +97,7 @@ Now write the policy without the DNS rule first, observe exit code 6 for both Se
 ## Cloud Foundation tie-back
 
 This is the egress design you do for workload VPCs: deny by default at the security group and Network Firewall layer, then allow the Route 53 Resolver (VPC+2 or inbound resolver endpoints) and the one dependency the workload needs, such as a PrivateLink endpoint for an internal API. Teams who lock down egress and forget the resolver see the same symptom here, every name fails. The AND versus OR selector trap is the Kubernetes version of an overly broad security group rule referencing a whole shared services CIDR instead of the resolver endpoint ENIs. And "use the pod port, not the Service port" mirrors "the security group on the target must allow the target port, not the listener port".
+
+## Sources
+
+- Kubernetes docs pages on Services, EndpointSlices, NetworkPolicy, Ingress, Gateway API and DNS (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

@@ -78,3 +78,7 @@ Variant: write the YAML from memory with a memory metric added, and a `behavior.
 ## Cloud Foundation tie-back
 
 Same idea as a target-tracking scaling policy on an Auto Scaling group: pick one metric, set the target, set min and max as cost and safety rails. For model serving the CPU metric is usually wrong; queue depth or in-flight requests through KEDA is the GPU-era equivalent (roadmap M22).
+
+## Sources
+
+- Kubernetes docs pages on Deployments, probes, resource management, HPA, ConfigMaps and Secrets, affinity (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

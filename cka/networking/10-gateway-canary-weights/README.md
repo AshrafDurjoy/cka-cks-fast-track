@@ -89,3 +89,7 @@ Redo with `kubectl edit httproute app` instead of patch, against the stopwatch. 
 ## Cloud Foundation tie-back
 
 This is an ALB forward action with weighted target groups, or Route 53 weighted records, which is how you do blue/green for shared platform services such as a new version of an internal artifact proxy. The same discipline applies: shift a small weight, watch error rate and latency in CloudWatch or Prometheus, then promote. In a pipeline the weight is a Terraform variable or a GitOps value, so promotion is a reviewed pull request and rollback is a revert, not a console click. Keep the old target alive at weight 0 until the change window closes, just as you keep the old Transit Gateway route table association until traffic has drained.
+
+## Sources
+
+- Kubernetes docs pages on Services, EndpointSlices, NetworkPolicy, Ingress, Gateway API and DNS (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

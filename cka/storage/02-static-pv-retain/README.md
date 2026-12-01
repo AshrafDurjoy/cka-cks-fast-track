@@ -53,3 +53,7 @@ Variant: create `logs2` without `storageClassName: ""` and watch it bind to a br
 ## Cloud Foundation tie-back
 
 This is the "restore a retained EBS volume or snapshot into a new workload" runbook. `Retain` plus a backup policy is how you meet a data retention rule; clearing `claimRef` is the controlled hand-over step. Write it in the runbook with an owner and a data-wipe decision, the same way you would for re-attaching a volume to a different account's instance.
+
+## Sources
+
+- Kubernetes docs pages on StorageClasses, Persistent Volumes, Volumes and StatefulSets (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

@@ -62,3 +62,7 @@ Variant: add a PodDisruptionBudget with `minAvailable: 2` for the web Deployment
 ## Cloud Foundation tie-back
 
 This is a rolling node-group upgrade: drain respecting disruption budgets, replace or upgrade, return to service, one batch at a time. A PodDisruptionBudget is the workload owner's statement of how much disruption the platform may cause, much like a maintenance window agreed per account.
+
+## Sources
+
+- Kubernetes docs pages on kubeadm upgrade, etcd operations, certificates, CSR, Helm and Kustomize (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

@@ -73,3 +73,7 @@ Variant: replace liveness with a `startupProbe` plus a liveness probe, and expla
 ## Cloud Foundation tie-back
 
 Readiness is a target group health check (in or out of rotation). Liveness is an Auto Scaling group health check that replaces the instance. Mixing them up in either world causes the same outage: healthy capacity removed because of a slow dependency.
+
+## Sources
+
+- Kubernetes docs pages on Deployments, probes, resource management, HPA, ConfigMaps and Secrets, affinity (kubernetes.io, allowed in the exam): not opened this cycle, not checked.
