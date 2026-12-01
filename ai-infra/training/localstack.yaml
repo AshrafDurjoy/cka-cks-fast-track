@@ -1,0 +1,40 @@
+# LocalStack community edition as a free S3 for checkpoint uploads. Status: not run.
+# Image tag and arm64 build not checked; add it to docs/images.md after tools/check-arm64.sh.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: localstack
+  namespace: ai-train-01
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: localstack
+  template:
+    metadata:
+      labels:
+        app: localstack
+    spec:
+      containers:
+        - name: localstack
+          image: localstack/localstack:4.0.3
+          env:
+            - name: SERVICES
+              value: s3
+          ports:
+            - containerPort: 4566
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {memory: 1Gi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: localstack
+  namespace: ai-train-01
+spec:
+  selector:
+    app: localstack
+  ports:
+    - port: 4566
+      targetPort: 4566
