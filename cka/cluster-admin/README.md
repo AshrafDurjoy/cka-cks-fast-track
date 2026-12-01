@@ -17,4 +17,4 @@ Status: not run. Layout and rules: `docs/conventions.md`.
 
 Upgrades cannot be undone with kubeadm. Scenarios 02 and 03 reset by rebuilding the lab (`CONFIRM_REBUILD=1`), about 15 minutes.
 
-`labs/versions.env` pins the upgrade drill to v1.33 then v1.34. The exam is based on v1.37 (verified 2026-12-01). Bump both values once kind node images and pkgs.k8s.io repos exist for the newer minors (not checked).
+`labs/versions.env` pins the upgrade drill to v1.36 then v1.37, matching the exam's v1.37 (verified 2026-12-01). Kind node images and pkgs.k8s.io repos for these minors are not checked; if missing, drop both by one.

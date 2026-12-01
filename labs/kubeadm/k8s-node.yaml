@@ -26,7 +26,7 @@ portForwards:
   - guestPortRange: [1, 65535]
     ignore: true
 param:
-  KUBEADM_MINOR: "1.33"
+  KUBEADM_MINOR: "1.36"
 provision:
   - mode: system
     script: |

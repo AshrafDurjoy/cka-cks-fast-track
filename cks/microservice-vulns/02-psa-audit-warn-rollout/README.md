@@ -26,9 +26,9 @@ $K label --dry-run=server --overwrite ns $NS pod-security.kubernetes.io/enforce=
 
 # 2. Staged labels
 $K label ns $NS --overwrite \
-  pod-security.kubernetes.io/enforce=baseline  pod-security.kubernetes.io/enforce-version=v1.34 \
-  pod-security.kubernetes.io/audit=restricted  pod-security.kubernetes.io/audit-version=v1.34 \
-  pod-security.kubernetes.io/warn=restricted   pod-security.kubernetes.io/warn-version=v1.34
+  pod-security.kubernetes.io/enforce=baseline  pod-security.kubernetes.io/enforce-version=v1.37 \
+  pod-security.kubernetes.io/audit=restricted  pod-security.kubernetes.io/audit-version=v1.37 \
+  pod-security.kubernetes.io/warn=restricted   pod-security.kubernetes.io/warn-version=v1.37
 
 # 3. Fix legacy-agent (full manifest in solution.sh), then
 $K -n $NS rollout status deploy/legacy-agent
