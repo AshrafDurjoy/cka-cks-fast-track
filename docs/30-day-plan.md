@@ -1,93 +1,104 @@
-# 30-day holiday plan: enterprise AI infrastructure job
+# 30-day holiday plan: market-ready for a higher-paying infrastructure role
 
-9 hours a day. Built from the 20-ad count in `docs/ad-count-2026-12.md`.
-Goal by day 30: CKA passed, 2 portfolio projects running, CV rewritten in the ads' words, 10 applications sent.
+About 7 hours a day, 6 days a week. Goal evidence: `GOAL.md`. Real employers: `docs/employers.md`. Every command is "not run" until I run it on the personal Mac.
 
-## Why this order
+Month-end targets:
+1. CKA sat (passed, or booked with mocks over the line).
+2. Projects 1, 2 and 3 on GitHub, with measured numbers.
+3. 12 applications sent: 6 Track E, 4 Track N, 2 Track T. Logged in `docs/applications.md`.
+4. 5 recruiter conversations booked or done.
+5. 30 interview questions answered out loud, 3 system designs spoken.
 
-| Skill | Ads (of 20) | Days spent |
+## Why this order (ad counts of 20, `docs/ad-count-2026-12.md`)
+
+| Skill | Ads | Where in the month |
 | --- | --- | --- |
-| Python | 14 | Every day, 2 hours |
-| Kubernetes | 13 | Days 1-14 heavy, then daily use |
-| Observability | 12 | Days 5, 16-17 |
-| Distributed systems | 11 | 1 hour a day, days 15-28 |
-| Networking | 10 | Days 4, 24 |
-| Terraform, CI/CD | 9 | Days 15-16, 19 |
-| Go | 8 | Days 22-23 |
-| On-call / SRE | 7 | Days 17-18 |
-| Model serving | 6 | Days 20-21 |
+| Python | 14 | 2 hours every day |
+| Kubernetes | 13 | Days 1 to 16 heavy, then daily use |
+| Observability | 12 | Days 5, 19 |
+| Distributed systems | 11 | Days 17 to 28, one recall block in three |
+| Networking, Linux | 10, 6 | Days 4, 25 |
+| Terraform, CI/CD | 9, 9 | Days 17, 18 |
+| Go | 8 | Day 26 (taster only, no enterprise ads ask for it) |
+| On-call, SRE | 7 | Day 19 |
+| Security | 6 | Day 20 |
+| Model serving | 6 | Day 22 |
+| Governance, cost | 5, 4 | Day 24 |
+| GPU | 5 | Day 23, optional |
 
-## The daily shape (9 hours)
+CKA is how I learn Kubernetes, not a hiring signal (named in 1 of 24 ads). CKS is deferred until a recount shows 5 or more ads naming it.
+
+## Daily shape (7 hours)
 
 | Block | Hours | What |
 | --- | --- | --- |
-| 1. Main topic | 3.5 | Run the working solution, read every line, explain it, break it |
-| 2. Python | 2 | One infra tool or 3 timed problems. Tests first |
-| 3. Build | 2.5 | Portfolio work, or scenario drills in weeks 1-2 |
+| 1. Coding | 2 | One infra tool, or 3 timed problems. Tests first |
+| 2. Main topic | 2.5 | Run the working solution, read every line, explain it, break it |
+| 3. Build | 1.5 | Portfolio work, or scenario drills in weeks 1 and 2 |
 | 4. Recall | 1 | Rebuild today's main topic from a blank file, no notes. Log the time |
 
-Rest: day 7, 14 (after the exam), 21 and 28 are half days (4 hours, recall and write-up only). Nine hours for 30 days straight is a burnout risk, and the recall works better with rest.
+Days 7, 14, 21 and 28 are half days (3 hours: recall, write-up, applications). If a day runs over, cut build time, never coding or recall.
 
-## Week 1: Kubernetes core (CKA part 1)
+## Week 1: Kubernetes core, market scan
 
-| Day | Main topic | Python | Build | Done when |
+| Day | Main topic | Coding | Build | Done when |
 | --- | --- | --- | --- | --- |
-| 1 | Lab setup: `make bootstrap`, `make lab-up`, `make verify`, `make selftest`. Exam aliases. Check exam facts on CNCF pages. Book the CKA for day 14 | Setup: venv, pytest, ruff | Fix any scenario that fails selftest | Lab passes, exam booked |
-| 2 | Pods, Deployments, rollouts, probes, requests and limits | Files, JSON, YAML, CLI with argparse | Scenarios 01, 03, 04, 09 | Each under 6 min |
-| 3 | Services, DNS, Ingress | `subprocess` and HTTP calls | Scenarios 02, 08, 11, 12 | Same |
-| 4 | NetworkPolicy, CNI, how a packet moves pod to pod | Parse `kubectl get -o json` | Scenarios 06, 13. Install Calico if 06 fails | Same |
-| 5 | Observability: kube-prometheus-stack on kind, one alert. GPU metric names from DCGM exporter (utilisation, memory, XID errors) and an idle-GPU alert rule | Script that queries the Prometheus API | Alert fires, then fixed | Alert screenshot in repo |
-| 6 | Config, Secrets, storage, scheduling, taints. GPU scheduling concepts: device plugin, extended resources, why GPUs are whole numbers | Kubernetes Python client: list unhealthy pods, and GPU requests vs capacity per node | Scenarios 05, 14, 15 | Same |
+| 1 | Lab: `make bootstrap`, `make lab-up`, `make verify`, `make selftest`. Exam aliases. Check exam facts on the Linux Foundation page and write them in `docs/tracker.md`. Pull ITJobsWatch medians for Kubernetes, Python, Go, GPU and Terraform | Setup: venv, pytest, ruff | Fix any scenario that fails selftest | Lab passes, medians recorded |
+| 2 | Pods, Deployments, rollouts, probes, requests and limits | Files, JSON, YAML, argparse | Scenarios 01, 03, 04, 09 | Each under 6 minutes |
+| 3 | Services, DNS, Ingress. Message 10 recruiters (Track E, N, T) for a short call | `subprocess` and HTTP calls | Scenarios 02, 08, 11, 12 | Same, recruiter list sent |
+| 4 | NetworkPolicy, CNI, Linux networking: how a packet moves pod to pod, iptables, conntrack | Parse `kubectl get -o json` | Scenarios 06, 13 | Same |
+| 5 | Observability: kube-prometheus-stack on kind, one alert | Script that queries the Prometheus API | Alert fires, then fixed | Screenshot in repo |
+| 6 | Config, Secrets, storage, scheduling, taints, tolerations | Kubernetes Python client: unhealthy pods | Scenarios 05, 14, 15 | Same |
 | 7 | Half day: all 15 scenarios cold, timed | | | Times in tracker |
 
-## Week 2: Cluster admin, then the exam (CKA part 2)
+## Week 2: Cluster admin, CKA, first applications
 
-| Day | Main topic | Python | Build | Done when |
+| Day | Main topic | Coding | Build | Done when |
 | --- | --- | --- | --- | --- |
-| 8 | kubeadm lab on 2 VMs (Multipass or Lima): install a cluster | Tool: report nodes and pod restarts | Write scenarios 16-17 | Cluster up |
-| 9 | etcd backup and restore, static pods | Same tool, add tests | Restore twice, timed | Under 10 min |
-| 10 | kubeadm upgrade: control plane, then worker | Retry and timeout handling | Scenarios 18-20 | Upgrade done twice |
-| 11 | RBAC, service accounts, certificates, kubeconfig | Timed problems | Scenario 10, plus 3 RBAC tasks | Same |
-| 12 | Mock exam 1 (2 hours), review every miss | Timed problems | Redo every missed task | Score written |
-| 13 | Mock exam 2, weak areas only | Light | Weak-area drills | Score over pass mark |
-| 14 | **Sit the CKA.** Half day after | | | Result |
+| 8 | kubeadm lab on 2 VMs (Lima or Multipass) | Tool: report nodes and restarts | Cluster up | Cluster up |
+| 9 | etcd backup and restore, static pods | Same tool, add tests | Restore twice | Under 10 minutes |
+| 10 | kubeadm upgrade: control plane, then worker | Retry and timeout handling | Upgrade twice | Done twice |
+| 11 | RBAC, service accounts, certificates, kubeconfig. CV v1 in the ads' words. **Application wave 1: 5 sent** (Track E and N) | Timed problems | 3 RBAC tasks | CV v1, 5 sent |
+| 12 | Mock exam 1 (2 hours). Review every miss | Timed problems | Redo every missed task | Score written |
+| 13 | Mock exam 2. Weak areas only | Light | Weak-area drills | Score written |
+| 14 | Half day: recall, rest | | | |
+| 15 | Mock exam 3 or drills, whichever the scores need | Timed problems | | Last two mocks at least 15 points over the pass mark |
+| 16 | **Sit the CKA** if the gate holds, otherwise book day 22 and keep drilling | | | Result |
 
-## Week 3: Enterprise AI platform (Project 1)
+Pass mark and retake terms: from the Linux Foundation page, not checked.
+
+## Week 3: Platform build (Project 1)
 
 Cloud: personal sandbox account, budget alarm applied first, `terraform destroy` every evening.
 
-| Day | Main topic | Python | Build | Done when |
+| Day | Main topic | Coding | Build | Done when |
 | --- | --- | --- | --- | --- |
-| 15 | Terraform EKS: `terraform/eks-lab`, budget first | Tool: tag audit for AWS resources (boto3) | Cluster up, then destroyed | Built and destroyed by code |
-| 16 | CI/CD and GitOps: GitHub Actions plan and apply, ArgoCD | Tests for the tag audit | App deployed from Git | One sync, one rollback |
-| 17 | Observability on EKS: SLOs, alerts, Grafana dashboard | Alert webhook receiver | One alert fires and resolves | Dashboard in repo |
-| 18 | On-call: runbooks, incident write-up, canary with Argo Rollouts | Timed problems | Bad canary rolled back by itself | Runbook written |
-| 19 | Security: IRSA, Pod Security restricted, image scanning in CI | Timed problems | Pipeline blocks a bad image | Same |
-| 20 | Model serving: llama.cpp on kind behind a Service, volume for weights. Make the manifests GPU-ready (`nvidia.com/gpu` limit, toleration, node selector) | Benchmark script (TDD): TTFT, p50, p95, tokens per second | Benchmark table filled | Real numbers |
-| 21 | **GPU session 1** (your spend decision, 2-4 hours): one GPU node on EKS, NVIDIA GPU Operator, vLLM, same benchmark, cost per million tokens. Destroy after. Then serving concepts write-up (KV cache, batching, quantisation, memory sizing) | | GPU vs CPU table | Cost in `docs/gpu-spend.md` |
+| 17 | Terraform EKS: `terraform/eks-lab`, budget first | Tool: tag audit for AWS resources (boto3), tests first | Cluster up, then destroyed | Built and destroyed by code |
+| 18 | CI/CD and GitOps: GitHub Actions plan and apply, ArgoCD | Tests for the tag audit | App deployed from Git | One sync, one rollback |
+| 19 | Observability and on-call on EKS: SLOs, alerts, Grafana, runbook, incident write-up, canary with Argo Rollouts | Alert webhook receiver | Bad canary rolled back | Runbook written |
+| 20 | Security: IRSA, Pod Security restricted, image scan in CI | Timed problems | Pipeline blocks a bad image | Same |
+| 21 | Half day: Project 1 README and diagram, recall | | | Pushed to GitHub |
+| 22 | Model serving: llama.cpp on kind, volume for weights, Ingress, HPA. Capacity maths: KV cache, batching, quantisation, memory sizing. Day 22 is also the fallback CKA date | Benchmark tool (TDD): time to first token, p50, p95, tokens per second | Benchmark table filled | Real numbers |
+| 23 | Optional GPU session 1 (my spend decision, 2 to 4 hours): one GPU node on EKS, GPU device plugin, vLLM, same benchmark, cost per million tokens. Destroy after. If skipped, write the GPU scheduling concepts note instead | | CPU vs GPU table | Cost in `docs/gpu-spend.md` |
 
-Each day of weeks 3-4: 1 hour of distributed systems (replication, consensus, Raft, how etcd uses it, failure modes) instead of the recall block, plus 20 minutes of recall.
+## Week 4: Guardrails, depth, go to market
 
-## Week 4: Close the gaps, then go to market
-
-| Day | Main topic | Python | Build | Done when |
+| Day | Main topic | Coding | Build | Done when |
 | --- | --- | --- | --- | --- |
-| 22 | Go basics: tour, modules, errors, tests | | Go CLI that calls the Kubernetes API | Runs with tests |
-| 23 | Go: client-go, informers, a tiny controller idea | | Extend the CLI | Same |
-| 24 | Linux and networking: processes, memory, `strace`, `tcpdump`, iptables, conntrack | Timed problems | Trace one request through a node | Write-up |
-| 25 | Project 2: AI guardrails in a sandbox, `terraform test` | Timed problems | Each deny proven | AccessDenied logs |
-| 26 | Portfolio write-ups: READMEs, diagrams, measured numbers | | Projects 1-3 polished | Push to GitHub |
-| 27 | CV and LinkedIn in the ads' words: Python, Kubernetes, observability, Terraform, CI/CD, distributed systems, AI platform | | 8 STAR stories with numbers | CV done |
-| 28 | Half day: 30 interview questions out loud | | | Answered without notes |
-| 29 | System design: 3 designs (model serving platform, multi-tenant cluster, observability pipeline) | Timed problems | Spoken, 40 min each | Recorded |
-| 30 | 10 applications. Enterprise and fintech first (Wise, Lloyds, insurers, consultancies), plus 2 stretch roles | | | **10 sent** |
+| 24 | Project 2: AI guardrails in Terraform (regions, models, logging, cost tags, VPC), `terraform test` | Timed problems | Each deny proven in a sandbox | Deny logs captured |
+| 25 | Linux and networking depth: processes, memory, `strace`, `tcpdump`, conntrack. Distributed systems: Raft, replication, failure modes | Timed problems | Trace one request through a node | Write-up |
+| 26 | Go taster: tour, modules, errors, tests | | Go CLI that calls the Kubernetes API | Runs with tests |
+| 27 | System design: 3 designs (model serving platform, multi-tenant cluster, observability pipeline), 40 minutes each, spoken | Timed problems | Recorded | 3 recordings |
+| 28 | Half day: 30 interview questions out loud, no notes | | | Answered |
+| 29 | Write-ups: Projects 1 to 3 READMEs, diagrams, numbers. CV v2 and LinkedIn. 8 STAR stories with numbers | | | Pushed |
+| 30 | **Application wave 2: 7 more sent** (Track E, N, T). Recruiter follow-ups. Set the Phase 1 weekly routine | | | **12 sent** |
 
-## Money (your decision)
+## Money (my decision, prices not checked)
 
-- CKA exam fee. Check the current price on the Linux Foundation site.
-- EKS sandbox, days 15-19. Budget alarm at $50 is set in `terraform/eks-lab`. Destroy every evening.
-- No GPU run this month. Serving runs on the laptop.
+- CKA exam fee, from the Linux Foundation page.
+- EKS sandbox, days 17 to 20: budget alarm first, destroy every evening.
+- GPU session 1 (day 23): optional, 2 to 4 hours, budget alarm first.
 
-## After day 30
+## After day 30 (Phase 1)
 
-Back to about 10 hours a week: interviews, then the CKS, more Go, and move 2 in `GOAL.md`.
+About 10 hours a week: interviews first, then coding to the Phase 2 gate, Go depth, GPU scheduling and Kueue. See `docs/roadmap.md`.

@@ -1,5 +1,7 @@
 # Course plan
 
+> Status: order of work and entry points only. Goal, phases and dates are in `GOAL.md`, `docs/roadmap.md` and `docs/30-day-plan.md`. If this file disagrees with them, they win.
+
 The goal is in `GOAL.md`. This file is the order of work, what each step produces, and where it lives. Every item is `not run` until you run it on your laptop.
 
 ## Order and why

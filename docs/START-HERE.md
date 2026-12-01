@@ -21,7 +21,7 @@ If `make selftest` shows BAD for a scenario, fix the scenario first and note it 
 
 ## Then
 
-1. Read `GOAL.md` (the why) and `docs/study-plan.md` (the week by week plan).
+1. Read `GOAL.md` (the why), `docs/employers.md` (real employers) and `docs/30-day-plan.md` (the day by day plan for the holiday month).
 2. Do the first troubleshooting scenario: `cka/troubleshooting/README.md`.
 3. Open `docs/tracker.md` and fill it in as you go.
 

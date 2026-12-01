@@ -1,5 +1,7 @@
 # Study plan
 
+> Status: superseded for the holiday month by `docs/30-day-plan.md`. This 10-hours-a-week plan applies from month 2 on, after the CKA, with the Phase 1 and 2 modules in `docs/roadmap.md`.
+
 Assumption: about 10 hours a week (5 weekday sessions of 1 hour, 5 hours at the weekend). Change the dates, keep the order. No exam date is set yet.
 
 Each session: see the working fix, explain it, break it, redo it timed. Log times in `docs/tracker.md`.
