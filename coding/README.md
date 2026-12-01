@@ -37,10 +37,30 @@ Tests: `coding/tests/test_basics.py`, `test_algorithms.py`, `test_infra_parsing.
 | 15-21 | graphs, heaps |
 | 22-30 | Every module blanked and rebuilt cold, then the cold variants, timed |
 
+## Phase 1 set: 20 mediums in Python, 8 in Go (roadmap M19, months 2-4)
+
+Runs free on the M1. Same loop as above: read the test, run, explain, blank, rebuild timed, cold variant a week later. Log every timed attempt in `coding/timing-log.md`.
+
+| Module | Problems | Pattern |
+| --- | --- | --- |
+| `dp.py` | coin_change, longest_increasing, word_break | table bottom up |
+| `trees.py` | level_order, right_side_view, kth_smallest | BFS by level, in-order DFS |
+| `backtracking.py` | subsets, permutations, combination_sum | choose, recurse, un-choose |
+| `weighted_graphs.py` | network_delay, components, grid_shortest_path | Dijkstra, union-find, grid BFS |
+| `design.py` | LRUCache, TokenBucket, TimeMap | data structure per operation, injected clock |
+| `strings_medium.py` | longest_palindrome, decode_string, min_window | centres, stack, window with counts |
+| `infra_phase1.py` | percentile_by_route, HashRing | parse then group, consistent hashing |
+
+Tests: `python3 -m unittest coding.tests.test_phase1` (20 tests).
+
+Go set in `coding/go/` (TwoSum, ValidBrackets, LongestUnique, MergeIntervals, TopK, ApplyOrder, NotReady, LRU): `cd coding/go && go test ./...`. Same problems as the Python basics, so the time goes on Go idioms: slices as stacks, `sort.Slice`, maps, `container/list`, table tests.
+
+Order: weeks 1-4 one Python module every 2 days plus one Go problem a day; weeks 5-12 cold variants only, two per session, timed.
+
 ## Gate
 
 Phase 2 gate in `GOAL.md`: 2 medium problems in 45 minutes, four times in a row. This set is the floor, not the ceiling; after day 30, add new problems in the same shape (test first, worked solution with pattern, cost and variant).
 
 ## Sources
 
-- Python standard library docs (`collections`, `heapq`, `ipaddress`): not opened this cycle, not checked. Problem patterns are common interview patterns, written fresh for this repo.
+- Python standard library docs (`collections`, `heapq`, `ipaddress`, `bisect`), Go standard library docs (`sort`, `container/list`, `testing`): not opened this cycle, not checked. Problem patterns are common interview patterns, written fresh for this repo.
