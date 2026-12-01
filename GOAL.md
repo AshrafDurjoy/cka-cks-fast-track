@@ -2,62 +2,82 @@
 
 ## One line
 
-Build a complete, tested, top-down course that takes me from CKA and CKS to a Senior Platform / MLOps job in the UK, with a long-term path to frontier-lab infrastructure roles.
+Use my Cloud Foundation role as the edge. Add Kubernetes and AI platform skills on top, so I become the cloud platform engineer who can run AI workloads safely at enterprise scale. Not an ML, LLM or AI researcher.
 
-## Why
+## The edge I already have
 
-- Pass the CKA, then the CKS.
-- Learn what high-paying UK employers actually hire for, not what is fashionable.
-- Build real LLM serving on Kubernetes, and learn it well enough to defend it in interviews.
+From my Cloud Foundation work: landing zones, Control Tower, account vending, SCPs, Terraform at account scale, networking (Transit Gateway, DNS), CI/CD for infrastructure, security guardrails, cost and observability.
 
-Evidence base: `docs/uk-market.md` and `docs/frontier-labs-london.md`. Both come from search snippets. Replace them with counts from real job ads (see Step 0).
+Most AI engineers do not have this. Regulated firms (banks, insurers) need it before any AI workload can go live.
+
+## The augmentation (what I add)
+
+| Layer | Add | Why it pays |
+| --- | --- | --- |
+| Kubernetes | CKA, then CKS | Proves I can run the platform workloads sit on |
+| AI platform | Serve a model on Kubernetes, GPU scheduling, scaling | I understand what the AI team needs from the platform |
+| AI guardrails | Landing zone controls for AI: SCPs for model services, private endpoints, data boundaries, audit logging | Where my current role gives me a head start (my inference, to verify in job ads) |
+| AI cost control | GPU quotas, budgets, tagging, chargeback | GPUs are expensive. Someone must govern them |
+| Delivery | GitOps (ArgoCD or Flux), Terraform modules, Python tooling | Named in most UK platform ads |
+
+I do not need: model training, research, prompt work, or deep ML maths.
+
+## Target roles (to check against real ads)
+
+1. Senior Cloud Platform / Platform Engineer, enterprise, with AI workloads in scope.
+2. AI / ML Platform Engineer (infrastructure side, not modelling).
+3. Cloud security or governance lead for AI adoption.
+4. Later, optional: infrastructure roles at large AI companies. These are mostly coding-heavy Staff roles, so they are a stretch, not the plan.
 
 ## Method (applies to every lesson)
 
-1. Show a working fix first. Run it on a real cluster.
+1. Show a working fix first. Run it on a real cluster or account.
 2. Explain every field and command: what it does, why it is needed, how to check it.
 3. Break it on purpose. Redo it, timed.
-4. Write the lesson file: scenario, solution, explanation, timed result.
+4. Write the lesson: scenario, solution, explanation, timed result.
+5. Tie it back: where would this show up in my Cloud Foundation work?
 
 ## Steps
 
 | Step | Deliverable | Done when |
 | --- | --- | --- |
-| 0 | Count skills in 10 real UK ads (banks, insurers, fintech, one frontier lab) | Table in `docs/uk-market.md` uses my counts |
-| 1 | Lab: Colima + kind, 3 nodes, one script to rebuild it | `make lab-up` works from scratch |
-| 2 | CKA course, in weight order: troubleshooting, cluster admin, networking, workloads, storage | Each domain has 10+ scenarios, each run and timed |
-| 3 | Terraform on AWS: EKS, VPC, state, modules | A cluster built and destroyed by code |
-| 4 | GitOps: ArgoCD or Flux, app deployed from Git | One app synced, one rollback done |
+| 0 | Count skills in 10 real UK ads: 5 enterprise platform roles that mention AI, 3 AI platform roles, 2 frontier-lab roles | `docs/uk-market.md` uses my counts, and says whether "landing zone plus AI" is really asked for |
+| 1 | Lab: Colima + kind, 3 nodes, one script to rebuild | Lab rebuilds from scratch |
+| 2 | CKA, in weight order: troubleshooting, cluster admin, networking, workloads, storage | 10+ run and timed scenarios per domain |
+| 3 | Terraform: EKS cluster, VPC, remote state, reusable modules | Cluster built and destroyed by code |
+| 4 | GitOps with ArgoCD or Flux | One app synced, one rollback done |
 | 5 | Observability: Prometheus, Grafana, alerts | One alert fires and is fixed |
-| 6 | Python automation for platform tasks | 3 small tools with tests |
-| 7 | CKS course: all six domains | 8+ scenarios per domain, run and timed |
-| 8 | LLM on Kubernetes: stages 1-5 in `docs/ai-infra-track.md` | Model served, scaled, locked down, measured |
-| 9 | Go and a Kubernetes controller | A working operator with tests |
-| 10 | Mock exams | 3 CKA and 3 CKS mocks, each under 2 hours, over the pass mark |
-
-Do not start step 8 stages 4-5 before a cloud budget alarm exists.
+| 6 | CKS, all six domains | 8+ run and timed scenarios per domain |
+| 7 | AI on Kubernetes, platform view: serve a small model, volume for weights, Ingress, HPA, NetworkPolicy, Pod Security | Runs from one command, with measured numbers |
+| 8 | AI guardrails in a landing zone: SCP examples, private endpoints, logging, tagging, GPU budgets | Written as Terraform, tested in a sandbox account |
+| 9 | GPU on a cloud cluster: node pool, taints, device plugin, cost per hour | Run once, torn down, cost recorded. Budget alarm first |
+| 10 | Mock exams | 3 CKA and 3 CKS, each under 2 hours, over the pass mark |
+| 11 | Optional: Python tooling with tests, small Go operator | Only if step 0 shows ads asking for it |
 
 ## Quality rules
 
 - Every command in the repo was run. If not run, mark it "not run".
-- No figure from a paper, blog or search snippet is stated as fact unless I opened the source. Mark the rest "snippet only".
-- Every timed result is a real stopwatch time. No made-up times.
-- Tests before code for any script or Go program (TDD).
-- Exam facts (weights, pass mark, allowed docs, version) are checked against the current CNCF pages before I book.
+- A figure from a paper, blog or search snippet is "snippet only" until I open the source.
+- Timed results are real stopwatch times.
+- Tests before code for any script (TDD).
+- Exam facts (weights, pass mark, version) checked against current CNCF pages before booking.
+- Nothing from L&G systems, accounts or internal docs goes into this personal repo. Use public or invented examples only.
 - No secrets in the repo. Private repo. Personal git identity only.
 
 ## Exit criteria
 
 1. CKA passed. Date: ____
 2. CKS passed. Date: ____
-3. LLM serving project runs from one command, with a README and numbers I measured.
-4. Operator project with tests.
-5. 10 applications sent to Senior Platform / SRE / MLOps roles, with the ad skill counts matched to my CV.
+3. One AI-on-Kubernetes project with a README, one-command run and measured numbers.
+4. One landing-zone-for-AI guardrails module, tested in a sandbox.
+5. CV rewritten around the edge: "enterprise cloud foundation plus Kubernetes plus AI platform".
+6. 10 applications sent, matched to the ad skill counts.
 
 ## Not in scope
 
-- Real money in any trading or spend decision.
-- Courses I will not finish. If a step is not needed for a job ad I counted, cut it.
+- Model training, research, ML theory.
+- Anything that needs real money without my explicit decision.
+- Steps nobody asks for in the ads I counted. Cut them.
 
 ## Progress
 
