@@ -43,7 +43,7 @@ run "regions_come_from_variable" {
   }
 
   assert {
-    condition = jsondecode(output.policy_json).Statement[0].Condition.StringNotEquals["aws:RequestedRegion"] == ["eu-west-2"]
+    condition     = jsondecode(output.policy_json).Statement[0].Condition.StringNotEquals["aws:RequestedRegion"] == ["eu-west-2"]
     error_message = "Region list is not wired to var.allowed_regions."
   }
 }
