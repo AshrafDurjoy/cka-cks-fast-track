@@ -1,0 +1,12 @@
+# Starting state for storage scenario 03. Status: not run.
+# The nginx image symlinks its log files to stdout; mounting a volume over /var/log/nginx replaces those links with real files (not checked).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+spec:
+  containers:
+    - name: app
+      image: nginx:1.27.3
+      ports:
+        - containerPort: 80
