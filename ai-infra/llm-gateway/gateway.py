@@ -3,6 +3,7 @@ fallback, and Prometheus metrics. No HTTP here, so it is fully unit tested. Stat
 The HTTP server with streaming is server.py.
 """
 
+import json
 import time
 from collections import defaultdict
 
@@ -87,7 +88,8 @@ class Gateway:
         self.requests[(team or "unknown", code)] += 1
         return code
 
-    def handle(self, team, body):
+    def precheck(self, team, body):
+        """The checks that run before any backend call; (200, None) when all pass."""
         if not team or team not in self.budgets.limits:
             return self._count(team, 403), {"error": "unknown team"}
         if not valid(body):
@@ -96,6 +98,24 @@ class Gateway:
             return self._count(team, 402), {"error": "token budget used up for this period"}
         if not self.limiter.allow(team):
             return self._count(team, 429), {"error": "rate limited"}
+        return 200, None
+
+    def charge_stream_line(self, team, line):
+        """Server-sent event line; the OpenAI-style final chunk may carry usage."""
+        if not line.startswith(b"data: {"):
+            return
+        try:
+            usage = json.loads(line[6:]).get("usage") or {}
+        except ValueError:
+            return
+        if usage:
+            self.budgets.charge(team, usage)
+            self.tokens[team] += int(usage.get("prompt_tokens", 0)) + int(usage.get("completion_tokens", 0))
+
+    def handle(self, team, body):
+        status, err = self.precheck(team, body)
+        if status != 200:
+            return status, err
         for url in self.router.order():
             self.router.in_flight[url] += 1
             try:
