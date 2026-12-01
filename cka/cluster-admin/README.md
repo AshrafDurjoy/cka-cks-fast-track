@@ -15,6 +15,7 @@ Status: not run. Layout and rules: `docs/conventions.md`.
 | 09 | API Priority and Fairness: isolate a noisy client | kind | 15 |
 | 10 | Drain blocked by PodDisruptionBudgets: find and fix with pdb_check.py | kind | 10 |
 | 11 | Certificate watch: rank expiry from kubeadm and cert-manager with cert_watch.py | kubeadm | 11 |
+| 12 | etcd NOSPACE alarm: read the sizes and print the recovery order with etcd_space.py | kubeadm | 9 |
 
 `etcd-backup-restore.md` is the older command note for scenario 01.
 
