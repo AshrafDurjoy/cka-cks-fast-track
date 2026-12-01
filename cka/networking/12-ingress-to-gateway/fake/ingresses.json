@@ -1,0 +1,199 @@
+{
+ "kind": "List",
+ "items": [
+  {
+   "apiVersion": "networking.k8s.io/v1",
+   "kind": "Ingress",
+   "metadata": {
+    "name": "web",
+    "namespace": "shop",
+    "annotations": {
+     "nginx.ingress.kubernetes.io/ssl-redirect": "true",
+     "nginx.ingress.kubernetes.io/proxy-body-size": "20m"
+    }
+   },
+   "spec": {
+    "ingressClassName": "nginx",
+    "rules": [
+     {
+      "host": "shop.example.com",
+      "http": {
+       "paths": [
+        {
+         "path": "/",
+         "pathType": "Prefix",
+         "backend": {
+          "service": {
+           "name": "web",
+           "port": {
+            "number": 80
+           }
+          }
+         }
+        },
+        {
+         "path": "/api",
+         "pathType": "Prefix",
+         "backend": {
+          "service": {
+           "name": "api",
+           "port": {
+            "number": 8080
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "tls": [
+     {
+      "hosts": [
+       "shop.example.com"
+      ],
+      "secretName": "shop-tls"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "networking.k8s.io/v1",
+   "kind": "Ingress",
+   "metadata": {
+    "name": "docs",
+    "namespace": "shop",
+    "annotations": {
+     "nginx.ingress.kubernetes.io/rewrite-target": "/"
+    }
+   },
+   "spec": {
+    "ingressClassName": "nginx",
+    "rules": [
+     {
+      "host": "docs.example.com",
+      "http": {
+       "paths": [
+        {
+         "path": "/old",
+         "pathType": "Prefix",
+         "backend": {
+          "service": {
+           "name": "docs",
+           "port": {
+            "number": 80
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "networking.k8s.io/v1",
+   "kind": "Ingress",
+   "metadata": {
+    "name": "admin",
+    "namespace": "shop",
+    "annotations": {
+     "nginx.ingress.kubernetes.io/configuration-snippet": "more_set_headers 'X-Frame-Options: DENY';"
+    }
+   },
+   "spec": {
+    "ingressClassName": "nginx",
+    "rules": [
+     {
+      "host": "admin.example.com",
+      "http": {
+       "paths": [
+        {
+         "path": "/",
+         "pathType": "Prefix",
+         "backend": {
+          "service": {
+           "name": "web",
+           "port": {
+            "number": 80
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "networking.k8s.io/v1",
+   "kind": "Ingress",
+   "metadata": {
+    "name": "web-canary",
+    "namespace": "shop",
+    "annotations": {
+     "nginx.ingress.kubernetes.io/canary": "true",
+     "nginx.ingress.kubernetes.io/canary-weight": "10"
+    }
+   },
+   "spec": {
+    "ingressClassName": "nginx",
+    "rules": [
+     {
+      "host": "shop.example.com",
+      "http": {
+       "paths": [
+        {
+         "path": "/",
+         "pathType": "Prefix",
+         "backend": {
+          "service": {
+           "name": "web",
+           "port": {
+            "number": 80
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "networking.k8s.io/v1",
+   "kind": "Ingress",
+   "metadata": {
+    "name": "other",
+    "namespace": "shop"
+   },
+   "spec": {
+    "ingressClassName": "traefik",
+    "rules": [
+     {
+      "host": "shop.example.com",
+      "http": {
+       "paths": [
+        {
+         "path": "/",
+         "pathType": "Prefix",
+         "backend": {
+          "service": {
+           "name": "web",
+           "port": {
+            "number": 80
+           }
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ]
+}
