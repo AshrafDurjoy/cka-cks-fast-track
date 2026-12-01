@@ -2,7 +2,7 @@
 """Lint a GitOps tree for Argo CD hook, sync-wave and self-heal mistakes. Status: unit tested on temporary YAML trees; never run
 against Argo CD.
 
-Reads every .yaml and .yml file under a root, finds Application objects, resolves each app's source.path, and checks the
+Reads every .yaml and .yml file under a root (skipping folders named fake, lab, .git and node_modules), finds Application objects, resolves each app's source.path, and checks the
 manifests in that path:
 - unknown-hook-phase (error): a hook annotation with a value outside the known phases.
 - bad-wave (error): a sync-wave that is not an integer.
@@ -41,8 +41,12 @@ WORKLOADS = {"Deployment", "StatefulSet", "DaemonSet", "ReplicaSet", "Job", "Cro
 MIGRATION = re.compile(r"migrat|schema", re.I)
 
 
+SKIP_DIRS = {"fake", "lab", ".git", "node_modules", "__pycache__"}  # planted-fault fixtures and scratch copies are not real config
+
+
 def _files(root):
-    for d, _, names in os.walk(root):
+    for d, dirs, names in os.walk(root):
+        dirs[:] = [x for x in dirs if x not in SKIP_DIRS]
         for n in sorted(names):
             if n.endswith((".yaml", ".yml")):
                 yield os.path.join(d, n)
