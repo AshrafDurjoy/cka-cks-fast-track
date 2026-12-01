@@ -51,12 +51,16 @@ Learn, in this order, the skills the ads ask for most:
 8. Model serving and its capacity numbers (KV cache, batching, quantisation, memory sizing).
 9. GPU infrastructure, threaded through all of the above: GPU scheduling (device plugin, GPU Operator, time-slicing, MIG), GPU metrics and cost, then distributed training and inference at scale. GPU and training infra appear in 5 of the 10 lab and GPU-company ads, which are the £500k employers.
 
-## The two moves
+## The four phases (details and gates in `docs/roadmap.md`)
 
-| Move | Target | Pay seen | When | Gate |
+| Phase | When | Target | Pay seen | Gate |
 | --- | --- | --- | --- | --- |
-| 1. Cash in | Senior AI or ML platform, MLOps or cloud platform engineer at enterprises, fintech, consultancies, GPU and AI companies | £93-182k in the ads | Holiday month, then interviews | Offer accepted |
-| 2. Climb | Staff infrastructure at frontier labs or trading-firm platform teams | £325-485k in one lab ad | Months 2-18 | Passed onsite |
+| 0 | Holiday month | Market ready for Senior AI infra | | CKA, 4 projects, 10 applications |
+| 1 | Months 2-6 | Senior AI / ML platform or GPU infra role at enterprises, fintech, GPU and AI companies | £93-182k in the ads | Offer, in a job that runs GPU or AI infra daily |
+| 2 | Months 6-18 | Senior or Staff at an AI company, GPU cloud or trading-firm platform team | £180k+ base (snippets) | Band A offer, or Staff-level scope in current role |
+| 3 | Months 18-36 | Staff infrastructure at a frontier lab or top trading firm | £325-485k base in one lab ad, £500k+ total | **£500k offer** |
+
+Most people take 2-4 years to make this climb from a Senior cloud role (my estimate, not a guarantee). The gates show early if it is slipping.
 
 ## How I learn (every lesson)
 
@@ -84,7 +88,7 @@ Day by day: `docs/30-day-plan.md`.
 | --- | --- | --- |
 | 1 | Kubernetes core, 15 scenarios, Prometheus alert. Python daily | 15 scenarios timed |
 | 2 | kubeadm, etcd, upgrade, RBAC, 2 mocks | **CKA on day 14** |
-| 3 | Terraform EKS, GitHub Actions, ArgoCD, SLOs, canary, security, llama.cpp benchmark | Project 1 runs |
+| 3 | Terraform EKS, GitHub Actions, ArgoCD, SLOs, canary, security, llama.cpp benchmark, GPU session 1 (vLLM on one GPU node) | Project 1 runs, CPU vs GPU numbers |
 | 4 | Go, Linux and networking, guardrails, write-ups, CV, system design, interview questions | **10 applications on day 30** |
 
 Daily shape: 3.5 hours main topic, 2 hours Python, 2.5 hours build, 1 hour recall. Days 7, 14, 21 and 28 are half days.
@@ -102,23 +106,34 @@ Each project has a README, a diagram, one-command up and down, measured numbers,
 
 ## Finish lines
 
-**Holiday month done (move 1 ready):**
+**Holiday month done (phase 0):**
 1. CKA passed.
 2. Projects 1-4 on GitHub, explained in 2 and 10 minutes.
 3. 20 scenarios fixed cold, each under 6 minutes.
-4. Benchmark with measured TTFT, p50, p95, tokens per second and memory.
+4. Benchmark with measured TTFT, p50, p95, tokens per second and memory, on CPU and on one GPU session, with cost per million tokens.
 5. CV and LinkedIn written in the ads' words.
-6. 30 interview questions answered without notes, 3 system designs spoken.
+6. 30 interview questions answered without notes (at least 8 on GPU and serving), 3 system designs spoken.
 7. 10 applications sent.
 
-**Move 2 ready (months 2-18, about 10 hours a week):**
+**Phase 1 done (months 2-6):**
+1. In a role that runs GPU or AI infrastructure every day.
+2. GPU scheduling (device plugin, GPU Operator, time-slicing, MIG), Kueue quotas, vLLM at scale and GPU cost reporting built and run.
+3. Coding practice running in Python and Go.
+
+**Phase 2 done (months 6-18):**
 1. Coding: 2 medium problems in 45 minutes, 4 times in a row, in Python and Go.
-2. 20 infrastructure system designs spoken and reviewed.
+2. 20 infrastructure system designs spoken and reviewed, at least 10 GPU-heavy.
 3. Distributed systems: Raft, replication and failure modes explained, one small build.
-4. A Go Kubernetes controller with tests.
-5. CKS, if the quarterly recount supports it.
-6. One measured GPU serving run (vLLM), cost recorded, destroyed after.
-7. 3 mock onsites passed.
+4. Training infrastructure basics: NCCL, all-reduce needs, checkpoint storage, one 2-node run.
+5. A Go Kubernetes controller with tests (idle GPU reclaimer).
+6. CKS, if the quarterly recount supports it.
+7. Band A offer, or Staff-level scope in the current job.
+
+**Phase 3 done (months 18-36):**
+1. Staff-level stories with scope, teams and money or GPU hours saved.
+2. One merged pull request to a GPU or Kubernetes project.
+3. Mock onsites passed, referrals in place.
+4. **£500k total-pay offer.**
 
 ## Dynamic shift (every quarter)
 
@@ -135,7 +150,7 @@ Recount 20 fresh UK ads with the same skill list, then apply:
 
 ## Not in scope
 
-ML research, training, fine-tuning, prompt work, CUDA kernels, service mesh deep dives, certificates for their own sake, and spend without my decision.
+ML research, model training as a scientist, fine-tuning, prompt work, CUDA kernel writing, service mesh deep dives, certificates for their own sake, and spend without my decision. (Training *infrastructure*, the clusters and networks training runs on, is in scope from phase 2.)
 
 ## Tracking
 
