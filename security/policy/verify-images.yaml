@@ -1,0 +1,27 @@
+# Only run images signed by our CI key (cosign). Status: not run; schema and key format not checked.
+# Make the key pair once: cosign generate-key-pair, keep cosign.key in a secret store, put cosign.pub below.
+# Sign in CI after push: cosign sign --key env://COSIGN_KEY <registry>/<image>@<digest>
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-images
+spec:
+  validationFailureAction: Enforce
+  webhookTimeoutSeconds: 30
+  rules:
+    - name: signed-by-ci
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+              namespaces: [sec-pol-01]
+      verifyImages:
+        - imageReferences: ["ghcr.io/ashrafdurjoy/*"]
+          mutateDigest: true
+          attestors:
+            - entries:
+                - keys:
+                    publicKeys: |-
+                      -----BEGIN PUBLIC KEY-----
+                      REPLACE-WITH-cosign.pub
+                      -----END PUBLIC KEY-----

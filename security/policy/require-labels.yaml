@@ -1,0 +1,25 @@
+# Every pod says who owns it and who pays: team and cost-centre labels. Status: not run.
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-labels
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: team-and-cost-centre
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+      exclude:
+        any:
+          - resources:
+              namespaces: [kube-system, kyverno]
+      validate:
+        message: "Pods need the labels 'team' and 'cost-centre' (chargeback, design 19)."
+        pattern:
+          metadata:
+            labels:
+              team: "?*"
+              cost-centre: "?*"

@@ -1,0 +1,24 @@
+# Every image needs a pinned tag or digest: no ":latest" and no missing tag. Status: not run.
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: disallow-latest-tag
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: require-pinned-tag
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+      validate:
+        message: "Pin every image to a version tag or digest; ':latest' and untagged images are not allowed."
+        foreach:
+          - list: "request.object.spec.[containers, initContainers, ephemeralContainers][]"
+            deny:
+              conditions:
+                any:
+                  - key: "{{ contains(element.image, '@sha256:') || (contains(element.image, ':') && !ends_with(element.image, ':latest')) }}"
+                    operator: Equals
+                    value: false
