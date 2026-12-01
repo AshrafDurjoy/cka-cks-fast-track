@@ -59,6 +59,8 @@ Order: weeks 1-4 one Python module every 2 days plus one Go problem a day; weeks
 
 ## Gate
 
+Runner and pairs: `coding/gate/README.md` (`coding/gate/run.sh`).
+
 Phase 2 gate in `GOAL.md`: 2 medium problems in 45 minutes, four times in a row. This set is the floor, not the ceiling; after day 30, add new problems in the same shape (test first, worked solution with pattern, cost and variant).
 
 ## Sources
