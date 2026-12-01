@@ -27,3 +27,7 @@ Add this table to each item's README:
 
 | Level | File | Ran where | Result |
 | --- | --- | --- | --- |
+
+## Whole-repo check (offline)
+
+`make offline` (or `scripts/offline-regression.sh`) runs every unit suite and every integration script that needs no cluster, and prints one summary. On 2026-12-01 on the work Mac: 107 passed, 0 failed, 5 skipped. The five skipped integration scripts need a kind cluster, the DRA driver, the Lima VMs or a signed image; they are listed with the reason in `scripts/offline-skip.txt`. A skipped script is not a pass. The functional and end to end scripts are never part of this run.
