@@ -1,0 +1,70 @@
+# Two CPU training pods in a StatefulSet, rendezvous through a headless Service. Status: not run.
+# torch is installed at start (needs network on the M1); the arm64 CPU wheel and version are not checked.
+# Only rank 0 saves (DDP keeps weights identical), so rank 0's own volume holds every checkpoint.
+# Code comes from a ConfigMap: kubectl -n ai-train-01 create configmap train-code \
+#   --from-file=ai-infra/training/ddp_train.py --from-file=ai-infra/training/checkpoint.py
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ai-train-01
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: train
+  namespace: ai-train-01
+spec:
+  clusterIP: None
+  selector:
+    app: train
+  ports:
+    - name: rdzv
+      port: 29500
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: train
+  namespace: ai-train-01
+spec:
+  serviceName: train
+  replicas: 2
+  podManagementPolicy: Parallel
+  selector:
+    matchLabels:
+      app: train
+  template:
+    metadata:
+      labels:
+        app: train
+    spec:
+      containers:
+        - name: train
+          image: python:3.12.8-slim
+          command: ["sh", "-c"]
+          args:
+            - |
+              pip install --quiet torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu &&
+              RANK="${HOSTNAME##*-}" &&
+              torchrun --nnodes 2 --nproc-per-node 1 --node-rank "$RANK" \
+                --master-addr train-0.train --master-port 29500 \
+                /code/ddp_train.py --steps 200 --every 50 --ckpt /ckpt &&
+              sleep 3600
+          resources:
+            requests: {cpu: 500m, memory: 1Gi}
+            limits: {memory: 2Gi}
+          volumeMounts:
+            - {name: code, mountPath: /code}
+            - {name: ckpt, mountPath: /ckpt}
+      volumes:
+        - name: code
+          configMap:
+            name: train-code
+  volumeClaimTemplates:
+    - metadata:
+        name: ckpt
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi
