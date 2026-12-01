@@ -1,4 +1,19 @@
-.terraform/
-*.tfstate*
-*.tfvars
-.DS_Store
+# Job ad text stays local. Only counts are committed.
+market/ads/
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.terraform.lock.hcl.bak
+crash.log
+# Local secrets and kubeconfigs
+*.pem
+*.key
+*.kubeconfig
+.env
+# Python
+__pycache__/
+*.pyc
+# Model weights downloaded for step 7
+ai-infra/**/models/
