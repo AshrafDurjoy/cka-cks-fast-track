@@ -162,4 +162,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B56: GPU fleet health, classifier, planner, agent, remediator, RBAC, six-level map (parts b65287e, df128c9) | f3986e7 |
 | 2026-12-01 | B57: KServe raw with KEDA, serverless with canary, LLM KEDA sketch, replica calculator, six-level map (part c828e3b) | fb77e7a |
 | 2026-12-01 | B58: agent sandbox, policy checker, gVisor RuntimeClass, Agent Sandbox template, pool and claim, six-level map (part 81dd31a) | f70925e |
-| 2026-12-01 | B59: control plane at scale, APF scenario 09, Go 429 backoff client, etcd notes, six-level map (part 2dce437) | see git log |
+| 2026-12-01 | B59: control plane at scale, APF scenario 09, Go 429 backoff client, etcd notes, six-level map (part 2dce437) | 53bac82 |
