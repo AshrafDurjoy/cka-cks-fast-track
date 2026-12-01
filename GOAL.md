@@ -71,7 +71,7 @@ Rules:
 
 ## Holiday month (30 days)
 
-Day by day: `docs/30-day-plan.md`. About 7 hours a day, 6 days a week, rest on days 7, 14, 21 and 28 (half days). Reason: the recall work needs rest, and burnout kills a 30-day sprint.
+Day by day: `docs/30-day-plan.md`. About 9 hours a day, with half days on days 7, 14, 21 and 28. Reason: the recall work needs rest, and burnout kills a 30-day sprint.
 
 | Week | Focus | Ends with |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ Day by day: `docs/30-day-plan.md`. About 7 hours a day, 6 days a week, rest on d
 | 3 | Terraform EKS, CI/CD, ArgoCD, SLOs, security, model serving, optional GPU session | Project 1 runs, with numbers |
 | 4 | Guardrails, Linux and distributed systems, Go taster, system design, write-ups, CV v2. Application wave 2 | **12 applications and 5 recruiter conversations by day 30** |
 
-Daily shape: 2 hours coding, 2.5 hours main topic, 1.5 hours build, 1 hour recall.
+Daily shape: 2.5 hours coding, 3 hours main topic, 2.5 hours build, 1 hour recall.
 
 ## Portfolio (each: README, diagram, one-command up and down, measured numbers, failure write-up)
 

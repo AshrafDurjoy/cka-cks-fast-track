@@ -1,6 +1,6 @@
 # 30-day holiday plan: market-ready for a higher-paying infrastructure role
 
-About 7 hours a day, 6 days a week. Goal evidence: `GOAL.md`. Real employers: `docs/employers.md`. Every command is "not run" until I run it on the personal Mac.
+About 9 hours a day, with half days on days 7, 14, 21 and 28. Goal evidence: `GOAL.md`. Real employers: `docs/employers.md`. Every command is "not run" until I run it on the personal Mac.
 
 Month-end targets:
 1. CKA sat (passed, or booked with mocks over the line).
@@ -28,16 +28,16 @@ Month-end targets:
 
 CKA is how I learn Kubernetes, not a hiring signal (named in 1 of 24 ads). CKS is deferred until a recount shows 5 or more ads naming it.
 
-## Daily shape (7 hours)
+## Daily shape (9 hours)
 
 | Block | Hours | What |
 | --- | --- | --- |
-| 1. Coding | 2 | One infra tool, or 3 timed problems. Tests first |
-| 2. Main topic | 2.5 | Run the working solution, read every line, explain it, break it |
-| 3. Build | 1.5 | Portfolio work, or scenario drills in weeks 1 and 2 |
+| 1. Coding | 2.5 | One infra tool, or 4 timed problems. Tests first |
+| 2. Main topic | 3 | Run the working solution, read every line, explain it, break it |
+| 3. Build | 2.5 | Portfolio work, or scenario drills in weeks 1 and 2 |
 | 4. Recall | 1 | Rebuild today's main topic from a blank file, no notes. Log the time |
 
-Days 7, 14, 21 and 28 are half days (3 hours: recall, write-up, applications). If a day runs over, cut build time, never coding or recall.
+Days 7, 14, 21 and 28 are half days (4.5 hours: recall, write-up, applications). Take short breaks every 90 minutes; at 9 hours a day, tiredness is the main risk to recall. If a day runs over, cut build time, never coding or recall.
 
 ## Week 1: Kubernetes core, market scan
 
