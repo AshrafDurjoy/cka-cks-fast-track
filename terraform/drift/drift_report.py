@@ -7,8 +7,8 @@ replace of a stateful resource). Attribute VALUES are never printed, only attrib
 
 Checked against the Terraform JSON format page (opened, partly truncated): `resource_changes[].change.actions` values
 (no-op, create, read, update, delete, and the two replace pairs), `resource_drift` using the same structure, `action_reason`
-and `replace_paths`. Not checked: the top-level `address` and `type` keys (from memory), and the list of stateful types
-below, which is a judgement, not a Terraform fact. Add your own with --stateful.
+and `replace_paths`. Real plans from terraform v1.12.2 (built-in provider, run offline here) also carry top-level `address`, `type`, `name`,
+`mode` and `provider_name`. Not checked: the list of stateful types below, which is a judgement, not a Terraform fact. Add your own with --stateful.
 
 Use:  terraform show -json tfplan | python3 drift_report.py      (not run)
 """
