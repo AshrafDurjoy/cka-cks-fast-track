@@ -56,7 +56,7 @@ Each module names the ad count that justifies it. GPU work appears only where it
 
 | # | Module | Why | Status |
 | --- | --- | --- | --- |
-| M19 | Coding to interview level: Python then Go, timed | coding tested nearly everywhere | todo |
+| M19 | Coding to interview level: Python then Go, timed | coding tested nearly everywhere | written |
 | M20 | GPU scheduling on Kubernetes: device plugin, GPU Operator, time-slicing | GPU 5 | written |
 | M21 | Batch and queueing: Kueue quotas, fair share | GPU companies, labs | written |
 | M22 | Inference at scale: vLLM, KV cache, batching, autoscaling | model serving 6 | written |
