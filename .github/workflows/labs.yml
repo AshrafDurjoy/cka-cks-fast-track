@@ -1,0 +1,80 @@
+# CI for the course repo. Status: not run until the first push. Action versions are pinned by tag; pin by
+# commit SHA once confirmed (not checked). Runs on GitHub's free ubuntu-latest runners (amd64).
+name: labs
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Python unit tests
+        run: |
+          pip install --quiet pyyaml
+          python -m unittest discover -s coding/tests -t .
+          python -m unittest discover -s tools/tests -t .
+          python -m unittest discover -s gpu/tests -t gpu
+          python -m unittest gpu/fake/tests/test_exporter.py
+          python ai-infra/training/tests/test_checkpoint.py
+          python ai-infra/training/tests/test_s3_sync.py
+          python ai-infra/ray/tests/test_manifests.py
+          python ai-infra/slurm/tests/test_slurm.py
+      - name: Go tests
+        run: |
+          (cd coding/go && go test ./...)
+          (cd tools/go/gpu-quota-controller/quota && go test ./...)
+      - name: Shell and bats tests
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq bats
+          git ls-files '*.sh' | xargs shellcheck -x
+          bats tests/run-scenario.bats tools/tests/check-arm64.bats coding/gate/tests/run.bats
+
+  labs:
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        root:
+          - cka/workloads
+          - cka/storage
+          - cka/networking
+          - cka/troubleshooting
+          - cka/cluster-admin
+          - gpu/fake
+          - linux/deep
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read versions
+        run: grep -E '^KIND_NODE_IMAGE=' labs/versions.env >> "$GITHUB_ENV"
+      - uses: helm/kind-action@v1.12.0
+        with:
+          cluster_name: cka
+          config: labs/kind-config.yaml
+          node_image: ${{ env.KIND_NODE_IMAGE }}
+          wait: 180s
+      - name: Run scenarios
+        run: scripts/run-scenario.sh --all "${{ matrix.root }}"
+      - name: Upload logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs-${{ strategy.job-index }}
+          path: "**/.ci-*.log"
+          if-no-files-found: ignore
