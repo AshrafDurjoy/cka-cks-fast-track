@@ -1,0 +1,100 @@
+# MLflow tracking server and model registry, plus a server for the @production model. Status: not run.
+# Image tag and arm64 build not checked (docs/images.md). sqlite and a PVC are fine for a lab, not for a team.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ai-mlops-01
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mlflow
+  namespace: ai-mlops-01
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mlflow
+  namespace: ai-mlops-01
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: mlflow}
+  template:
+    metadata:
+      labels: {app: mlflow, team: platform, cost-centre: ai-lab}
+    spec:
+      containers:
+        - name: mlflow
+          image: ghcr.io/mlflow/mlflow:v2.19.0
+          command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000",
+                    "--backend-store-uri", "sqlite:////data/mlflow.db",
+                    "--artifacts-destination", "/data/artifacts", "--serve-artifacts"]
+          ports:
+            - containerPort: 5000
+          resources:
+            requests: {cpu: 100m, memory: 512Mi}
+            limits: {memory: 1Gi}
+          volumeMounts:
+            - {name: data, mountPath: /data}
+      volumes:
+        - name: data
+          persistentVolumeClaim: {claimName: mlflow}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mlflow
+  namespace: ai-mlops-01
+spec:
+  selector: {app: mlflow}
+  ports:
+    - port: 5000
+      targetPort: 5000
+---
+# Serves whatever version the 'production' alias points at. Restart it after a promotion:
+#   kubectl -n ai-mlops-01 rollout restart deploy/demo-model
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-model
+  namespace: ai-mlops-01
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: demo-model}
+  template:
+    metadata:
+      labels: {app: demo-model, team: platform, cost-centre: ai-lab}
+    spec:
+      containers:
+        - name: serve
+          image: ghcr.io/mlflow/mlflow:v2.19.0
+          command: ["sh", "-c", "pip install --quiet scikit-learn && mlflow models serve -m 'models:/demo-model@production' --host 0.0.0.0 --port 8080 --env-manager local"]
+          env:
+            - {name: MLFLOW_TRACKING_URI, value: "http://mlflow:5000"}
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet: {path: /ping, port: 8080}
+            initialDelaySeconds: 20
+          resources:
+            requests: {cpu: 100m, memory: 512Mi}
+            limits: {memory: 1Gi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: demo-model
+  namespace: ai-mlops-01
+spec:
+  selector: {app: demo-model}
+  ports:
+    - port: 8080
+      targetPort: 8080

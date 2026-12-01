@@ -70,7 +70,7 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B37 | Multi-cloud Terraform: `terraform/gke-lab` and `terraform/aks-lab` with budget alarm, private cluster, workload identity, a GPU node pool at 0, and `terraform test` with mock providers; README comparing EKS, GKE, AKS | GCP 7, Azure 7 | phase 1 | fmt and tests, plan-only | written |
 | B38 | Ansible: `labs/ansible/` playbook that prepares kubeadm nodes (containerd, sysctls, kubelet), a role with Molecule (docker driver) tests, idempotence check, inventory for the Colima or Multipass VMs | Ansible 6 | phase 1 | Molecule tests | written |
 | B39 | Policy as code: `security/policy/` with Kyverno policies (no latest tag, required labels, signed images with cosign verifyImages, restricted Pod Security as policy) and `kyverno test` cases first; compare with OPA Gatekeeper | Security 8 | phase 1 | kyverno test cases | written |
-| B40 | MLOps: `ai-infra/mlops/` MLflow tracking and model registry on kind, a small sklearn model trained and registered, served with KServe (CPU) or MLServer, a promotion step from staging to production by registry alias | MLO 2R 3N | phase 2 | Free on M1 | todo |
+| B40 | MLOps: `ai-infra/mlops/` MLflow tracking and model registry on kind, a small sklearn model trained and registered, served with KServe (CPU) or MLServer, a promotion step from staging to production by registry alias | MLO 2R 3N | phase 2 | Free on M1 | written |
 | B41 | Rust taster: `tools/rust/podcount` CLI reading `kubectl get pods -o json` from stdin and printing counts by phase and namespace, with unit tests first (cargo test), README comparing to the Python and Go versions | Rust 4 | phase 2 | cargo test | todo |
 | B42 | Kits for M30-M33: `docs/open-source-first-pr.md` (finding good first issues in kubernetes, kueue, kuberay, dcgm-exporter, building and testing locally, PR etiquette), `docs/staff-stories.md` (scope, teams, money or hours saved, templates), `docs/mock-onsite.md` (a full loop script per track with timings and scoring) | M30-M33 | phase 2-3 | Templates | todo |
 
@@ -119,4 +119,5 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B36: AIOps alert triage and read-only kubectl agent with tests (part 1 d56bc6a) | 152ab64 |
 | 2026-12-01 | B37: GKE and AKS lab Terraform with mock-provider tests, EKS/GKE/AKS comparison (part 1 f9c2f5a) | ee09a48 |
 | 2026-12-01 | B38: Ansible k8s_node role with Molecule tests (part 1 e0159f2) | b0faf4e |
-| 2026-12-01 | B39: Kyverno policies with kyverno test cases, cosign verifyImages, Gatekeeper comparison | see git log |
+| 2026-12-01 | B39: Kyverno policies with kyverno test cases, cosign verifyImages, Gatekeeper comparison | 39a629f |
+| 2026-12-01 | B40: MLOps with MLflow registry, promotion gate with tests, serving by alias | see git log |
