@@ -38,7 +38,7 @@ Each module names the ad count that justifies it. GPU work appears only where it
 | M03 | Kubernetes troubleshooting scenarios | Kubernetes 13, on-call 7 | `cka/troubleshooting/` | written: 01-15 to convention |
 | M04 | Networking and Linux: Services, DNS, NetworkPolicy, Ingress, Gateway API, iptables, conntrack, tcpdump | networking 10, Linux 6 | `cka/networking/` (11 scenarios) | written |
 | M05 | Observability: kube-prometheus-stack, one alert fires and is fixed | observability 12 | `observability/` | written |
-| M06 | Cluster admin: kubeadm, etcd, upgrade, RBAC, certificates, Helm, Kustomize, CRDs and operators, HA control plane (all in the CKA curriculum) | Kubernetes 13 | `cka/cluster-admin/`, `labs/kubeadm/` | written (kubeadm lab, scenarios 01-05). todo: Helm, Kustomize, CRDs (backlog B07) |
+| M06 | Cluster admin: kubeadm, etcd, upgrade, RBAC, certificates, Helm, Kustomize, CRDs and operators, HA control plane (all in the CKA curriculum) | Kubernetes 13 | `cka/cluster-admin/`, `labs/kubeadm/` | written (kubeadm lab, scenarios 01-08) |
 | M07 | CKA mocks and exam: 2 simulator attempts come with the exam (verified 2026-12-01), plus one own timed set. Also `cka/workloads/` and `cka/storage/` scenarios (both empty) | structure for Kubernetes | `cka/` | todo |
 | M08 | Terraform EKS, remote state, budget alarm first | Terraform 9 | `terraform/eks-lab` | written |
 | M09 | CI/CD and GitOps: GitHub Actions, ArgoCD, one rollback | CI/CD 9, GitOps 3 | `gitops/` | todo |
