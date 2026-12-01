@@ -25,6 +25,7 @@ Regenerate the list: `tools/check-arm64.sh --list`.
 | nicolaka/netshoot:v0.13 | linux/, linux/deep/03 | not checked | Used with kubectl debug, missed by the YAML scan |
 | localstack/localstack:4.0.3 | ai-infra/training | not checked | Tag and arm64 build not checked |
 | python:3.12.8-slim | ai-infra/training | not checked | Official image, multi-arch expected |
+| rayproject/ray:2.40.0-aarch64 | ai-infra/ray | not checked | aarch64 tag naming not checked |
 | vllm/vllm-openai:v0.6.4 | gpu/session-1 | not checked | Runs on a paid amd64 GPU node, not the M1 |
 
 ## What to do with a "no"
