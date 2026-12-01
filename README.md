@@ -2,6 +2,11 @@
 
 Top-down, 80/20 plan for the CKA and then the CKS exam.
 
+## Goal
+
+Pass the CKA and CKS, and use them to learn and build AI / LLM infra on Kubernetes.
+Passing is the checkpoint. The build is the point. See `docs/ai-infra-track.md`.
+
 ## Method (top-down)
 
 1. See a working fix first. Run it.
@@ -60,6 +65,7 @@ Weights are from memory. Check them against the current CNCF curriculum before y
 - `cka/` one folder per domain: scenario, solution, explanation
 - `cks/` same
 - `labs/` local cluster setup
+- `ai-infra/` LLM-on-Kubernetes builds, one per stage
 
 ## Local lab
 
