@@ -49,6 +49,15 @@ class TestMath(unittest.TestCase):
         self.assertAlmostEqual(sm.budget_spent(3, 24, 30), 0.10)      # 10% in 1 day
         self.assertAlmostEqual(sm.budget_spent(1, 72, 30), 0.10)      # 10% in 3 days
 
+    def test_36_hour_window_at_burn_1_is_5_percent_as_in_the_sre_workbook(self):
+        # sre.google/workbook/alerting-on-slos (opened, first 8000 characters): alert when an event consumes 5% of the
+        # 30 day budget, "a 36-hour window". 36 hours at burn 1 spends 36/720 = 5%.
+        self.assertAlmostEqual(sm.budget_spent(1, 36, 30), 0.05)
+
+    def test_workbook_10_minute_window_example(self):
+        # same page: a 0.1% error rate for 10 minutes against a 99.9% SLO spends about 0.02% of the monthly budget.
+        self.assertAlmostEqual(sm.budget_spent(1, 10 / 60, 30), 0.000231, places=5)
+
     def test_time_to_exhaust(self):
         self.assertAlmostEqual(sm.hours_to_exhaust(1, 30), 720)
         self.assertAlmostEqual(sm.hours_to_exhaust(2, 30), 360)       # 15 days
