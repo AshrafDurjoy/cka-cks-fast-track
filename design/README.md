@@ -17,6 +17,11 @@ Status: not run. Plan day 27 (3 designs, 40 minutes each, spoken and recorded). 
 | `11-audit-log-pipeline.md` | Tamper-evident audit logs for 7 years |
 | `12-cluster-fleet-upgrades.md` | Upgrading 50 clusters three times a year |
 | `13-training-failure-detection.md` | Hangs and bad GPUs in 1,024-GPU runs |
+| `14-market-data-distribution.md` | Microsecond market data in a rack (Track T) |
+| `15-batch-job-queue.md` | 1 million jobs a day on Kubernetes |
+| `16-llm-gateway.md` | Routing, budgets and guardrails for model calls |
+| `17-rag-retrieval.md` | Permission-aware search over 10 million documents |
+| `18-service-discovery-dns.md` | DNS for 20 clusters and on-premises |
 
 The 40-minute shape, every time:
 1. Requirements and what is out of scope (5 minutes).
