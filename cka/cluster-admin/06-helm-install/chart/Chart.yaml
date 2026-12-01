@@ -1,0 +1,6 @@
+apiVersion: v2
+name: web
+description: Small local chart for the Helm drill. Status: not run.
+type: application
+version: 0.1.0
+appVersion: "1.27.3"
