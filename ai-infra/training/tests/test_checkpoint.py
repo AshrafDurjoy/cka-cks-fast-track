@@ -1,6 +1,6 @@
 """Tests for checkpoint.py (manifest-last checkpoints). Written before checkpoint.py. Status: not run.
 
-Run: python3 -m unittest discover -s ai-infra/training/tests -t ai-infra/training   (stdlib only, no torch)
+Run: python3 ai-infra/training/tests/test_checkpoint.py   (stdlib only, no torch)
 """
 
 import os
