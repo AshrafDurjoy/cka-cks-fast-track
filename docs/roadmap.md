@@ -35,7 +35,7 @@ Each module names the ad count that justifies it. GPU work appears only where it
 | --- | --- | --- | --- | --- |
 | M01 | Lab setup (Colima, kind, one rebuild script) | foundation | `scripts/`, `labs/`, `Makefile`, `docs/START-HERE.md` | written |
 | M02 | Python tools and coding practice, every day | Python 14 | `tools/`, `tools/python/` (pod health, GPU capacity, Prometheus, tag audit, alert sink, retry, benchmark, tests first) | written (tools), todo (`coding/` practice set) |
-| M03 | Kubernetes troubleshooting scenarios | Kubernetes 13, on-call 7 | `cka/troubleshooting/` | written: 01-05 and 08-15 to convention. Gaps: 06, 07 |
+| M03 | Kubernetes troubleshooting scenarios | Kubernetes 13, on-call 7 | `cka/troubleshooting/` | written: 01-15 to convention |
 | M04 | Networking and Linux: Services, DNS, NetworkPolicy, Ingress, Gateway API, iptables, conntrack, tcpdump | networking 10, Linux 6 | `cka/networking/` (11 scenarios) | written |
 | M05 | Observability: kube-prometheus-stack, one alert fires and is fixed | observability 12 | `observability/` | todo |
 | M06 | Cluster admin: kubeadm, etcd, upgrade, RBAC, certificates, Helm, Kustomize, CRDs and operators, HA control plane (all in the CKA curriculum) | Kubernetes 13 | `cka/cluster-admin/`, `labs/kubeadm/` | written (kubeadm lab, etcd note). todo: `cka/cluster-admin/` scenarios (folder has none) |
