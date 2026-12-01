@@ -1,0 +1,14 @@
+# Mistakes on purpose. Soft threshold with no grace period, a typo in a signal, a hard memory threshold of zero,
+# a soft threshold below the hard one, and no reservations.
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+evictionHard:
+  memory.available: 0
+  nodefs.avalable: 10%
+  imagefs.available: 500Mi
+evictionSoft:
+  memory.available: 300Mi
+  imagefs.available: 200Mi
+evictionSoftGracePeriod:
+  imagefs.available: 1m
+  pid.available: 1m

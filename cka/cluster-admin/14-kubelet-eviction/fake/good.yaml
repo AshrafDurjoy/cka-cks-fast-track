@@ -1,0 +1,16 @@
+# Hand-written KubeletConfiguration with careful eviction settings. Field names are the ones in the kubelet config reference, from memory, not checked.
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+kubeReserved: {cpu: 200m, memory: 500Mi}
+systemReserved: {cpu: 200m, memory: 500Mi}
+evictionHard:
+  memory.available: 200Mi
+  nodefs.available: 10%
+  imagefs.available: 15%
+evictionSoft:
+  memory.available: 500Mi
+  nodefs.available: 15%
+evictionSoftGracePeriod:
+  memory.available: 1m30s
+  nodefs.available: 2m
+evictionMaxPodGracePeriod: 60
