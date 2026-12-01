@@ -10,6 +10,7 @@ Status: not run. Layout and rules: `docs/conventions.md`. These are build tasks:
 | 04 | Horizontal Pod Autoscaler on CPU (metrics-server for real scaling) | 2 |
 | 05 | ConfigMap as env, Secret as a file | 6 |
 | 06 | Spread replicas with pod anti-affinity, prefer nodes with node affinity | 6 |
+| 10 | Who dies: scheduler preemption, kubelet eviction and the OOM killer, with who_dies.py | 6 |
 
 Related broken-state versions: `cka/troubleshooting/06` (crash), `07` (image pull), `09` (bad probe), `15` (taints).
 
