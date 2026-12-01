@@ -1,0 +1,32 @@
+# Pinned images and arm64 (M1) status
+
+Status: not run. Every "arm64" cell is "not checked" until `tools/check-arm64.sh --repo` runs on the M1 with Colima. After each lab install, also run `tools/check-arm64.sh --cluster` to cover images that Helm charts pull (kube-prometheus-stack, Argo CD, Kueue, KEDA, ingress controllers).
+
+Regenerate the list: `tools/check-arm64.sh --list`.
+
+| Image | Used in | arm64 | Note (from memory, not checked) |
+| --- | --- | --- | --- |
+| aquasec/kube-bench:v0.15.6 | cks/cluster-setup 03, 04 | not checked | |
+| busybox:1.36.1 | most CKA scenarios, kueue job | not checked | Multi-arch on Docker Hub |
+| busybox:1.36 | cks/cluster-setup 01, 02, scripts/verify-lab.sh | not checked | Floating minor tag: pin to 1.36.1 |
+| curlimages/curl:8.11.1 | cka/networking | not checked | |
+| gcr.io/distroless/static-debian12:nonroot | cks/supply-chain | not checked | Tag moves: pin by digest in the lesson |
+| ghcr.io/ggml-org/llama.cpp:server-b6000 | ai-infra/llamacpp | not checked | Confirm the CPU server tag has arm64 |
+| golang:1.24.4 | cks/supply-chain | not checked | |
+| hashicorp/http-echo:1.0.0 | cka/networking | not checked | |
+| kindest/node:v1.34.0 | labs/versions.env | not checked | kind publishes multi-arch node images |
+| kubesec/kubesec:v2.14.2 | cks/supply-chain | not checked | Possible amd64 only: run the binary instead if so |
+| nginx:1.27 | cks/cluster-setup 01, 02 | not checked | Floating tag: pin to 1.27.3 |
+| nginx:1.27.3 | most scenarios | not checked | |
+| nginxinc/nginx-unprivileged:1.27.3 | security/pod-security | not checked | |
+| ollama/ollama:latest | ai-infra/stage1-ollama | not checked | UNPINNED: breaks the convention, pin a version |
+| registry:2.8.3 | cks/supply-chain | not checked | |
+| registry.k8s.io/coredns/coredns:v1.11.3 | cka/networking/11 | not checked | |
+| registry.k8s.io/e2e-test-images/jessie-dnsutils:1.3 | cka/networking/11 | not checked | Suspect amd64 only: fall back to busybox nslookup |
+| vllm/vllm-openai:v0.6.4 | gpu/session-1 | not checked | Runs on a paid amd64 GPU node, not the M1 |
+
+## What to do with a "no"
+
+1. Look for a multi-arch tag of the same version.
+2. If none, swap to an equivalent image (for example busybox for DNS tools), update the lesson, and re-run its verify.sh.
+3. As a last resort, run it under emulation: `colima start --arch x86_64` (slow; not checked).

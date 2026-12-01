@@ -53,7 +53,7 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B20 | CKS remaining domains (cluster-hardening, system-hardening, supply-chain, runtime) and the missing READMEs for `cks/cluster-setup/03`, `04`. Low priority: CKS is deferred until 5 ads name it | phase 1+ | none | To convention | written |
 | B21 | Phase 1 modules M19-M23 materials (GPU scheduling, Kueue, vLLM at scale, GPU cost) | M19-M23 | after day 30 | One folder each | written |
 | B22 | Add a "Sources" section to every lesson README citing the public sources in `docs/enterprise-patterns.md` that it borrows from (open each source first; mark unopened ones not checked). Never employer material | all | all | Every lesson README has Sources | written |
-| B23 | arm64 image check: list every pinned image in the repo (YAML, scripts, Helm values) in `docs/images.md`, and `tools/check-arm64.sh` (bats test first) that runs `docker manifest inspect` per image and prints arm64 yes/no. Mark each image "not checked" until run on the M1. Replace any image known to lack arm64 | all | none | Script plus table | todo |
+| B23 | arm64 image check: list every pinned image in the repo (YAML, scripts, Helm values) in `docs/images.md`, and `tools/check-arm64.sh` (bats test first) that runs `docker manifest inspect` per image and prints arm64 yes/no. Mark each image "not checked" until run on the M1. Replace any image known to lack arm64 | all | none | Script plus table | written |
 | B24 | Free M1 path for GPU and EKS lessons in `docs/m1-free-path.md` and `gpu/fake/`: fake GPUs in kind (patch node status with an `nvidia.com/gpu` extended resource, verify.sh first), Kueue and time-slicing practice on fake GPUs, llama.cpp native on Metal for serving, a fake metrics exporter for the GPU cost rules, and for EKS: kind plus `terraform test` mocks plus LocalStack community for IAM and S3 only (EKS in LocalStack is paid, not checked). Add a "Free M1 path" line to each paid GPU or EKS README | M13, M20-M23, M08 | none | Every paid lesson has a free path | todo |
 | B25 | M19 coding to interview level: `coding/phase1/` with 20 timed medium problems (Python, tests first), a Go set of 8 (`coding/go/`, table tests), a timing log template | M19 | months 2-4 | Tests and blanks | todo |
 | B26 | M24 interview loops: `docs/interview-loops.md` (loop stages per employer track from docs/employers.md, prep checklist per stage, debrief template, offer comparison table). No pay figures unless printed in an ad | M24 | months 2-4 | Templates | todo |
@@ -62,6 +62,8 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B29 | M27 system design: extend `design/` from 3 to 20 designs, each with requirements, numbers, diagram in text, trade-offs, failure modes, and a spoken-review checklist | M27 | months 5-12 | 20 designs | todo |
 | B30 | M28 Go Kubernetes controller: `tools/go/gpu-quota-controller` with controller-runtime, envtest-style tests written first (marked not run), CRD, README | M28 | months 5-12 | Controller plus tests | todo |
 | B31 | M29 training infrastructure basics: `ai-infra/training/` with PyTorch DDP on CPU (gloo) across 2 kind pods for the free path, checkpoint to a PVC and to S3 (LocalStack), NCCL concepts note, and the paid 2-node GPU run sheet | M29 | months 5-12 | Free run plus paid sheet | todo |
+| B32 | Ray on Kubernetes: `ai-infra/ray/` with KubeRay operator (pinned chart), a RayCluster on CPU in kind, Ray Serve deployment of a small model with autoscaling, Ray Train run with 2 CPU workers, Ray Data note, and the GPU variant marked paid. Tests first for manifests. Free on the M1 | phase 1-2 | months 2-4 | Serve and Train both run on CPU | todo |
+| B33 | Slurm basics: `ai-infra/slurm/` with a local Slurm cluster in containers (controller, 2 workers) or Slinky/slurm-operator on kind (not checked which runs on arm64), sbatch, srun, partitions, GRES for GPUs (concept), fair share, and a Slurm vs Kueue vs Ray comparison table | phase 2 | months 5-12 | One job queued and run | todo |
 
 ## Done log
 
@@ -91,4 +93,5 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B19: 30 interview questions, 3 system designs | 7940e60 |
 | 2026-12-01 | B20: CKS cluster-setup READMEs 03-04, first scenario in cluster-hardening, system-hardening, supply-chain, runtime | 181d5eb |
 | 2026-12-01 | B21: Phase 1 GPU materials (time-slicing, Kueue, KEDA on queue depth, GPU cost rules) with tests | bfd2bd9 |
-| 2026-12-01 | B22: Sources sections added to 61 lesson READMEs (all marked not checked unless opened) | see git log |
+| 2026-12-01 | B22: Sources sections added to 61 lesson READMEs (all marked not checked unless opened) | b21a171 |
+| 2026-12-01 | B23: arm64 image list and check script | see git log |
