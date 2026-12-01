@@ -12,6 +12,8 @@ newsvendor answer). Prices in the examples are made up; use your own price sheet
 import argparse
 import json
 import math
+import os
+import statistics
 
 
 def break_even_utilisation(committed_rate, on_demand_rate):
@@ -54,6 +56,21 @@ def sensitivity(demand, prices, drops=(0.0, 0.2, 0.4), spot_share=0.0):
     return rows
 
 
+def memo(demand, prices, spot_share, title, source, template=None):
+    template = template or os.path.join(os.path.dirname(os.path.abspath(__file__)), "capacity-memo.md")
+    with open(template) as f:
+        text = f.read()
+    b = best_commit(demand, prices, spot_share)
+    rows = "\n".join(f"| {r['on_demand_drop']:.0%} | {r['ideal_commit']} | {r['regret']:.0f} |"
+                     for r in sensitivity(demand, prices, spot_share=spot_share))
+    overflow = (f"spot for {spot_share:.0%} (checkpointed training) and on-demand for the rest"
+                if spot_share else "on-demand")
+    return text.format(title=title, commit=b["commit"], overflow_desc=overflow, hours=len(demand),
+                       peak=max(demand), median=statistics.median(demand), source=source,
+                       break_even=f"{break_even_utilisation(prices['committed'], prices['on_demand']):.0%}",
+                       total=f"{b['total']:.0f}", idle=b["idle_committed_gpu_h"], regret_rows=rows)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("demand", help="JSON list of GPUs needed per hour")
@@ -61,6 +78,8 @@ if __name__ == "__main__":
     ap.add_argument("--on-demand", type=float, required=True)
     ap.add_argument("--spot", type=float, required=True)
     ap.add_argument("--spot-share", type=float, default=0.0)
+    ap.add_argument("--memo", help="write a filled capacity memo to this path")
+    ap.add_argument("--title", default="GPU commitment")
     a = ap.parse_args()
     with open(a.demand) as f:
         dem = json.load(f)
@@ -71,3 +90,8 @@ if __name__ == "__main__":
     for row in sensitivity(dem, pr, spot_share=a.spot_share):
         print(f"if on-demand drops {row['on_demand_drop']:.0%}: regret {row['regret']:.0f} "
               f"(ideal commit {row['ideal_commit']})")
+
+    if a.memo:
+        with open(a.memo, "w") as f:
+            f.write(memo(dem, pr, a.spot_share, a.title, a.demand))
+        print(f"memo written to {a.memo}")
