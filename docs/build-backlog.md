@@ -52,7 +52,7 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B19 | `docs/interview-questions.md`: 30 questions with "listen for" lines, at least 8 on serving and GPU; `design/` 3 system designs with a 40-minute script each | M17 | 27, 28 | 30 questions, 3 designs | written |
 | B20 | CKS remaining domains (cluster-hardening, system-hardening, supply-chain, runtime) and the missing READMEs for `cks/cluster-setup/03`, `04`. Low priority: CKS is deferred until 5 ads name it | phase 1+ | none | To convention | written |
 | B21 | Phase 1 modules M19-M23 materials (GPU scheduling, Kueue, vLLM at scale, GPU cost) | M19-M23 | after day 30 | One folder each | written |
-| B22 | Add a "Sources" section to every lesson README citing the public sources in `docs/enterprise-patterns.md` that it borrows from (open each source first; mark unopened ones not checked). Never employer material | all | all | Every lesson README has Sources | todo |
+| B22 | Add a "Sources" section to every lesson README citing the public sources in `docs/enterprise-patterns.md` that it borrows from (open each source first; mark unopened ones not checked). Never employer material | all | all | Every lesson README has Sources | written |
 
 ## Done log
 
@@ -81,4 +81,5 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B18: Go taster kgpu (pure functions with tests, client-go CLI) | d4d663f |
 | 2026-12-01 | B19: 30 interview questions, 3 system designs | 7940e60 |
 | 2026-12-01 | B20: CKS cluster-setup READMEs 03-04, first scenario in cluster-hardening, system-hardening, supply-chain, runtime | 181d5eb |
-| 2026-12-01 | B21: Phase 1 GPU materials (time-slicing, Kueue, KEDA on queue depth, GPU cost rules) with tests | see git log |
+| 2026-12-01 | B21: Phase 1 GPU materials (time-slicing, Kueue, KEDA on queue depth, GPU cost rules) with tests | bfd2bd9 |
+| 2026-12-01 | B22: Sources sections added to 61 lesson READMEs (all marked not checked unless opened) | see git log |

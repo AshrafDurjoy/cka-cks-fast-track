@@ -98,3 +98,7 @@ Break variants: remove `ingressClassName` (nothing serves it), or change `pathTy
 ## Cloud Foundation tie-back
 
 An Ingress is an ALB listener rule set, and the controller is the AWS Load Balancer Controller that turns it into real rules. Host plus path routing to two Services is the same as one ALB with host-header and path-pattern conditions forwarding to two target groups, which is how a shared ingress account often fronts several workload accounts. `ingressClassName` is the decision about which load balancer owns a rule, like choosing the shared internet-facing ALB versus an internal one per account. The pinned controller version matters for the same reason you pin Terraform provider versions and patch ALB security policies: the ingress layer is internet-facing, and CVE-2025-1974 was a cluster takeover through it.
+
+## Sources
+
+- Kubernetes docs pages on Services, EndpointSlices, NetworkPolicy, Ingress, Gateway API and DNS (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

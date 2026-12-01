@@ -83,3 +83,7 @@ This is the "user data or launch template drift" incident. In an EKS or self-man
 - Treat the kubelet drop-in like an SCP or permission set: one owner, one source of truth in Terraform, versioned, rolled through a sandbox account (for example `acme-sandbox`) before the business landing zone.
 - Your "systemctl cat" equivalent in AWS is `aws ec2 describe-launch-template-versions` and diffing the rendered user data between versions.
 - Add a canary in the node group rollout: if new nodes do not reach Ready in N minutes, stop the instance refresh. That is the same pattern as a CloudFormation StackSet with a failure tolerance of zero.
+
+## Sources
+
+- Kubernetes docs task pages "Debug Pods", "Debug Services", "Troubleshooting Clusters" (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

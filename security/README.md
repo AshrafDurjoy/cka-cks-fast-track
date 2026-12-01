@@ -60,3 +60,7 @@ IRSA versus EKS Pod Identity: both give a pod its own IAM role. Pod Identity ski
 ## Cloud Foundation tie-back
 
 These are the cluster versions of three landing-zone controls you already run: SCP-style preventive guardrails (Pod Security at admission), least-privilege roles scoped by trust policy (IRSA, like cross-account roles with external IDs or source conditions), and a pipeline gate that blocks known-bad artefacts (like a config rule or Inspector finding that fails a deployment). In interviews, say it in that order: prevent, scope, detect.
+
+## Sources
+
+- Kubernetes docs "Pod Security Standards", the EKS Best Practices Guide (security), `aquasecurity/trivy-action` README, per `docs/enterprise-patterns.md`: not opened this cycle, not checked.

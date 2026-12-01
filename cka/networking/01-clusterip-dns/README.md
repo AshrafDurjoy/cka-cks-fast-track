@@ -104,3 +104,7 @@ Harder variant: create the Service with `kubectl create service clusterip web --
 ## Cloud Foundation tie-back
 
 A ClusterIP plus its CoreDNS name is the in-cluster version of an internal NLB fronted by a Route 53 private hosted zone record. In a landing zone you publish `api.acme-shared.internal` in a private hosted zone associated with the spoke VPCs, and consumers never hard-code the NLB IPs. Here the "hosted zone" is `cluster.local`, the "association" is the pod's `resolv.conf` search list, and the "target group" is the EndpointSlice that the controller keeps in sync with pod health, the way an NLB target group tracks ECS tasks. When you debug "the service is up but nothing connects", run the same three checks you would in AWS: does the name resolve (Route 53 / CoreDNS), does the target group have healthy targets (EndpointSlice), does the port match (listener port vs targetPort).
+
+## Sources
+
+- Kubernetes docs pages on Services, EndpointSlices, NetworkPolicy, Ingress, Gateway API and DNS (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

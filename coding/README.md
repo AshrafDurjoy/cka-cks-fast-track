@@ -40,3 +40,7 @@ Tests: `coding/tests/test_basics.py`, `test_algorithms.py`, `test_infra_parsing.
 ## Gate
 
 Phase 2 gate in `GOAL.md`: 2 medium problems in 45 minutes, four times in a row. This set is the floor, not the ceiling; after day 30, add new problems in the same shape (test first, worked solution with pattern, cost and variant).
+
+## Sources
+
+- Python standard library docs (`collections`, `heapq`, `ipaddress`): not opened this cycle, not checked. Problem patterns are common interview patterns, written fresh for this repo.

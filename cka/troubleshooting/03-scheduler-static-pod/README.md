@@ -77,3 +77,7 @@ Static pods are the control plane you do not normally see. On EKS, AWS runs the 
 - The `Events: <none>` reasoning is the same as debugging a stuck account vending request in Control Tower Account Factory: if the Service Catalog provisioned product shows no activity at all, the problem is the orchestrator (the Step Function or pipeline that should pick it up), not the request.
 - "Edit the source, not the mirror" is the Terraform drift rule. Changing a mirror pod is like hand-editing an SCP in the console when it is owned by a pipeline: it looks fixed, then the source wins.
 - Backup before edit maps to `terraform state pull > backup.tfstate` before a risky state operation.
+
+## Sources
+
+- Kubernetes docs task pages "Debug Pods", "Debug Services", "Troubleshooting Clusters" (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

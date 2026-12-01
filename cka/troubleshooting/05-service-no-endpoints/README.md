@@ -73,3 +73,7 @@ A Service with no endpoints is an ALB target group with zero healthy targets. A 
 - Same debugging order in both worlds: does the front door have targets (endpoints / registered targets), are the targets healthy (readiness / health check), is traffic allowed (NetworkPolicy / security groups and NACLs).
 - In a hub-and-spoke Transit Gateway design the same pattern shows up one level up: the route exists but the attachment's VPC route table or security group does not allow the port. Check each hop, never assume.
 - Tag and label discipline is a guardrail. A tagging policy in AWS Organizations and a label convention enforced by admission (Kyverno or ValidatingAdmissionPolicy) prevent both bugs at the source.
+
+## Sources
+
+- Kubernetes docs task pages "Debug Pods", "Debug Services", "Troubleshooting Clusters" (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

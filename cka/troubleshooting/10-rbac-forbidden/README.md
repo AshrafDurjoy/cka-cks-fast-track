@@ -52,3 +52,7 @@ Variant: write the Role and RoleBinding as YAML from `--dry-run=client -o yaml`,
 ## Cloud Foundation tie-back
 
 Same least-privilege thinking as an IAM role in a member account: allow the action, scope it to the resource, then prove the deny. `kubectl auth can-i` plays the part of the IAM policy simulator. RoleBinding to a ClusterRole is like attaching a managed policy but scoping it with a permissions boundary.
+
+## Sources
+
+- Kubernetes docs task pages "Debug Pods", "Debug Services", "Troubleshooting Clusters" (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

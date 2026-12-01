@@ -70,3 +70,7 @@ Variant: delete the CRD while `nightly` exists, and see that every Backup object
 ## Cloud Foundation tie-back
 
 A CRD plus an operator is how platform teams offer self-service: a team writes a small `Backup` or `Database` object, and the platform's controller builds the real thing with guardrails baked in. It is the cluster version of a Service Catalog product or an account-vending request: a narrow, validated interface in front of a lot of infrastructure.
+
+## Sources
+
+- Kubernetes docs pages on kubeadm upgrade, etcd operations, certificates, CSR, Helm and Kustomize (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

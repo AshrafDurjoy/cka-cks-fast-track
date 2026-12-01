@@ -56,3 +56,7 @@ Variant: instead of scaling to zero, edit the `coredns` ConfigMap and break one 
 ## Cloud Foundation tie-back
 
 This is the Kubernetes version of a spoke VPC whose DNS queries never reach the Route 53 Resolver inbound endpoint. The name exists, the path to the resolver does not. Debug in the same order: what resolver does the client use, is that resolver up, is the path to it open.
+
+## Sources
+
+- Kubernetes docs task pages "Debug Pods", "Debug Services", "Troubleshooting Clusters" (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

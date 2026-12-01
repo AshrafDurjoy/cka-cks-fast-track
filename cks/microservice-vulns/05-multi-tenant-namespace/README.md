@@ -107,3 +107,7 @@ Target: under 8 minutes.
 ## Cloud Foundation tie-back
 
 A namespace per tenant is the Kubernetes version of an account per workload from account vending. The pieces map directly: ResourceQuota is service quotas and AWS Budgets per account; LimitRange is the default instance sizes baked into the vending baseline; default-deny NetworkPolicy is a VPC with no routes except those you add, or a Transit Gateway route table that isolates spoke VPCs and allows only shared services (DNS here plays the part of the Route 53 Resolver endpoints in the shared services VPC); the custom Role that cannot edit NetworkPolicy is the permission boundary or SCP that stops the account admin from deleting the guardrails the platform team installed. In Terraform, all four objects belong in the tenant vending module, created with the namespace, never by the tenant.
+
+## Sources
+
+- Kubernetes docs "Pod Security Standards", "Encrypting Confidential Data at Rest", "Secrets" and multi-tenancy pages (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

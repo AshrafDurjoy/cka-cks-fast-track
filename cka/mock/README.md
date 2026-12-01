@@ -35,3 +35,7 @@ Rules that make it a fair test:
 ## Gate
 
 The 30-day plan's gate for sitting the exam: the last two mocks at least 15 points over the pass mark.
+
+## Sources
+
+- Linux Foundation CKA page (exam domains, simulator attempts): opened 2026-12-01, see `docs/30-day-plan.md` exam facts. Candidate Handbook (pass mark): not opened, not checked.

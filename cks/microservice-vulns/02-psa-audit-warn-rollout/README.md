@@ -86,3 +86,7 @@ Target: under 5 minutes.
 ## Cloud Foundation tie-back
 
 This is the same rollout you use for a new guardrail across an AWS Organization. `warn` and `audit` equal running an AWS Config rule or a Security Hub control in detective mode across all accounts and reading the findings. `enforce` equals attaching the deny SCP to the OU. The server-side dry run is the Kubernetes version of running the IAM policy simulator, or checking CloudTrail for the denied actions, before you attach the SCP. Staging `baseline` enforce plus `restricted` audit is the same as enforcing the "no public S3" SCP today while running the stricter "KMS CMK required" check as detective until workloads migrate.
+
+## Sources
+
+- Kubernetes docs "Pod Security Standards", "Encrypting Confidential Data at Rest", "Secrets" and multi-tenancy pages (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

@@ -52,3 +52,7 @@ Variant: add a second port entry instead of changing the first (one UDP, one TCP
 ## Cloud Foundation tie-back
 
 Same as a security group or network ACL rule that opens the right port on the wrong protocol, or an NLB listener created as UDP. Every field matches the design doc except the one you skimmed. Network reviews should read protocol and port as one value.
+
+## Sources
+
+- Kubernetes docs task pages "Debug Pods", "Debug Services", "Troubleshooting Clusters" (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

@@ -72,3 +72,7 @@ Variant: scale to 3, read the Pending reason, then replace the anti-affinity wit
 ## Cloud Foundation tie-back
 
 This is multi-AZ thinking at pod level. Hostname anti-affinity is "not on the same instance"; zone spread is the same rule as spreading subnets and Auto Scaling groups across availability zones. Prefer, do not require, unless you also own the capacity to satisfy the rule.
+
+## Sources
+
+- Kubernetes docs pages on Deployments, probes, resource management, HPA, ConfigMaps and Secrets, affinity (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

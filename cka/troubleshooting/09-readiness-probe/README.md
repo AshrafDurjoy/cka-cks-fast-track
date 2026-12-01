@@ -54,3 +54,7 @@ Variant: put the wrong port on a livenessProbe instead and fix it from the resta
 ## Cloud Foundation tie-back
 
 Same as an Auto Scaling group instance refresh that stalls because the new instances fail the load balancer health check. Old instances keep serving until new ones pass. A wrong health-check port or path in a launch template update is the classic cause.
+
+## Sources
+
+- Kubernetes docs task pages "Debug Pods", "Debug Services", "Troubleshooting Clusters" (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

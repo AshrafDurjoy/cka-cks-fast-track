@@ -58,3 +58,7 @@ Variant: add a second app (`gitops/apps/` plus `gitops/workloads/<name>/`) from 
 ## Cloud Foundation tie-back
 
 This is the same control as landing-zone changes through pull requests and a pipeline: no console changes, every change reviewed, drift detected and reverted. Argo CD's self-heal is the cluster version of AWS Config remediation, and `git revert` is the rollback plan the change ticket asks for.
+
+## Sources
+
+- `argoproj/argocd-example-apps` and the Argo CD docs on cluster bootstrapping (app of apps), per `docs/enterprise-patterns.md`: not opened this cycle, not checked.

@@ -87,3 +87,7 @@ Variant: set `externalTrafficPolicy: Local` and scale `echo` to 1. Run `verify.s
 ## Cloud Foundation tie-back
 
 A NodePort is the pattern an NLB uses with `instance` target type: the load balancer sends to the same port on every EC2 instance in the target group, and something on the instance (here kube-proxy) forwards to the right process. `externalTrafficPolicy: Cluster` versus `Local` is the same trade as cross-zone load balancing plus SNAT versus preserving client IP for security group and WAF rules. The node port range is also a guardrail question: if your platform team publishes a security group module for worker nodes, it must open `30000-32767` from the load balancer subnets only, never `0.0.0.0/0`, or every NodePort becomes internet-facing the moment a developer creates one. Treat that range like a port range in an SCP-backed network baseline.
+
+## Sources
+
+- Kubernetes docs pages on Services, EndpointSlices, NetworkPolicy, Ingress, Gateway API and DNS (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

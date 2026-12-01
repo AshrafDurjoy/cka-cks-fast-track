@@ -59,3 +59,7 @@ Variant: write a new rule from a blank file that fires when a Deployment has few
 ## Cloud Foundation tie-back
 
 Same shape as a CloudWatch alarm on an EC2 status check or a Lambda error count, routed through SNS to on-call with a runbook link. In a landing zone the platform team owns the baseline alarms every account gets; the cluster version is a shared PrometheusRule set every namespace inherits.
+
+## Sources
+
+- `prometheus-community/helm-charts` (kube-prometheus-stack values) and the Prometheus Operator PrometheusRule docs, per `docs/enterprise-patterns.md`: not opened this cycle, not checked.

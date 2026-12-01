@@ -71,3 +71,7 @@ Variant: add `O=readers` to the CSR subject and bind the Role to group `readers`
 ## Cloud Foundation tie-back
 
 This is why platform teams map Kubernetes access to the identity provider rather than issuing certificates: on EKS, access entries or the aws-auth mapping turn IAM Identity Center roles into Kubernetes groups, and RBAC binds the groups. A hand-made certificate is like a long-lived IAM access key: easy to issue, impossible to revoke cleanly.
+
+## Sources
+
+- Kubernetes docs pages on kubeadm upgrade, etcd operations, certificates, CSR, Helm and Kustomize (kubernetes.io, allowed in the exam): not opened this cycle, not checked.
