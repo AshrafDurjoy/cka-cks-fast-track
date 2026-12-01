@@ -1,0 +1,6 @@
+{
+  "gpu-a1": {"rack": "a", "block": "b1", "nic_gbps": 400},
+  "gpu-a2": {"rack": "a", "block": "b1", "nic_gbps": 400},
+  "gpu-a3": {"rack": "a", "block": "b1", "nic_gbps": 100},
+  "gpu-b1": {"rack": "b", "block": "b1", "nic_gbps": 400}
+}

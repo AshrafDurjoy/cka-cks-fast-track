@@ -154,4 +154,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B51: AI infra interview pack, GPU scheduler, sizing calculator, design 21, questions 31-33 (parts 2ef45fb, f6a7bd0) | 3bf4326 |
 | 2026-12-01 | B52: golden path, Backstage template, skeleton, renderer, Crossplane v2 TeamSpace, six-level map (parts d30c9ec, 4d77b6d) | c019605 |
 | 2026-12-01 | B53: OpenTelemetry Collector, gateway tracing, OTLP exporter, cardinality estimator and rules, six-level map (parts f5af856, 3d5c48f) | 7a8fe16 |
-| 2026-12-01 | B54: platform MCP server, controls, HTTP and stdio, read-only RBAC, governance, six-level map (parts 04efbd9, a958e7f) | see git log |
+| 2026-12-01 | B54: platform MCP server, controls, HTTP and stdio, read-only RBAC, governance, six-level map (parts 04efbd9, a958e7f) | c293f70 |
