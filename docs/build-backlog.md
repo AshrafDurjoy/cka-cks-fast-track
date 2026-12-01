@@ -172,4 +172,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B63: GPU buying mix, commit calculator, memo, usage join, design 22, six-level map (parts b5367e3, 7db84a7) | ad67043 |
 | 2026-12-01 | B65: LWS and DisaggregatedSet lab, group availability model, six-level map (part a647c6d) | 7d588a8 |
 | 2026-12-01 | B66: predictive GPU scaling, lead time, forecast, KEDA cron export, warm pool, six-level map (parts 830604a, e030d5b) | 03b75d4 |
-| 2026-12-01 | B67: serving stack decision guide, design 23, stack chooser, six-level map | see git log |
+| 2026-12-01 | B67: serving stack decision guide, design 23, stack chooser, six-level map | bcde5b2 |
