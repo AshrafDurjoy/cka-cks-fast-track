@@ -1,0 +1,29 @@
+# Test strategy: six levels for everything built
+
+Status: applies to B43 onward, and to older items when they are touched. Each item records which levels ran where.
+
+## Levels
+
+| Level | Question it answers | Tool in this repo | Where it runs |
+| --- | --- | --- | --- |
+| 1. Unit | Does each function do the right thing in isolation? | `unittest`, `go test`, `cargo test`, `bats`, `terraform test` with mocks | Build laptop, CI, M1 |
+| 2. Integration | Do two real parts work together (code plus a real API server, a real model server, a real database)? | `tests/integration/` scripts against kind, LocalStack, llama.cpp; `go test -tags integration` with envtest | M1, CI (kind) |
+| 3. Functional | Does one feature do what its README says, from the outside? | Lesson `verify.sh` (must fail before the fix, pass after) via `scripts/run-scenario.sh` | M1, CI (kind) |
+| 4. End to end | Does the whole flow work from start to finish? | `make pN-up`, the flow, `make pN-down`, with a smoke check script | M1, CI for kind-only flows |
+| 5. Acceptance | Is the backlog item done as written? | `acceptance.md` per item: Given/When/Then lines, each with the command or check that proves it | Ashraf, on the M1 |
+| 6. Performance | Is it fast enough and does it hold under load? | `tools/python/bench.py` or a small load script with stated thresholds (p95 latency, throughput); result table in the README | M1 (numbers only count from real runs) |
+
+## Rules
+
+1. Tests first at levels 1 and 3, as before.
+2. Every item ships with: unit tests that run on the build laptop, an integration test script, a functional `verify.sh` or equivalent, an end-to-end smoke script, an `acceptance.md`, and a performance check with a threshold.
+3. Thresholds are starting guesses until measured; mark them "not measured" until a real run sets them.
+4. Only level 1 can run on the build laptop (no clusters, no installs). The rest are written, syntax-checked and marked "not run" until the M1 or CI runs them.
+5. CI (`.github/workflows/labs.yml`) runs levels 1 and 3 now; levels 2 and 4 are added per item where they fit in kind.
+
+## Per-item record
+
+Add this table to each item's README:
+
+| Level | File | Ran where | Result |
+| --- | --- | --- | --- |

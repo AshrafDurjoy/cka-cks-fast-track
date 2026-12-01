@@ -73,6 +73,10 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B40 | MLOps: `ai-infra/mlops/` MLflow tracking and model registry on kind, a small sklearn model trained and registered, served with KServe (CPU) or MLServer, a promotion step from staging to production by registry alias | MLO 2R 3N | phase 2 | Free on M1 | written |
 | B41 | Rust taster: `tools/rust/podcount` CLI reading `kubectl get pods -o json` from stdin and printing counts by phase and namespace, with unit tests first (cargo test), README comparing to the Python and Go versions | Rust 4 | phase 2 | cargo test | written |
 | B42 | Kits for M30-M33: `docs/open-source-first-pr.md` (finding good first issues in kubernetes, kueue, kuberay, dcgm-exporter, building and testing locally, PR etiquette), `docs/staff-stories.md` (scope, teams, money or hours saved, templates), `docs/mock-onsite.md` (a full loop script per track with timings and scoring) | M30-M33 | phase 2-3 | Templates | written |
+| B43 | GPU bin-packing and fragmentation: `gpu/binpack/` simulator (tests first) comparing spread vs most-allocated for mixed 1-8 GPU jobs on 8-GPU nodes; kube-scheduler profile with NodeResourcesFit MostAllocated on nvidia.com/gpu; fake-GPU kind scenario; all six test levels per docs/test-strategy.md | Together AI ad | phase 1 | Free on M1 | todo |
+| B44 | LLM gateway service: `ai-infra/llm-gateway/` asyncio service in front of OpenAI-compatible backends: per-team token budgets, token bucket, least-loaded routing with fallback, streaming passthrough, /metrics; all six test levels | Scale ad | phase 1 | Free on M1 | todo |
+| B45 | Bare-metal Kubernetes: `labs/baremetal/` kubeadm or Talos on Lima VMs, MetalLB L2, local storage, node maintenance runbook, Cluster API note; all six test levels | Speechmatics ad | phase 2 | Free on M1 | todo |
+| B46 | Platform job API: `tools/go/jobapi/` Go HTTP API with a Backend interface (Kubernetes Job, Kueue, RayJob, Slurm) and fakes; all six test levels | Together AI ad | phase 2 | go test | todo |
 
 ## Done log
 
@@ -122,4 +126,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B39: Kyverno policies with kyverno test cases, cosign verifyImages, Gatekeeper comparison | 39a629f |
 | 2026-12-01 | B40: MLOps with MLflow registry, promotion gate with tests, serving by alias | 562b7ab |
 | 2026-12-01 | B41: Rust podcount CLI with unit tests (not run: toolchain broken here) | 7187b05 |
-| 2026-12-01 | B42: kits for M30-M33 (first open-source PR, Staff stories, mock onsite) | see git log |
+| 2026-12-01 | B42: kits for M30-M33 (first open-source PR, Staff stories, mock onsite) | 4ad7f32 |
