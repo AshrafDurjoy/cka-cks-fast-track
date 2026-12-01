@@ -1,0 +1,20 @@
+# Scale vLLM on requests waiting in its queue, not on CPU. Status: not run.
+# KEDA API version and vLLM metric name are from memory (not checked); confirm with curl <vllm>/metrics.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: vllm
+  namespace: gpu-serve
+spec:
+  scaleTargetRef:
+    name: vllm
+  minReplicaCount: 1
+  maxReplicaCount: 4
+  pollingInterval: 15
+  cooldownPeriod: 600
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://kps-kube-prometheus-stack-prometheus.monitoring.svc:9090
+        query: sum(vllm:num_requests_waiting{namespace="gpu-serve"})
+        threshold: "5"

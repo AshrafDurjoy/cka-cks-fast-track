@@ -1,0 +1,52 @@
+# GPU cost, waste and chargeback (Phase 1, roadmap M23)
+
+Lab: cluster with kube-prometheus-stack and the DCGM exporter (GPU sessions)
+Status: not run
+
+## Scenario
+
+Leadership asks which teams spend the GPU budget and how much of it is wasted. Produce per-team GPU-hours, average utilisation, a cost figure, and an alert when GPUs sit requested but idle.
+
+## Solution
+
+```bash
+kubectl apply -f gpu/cost/gpu-cost-rules.yaml
+python3 -m tools.python.promq --query 'namespace:gpu_requested:sum'
+python3 -m tools.python.promq --query 'namespace:gpu_utilisation:avg'
+python3 -m tools.python.promq --query 'namespace:gpu_hours:increase1d'
+```
+
+Cost per team per day = `namespace:gpu_hours:increase1d` x hourly price per GPU (instance price / GPUs per instance, from the AWS pricing page). Write it as a weekly table:
+
+| Week | Team (namespace) | GPU-hours | Avg utilisation | Cost | Idle GPU-hours |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
+## Explanation
+
+| Rule | Meaning | Caveat |
+| --- | --- | --- |
+| `namespace:gpu_requested:sum` | GPUs each team holds right now | Requested, not used |
+| `namespace:gpu_utilisation:avg` | How busy those GPUs are | `GPU_UTIL` only says a kernel ran, not how efficiently |
+| `namespace:gpu_hours:increase1d` | Rough GPU-hours per day | An approximation from averaged samples; reconcile with the bill |
+| `GPURequestedButIdle` | Held but under 5% for 2 hours | Info level: a cost signal, not a page |
+
+The two levers this reveals: give back idle GPUs (scale to zero, Kueue quotas) and pack more work per GPU (batching, time-slicing, MIG).
+
+## Break it and redo
+
+1. Run a pod that requests a GPU and sleeps; wait for the alert.
+2. Compare one week's GPU-hours from Prometheus with Cost Explorer for the GPU node group (tagged `CostCentre`). Explain the gap.
+
+## Timed results
+
+| Date | Attempt | Time | Notes |
+| --- | --- | --- | --- |
+
+## Cloud Foundation tie-back
+
+This is cost allocation tags and showback, one layer down: the account bill says the GPU node group cost X, these rules split X across teams by what they held. Combined with the cost-tag guardrail, every GPU hour has an owner.
+
+## Sources
+
+- `NVIDIA/dcgm-exporter` docs, kube-state-metrics metric docs (`docs/enterprise-patterns.md`): not opened this cycle, not checked.

@@ -1,0 +1,28 @@
+# GPU cost and waste rules. Status: not run.
+# Assumes the DCGM exporter adds a namespace label to its metrics (pod-resources integration, not checked)
+# and kube-state-metrics exposes pod resource requests (metric name not checked).
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: gpu-cost
+  namespace: monitoring
+spec:
+  groups:
+    - name: gpu-cost-recording
+      rules:
+        - record: namespace:gpu_requested:sum
+          expr: sum by (namespace) (kube_pod_container_resource_requests{resource="nvidia_com_gpu"})
+        - record: namespace:gpu_utilisation:avg
+          expr: avg by (namespace) (DCGM_FI_DEV_GPU_UTIL)
+        - record: namespace:gpu_hours:increase1d
+          expr: sum by (namespace) (avg_over_time(namespace:gpu_requested:sum[1d])) * 24
+    - name: gpu-cost-alerts
+      rules:
+        - alert: GPURequestedButIdle
+          expr: namespace:gpu_requested:sum > 0 and namespace:gpu_utilisation:avg < 5
+          for: 2h
+          labels:
+            severity: info
+          annotations:
+            summary: "{{ $labels.namespace }} holds GPUs that have been under 5% busy for 2 hours"
+            runbook: observability/runbooks/gpu-idle.md

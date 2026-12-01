@@ -1,0 +1,18 @@
+# Time-slicing for the NVIDIA device plugin: each physical GPU is advertised as 4. Status: not run.
+# Config format is from memory (not checked); confirm against the k8s-device-plugin README.
+# Install with the chart value config.name=time-slicing-config (flag name not checked).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: time-slicing-config
+  namespace: nvidia-device-plugin
+data:
+  any: |-
+    version: v1
+    flags:
+      migStrategy: none
+    sharing:
+      timeSlicing:
+        resources:
+          - name: nvidia.com/gpu
+            replicas: 4
