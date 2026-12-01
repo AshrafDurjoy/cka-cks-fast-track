@@ -4,6 +4,9 @@ Lab: EKS sandbox (terraform/eks-lab) with one GPU node
 Status: not run
 Cost: real money from node start to `terraform destroy`. Time-box to 2 to 4 hours. Budget alarm first. This is your spend decision (plan day 23, roadmap M13).
 
+
+**Free M1 path:** see `docs/m1-free-path.md` (row for this lesson). Do the free path first, then spend only to confirm what it cannot show.
+
 ## Scenario
 
 Run the same benchmark as the CPU lesson (`ai-infra/llamacpp`) on one GPU with vLLM, and produce the numbers interviewers ask for: time to first token, p50 and p95 latency, tokens per second, GPU memory, and cost per million tokens. Then tear everything down and record the bill.

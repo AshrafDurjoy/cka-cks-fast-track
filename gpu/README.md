@@ -9,3 +9,5 @@ Status: not run. GPU is in 5 of the 20 counted ads, mostly labs and GPU companie
 | `tests/test_gpu.py` | Manifest tests (`python3 -m unittest discover -s gpu/tests -t gpu`, needs PyYAML) |
 
 Spend log: `docs/gpu-spend.md`.
+
+**Free M1 path:** see `docs/m1-free-path.md` (row for this lesson). Do the free path first, then spend only to confirm what it cannot show.

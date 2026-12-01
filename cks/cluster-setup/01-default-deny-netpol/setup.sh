@@ -7,8 +7,8 @@ export KUBE_CONTEXT="${KUBE_CONTEXT:-kind-cks}"
 NS=cks-cs-01
 
 ensure_ns "$NS"
-kc -n "$NS" create deployment web --image=nginx:1.27 --dry-run=client -o yaml | kc apply -f - >/dev/null
-kc -n "$NS" create deployment api --image=nginx:1.27 --dry-run=client -o yaml | kc apply -f - >/dev/null
+kc -n "$NS" create deployment web --image=nginx:1.27.3 --dry-run=client -o yaml | kc apply -f - >/dev/null
+kc -n "$NS" create deployment api --image=nginx:1.27.3 --dry-run=client -o yaml | kc apply -f - >/dev/null
 kc -n "$NS" expose deployment web --port=80 --dry-run=client -o yaml | kc apply -f - >/dev/null
 kc -n "$NS" expose deployment api --port=80 --dry-run=client -o yaml | kc apply -f - >/dev/null
 kc -n "$NS" apply -f - >/dev/null <<'YAML'
@@ -21,7 +21,7 @@ metadata:
 spec:
   containers:
     - name: client
-      image: busybox:1.36
+      image: busybox:1.36.1
       command: ["sleep", "36000"]
 ---
 apiVersion: v1
@@ -33,7 +33,7 @@ metadata:
 spec:
   containers:
     - name: client
-      image: busybox:1.36
+      image: busybox:1.36.1
       command: ["sleep", "36000"]
 YAML
 kc -n "$NS" rollout status deployment/web --timeout=120s >/dev/null

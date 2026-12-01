@@ -2,6 +2,9 @@
 
 Status: not run. Plan day 20. Roadmap M11. Security or IAM is in 6 of the 20 counted ads; governance in 5. Deeper CKS drills live in `cks/` (for example `cks/microservice-vulns/01-psa-enforce-restricted`).
 
+
+**Free M1 path:** IRSA uses `terraform test` mocks and LocalStack for IAM; see `docs/m1-free-path.md`.
+
 ## Scenario
 
 Harden the Project 1 platform in three layers: pods cannot run privileged or as root (Pod Security `restricted`), a workload gets AWS access only through its own service account (IRSA), and CI blocks images with known high or critical vulnerabilities.
