@@ -1,0 +1,13 @@
+# Two containers, one pod. Status: not run.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pair
+spec:
+  containers:
+    - name: app
+      image: busybox:1.36.1
+      command: ["sleep", "3601"]
+    - name: sidecar
+      image: busybox:1.36.1
+      command: ["sleep", "3600"]
