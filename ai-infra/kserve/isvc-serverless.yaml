@@ -1,0 +1,23 @@
+# Serverless mode (Knative): scales to zero after idle, wakes on the first request (cold start),
+# and splits traffic for a canary. Apply once, then change storageUri and apply again: the new
+# revision gets canaryTrafficPercent of requests. Field names from memory, not checked. Status: not run.
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: iris-serverless
+  namespace: kserve-lab
+  annotations:
+    serving.kserve.io/deploymentMode: Serverless
+spec:
+  predictor:
+    minReplicas: 0
+    maxReplicas: 3
+    scaleMetric: concurrency
+    scaleTarget: 4
+    canaryTrafficPercent: 10
+    model:
+      modelFormat: {name: sklearn}
+      storageUri: gs://kfserving-examples/models/sklearn/1.0/model
+      resources:
+        requests: {cpu: 100m, memory: 256Mi}
+        limits: {memory: 512Mi}
