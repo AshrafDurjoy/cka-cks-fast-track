@@ -1,0 +1,152 @@
+<!doctype html>
+<!-- Course browser for this repo. Status: not run in a browser yet.
+     Build the index, then serve the repo root on localhost only:
+       python3 tools/site/build_index.py && python3 -m http.server 8000 --bind 127.0.0.1
+     open http://127.0.0.1:8000/site/
+     Markdown is rendered with marked from a CDN (version pinned, not checked); without it the raw text shows. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CKA, CKS and AI infra course</title>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+  :root { --bg:#fff; --fg:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea; --accent:#0a66c2; --code:#f5f5f7; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1c1c1e; --fg:#f2f2f7; --muted:#a1a1a6; --line:#38383a; --accent:#64a8ff; --code:#2c2c2e; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); display:flex; height:100vh; }
+  nav { width:320px; border-right:1px solid var(--line); display:flex; flex-direction:column; }
+  nav header { padding:12px; border-bottom:1px solid var(--line); }
+  nav h1 { font-size:15px; margin:0 0 8px; }
+  #q { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); }
+  #count { color:var(--muted); font-size:12px; margin-top:6px; }
+  #tree { overflow:auto; flex:1; padding:6px 0 20px; }
+  details summary { cursor:pointer; padding:4px 12px; font-weight:600; text-transform:capitalize; }
+  a.doc { display:block; padding:3px 12px 3px 26px; color:var(--fg); text-decoration:none; font-size:13.5px; }
+  a.doc:hover, a.doc.active { background:var(--code); color:var(--accent); }
+  a.doc small { color:var(--muted); display:block; font-size:11.5px; }
+  main { flex:1; overflow:auto; padding:24px 40px 80px; }
+  article { max-width:900px; }
+  .meta { color:var(--muted); font-size:13px; margin-bottom:12px; }
+  .badge { display:inline-block; padding:1px 8px; border-radius:10px; background:var(--code); margin-right:6px; }
+  pre, code { background:var(--code); border-radius:6px; font:13px/1.45 ui-monospace, Menlo, monospace; }
+  pre { padding:12px; overflow:auto; }
+  code { padding:1px 4px; }
+  pre code { padding:0; }
+  table { border-collapse:collapse; margin:12px 0; }
+  th, td { border:1px solid var(--line); padding:5px 9px; text-align:left; vertical-align:top; }
+  a { color:var(--accent); }
+  mark { background:#ffe58f; color:#000; }
+</style>
+</head>
+<body>
+<nav>
+  <header>
+    <h1>Course browser</h1>
+    <input id="q" type="search" placeholder="Search titles, paths and text" autocomplete="off">
+    <div id="count"></div>
+  </header>
+  <div id="tree"></div>
+</nav>
+<main><article id="doc"><p>Loading index...</p></article></main>
+<script>
+"use strict";
+let DOCS = [];
+const byPath = new Map();
+
+function el(tag, attrs = {}, text) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function dirOf(path) { const i = path.lastIndexOf("/"); return i < 0 ? "" : path.slice(0, i + 1); }
+
+function resolve(base, href) {
+  const parts = (dirOf(base) + href).split("/");
+  const out = [];
+  for (const p of parts) { if (p === "..") out.pop(); else if (p !== "." && p !== "") out.push(p); }
+  return out.join("/");
+}
+
+function renderTree(list) {
+  const tree = document.getElementById("tree");
+  tree.replaceChildren();
+  const groups = new Map();
+  for (const d of list) { if (!groups.has(d.section)) groups.set(d.section, []); groups.get(d.section).push(d); }
+  const q = document.getElementById("q").value.trim();
+  for (const [section, docs] of groups) {
+    const det = el("details");
+    if (q || section === "(top)") det.open = true;
+    det.appendChild(el("summary", {}, `${section} (${docs.length})`));
+    for (const d of docs) {
+      const a = el("a", { class: "doc", href: "#" + d.path }, d.title);
+      a.appendChild(el("small", {}, d.path));
+      det.appendChild(a);
+    }
+    tree.appendChild(det);
+  }
+  document.getElementById("count").textContent = `${list.length} of ${DOCS.length} pages`;
+}
+
+function filter() {
+  const terms = document.getElementById("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const list = terms.length === 0 ? DOCS : DOCS.filter(d => {
+    const hay = (d.title + " " + d.path + " " + d.text).toLowerCase();
+    return terms.every(t => hay.includes(t));
+  });
+  renderTree(list);
+}
+
+function show(path) {
+  const d = byPath.get(path) || byPath.get("README.md");
+  if (!d) return;
+  document.querySelectorAll("a.doc").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + d.path));
+  const art = document.getElementById("doc");
+  art.replaceChildren();
+  const meta = el("div", { class: "meta" });
+  meta.appendChild(el("span", { class: "badge" }, d.section));
+  if (d.status) meta.appendChild(el("span", { class: "badge" }, "status: " + d.status));
+  meta.appendChild(el("span", {}, d.path));
+  if (d.scripts.length) {
+    meta.appendChild(el("div", {}, "Run: scripts/run-scenario.sh " + dirOf(d.path).replace(/\/$/, "") + "   (scripts: " + d.scripts.join(", ") + ")"));
+  }
+  art.appendChild(meta);
+  const body = el("div");
+  if (window.marked) {
+    body.innerHTML = marked.parse(d.text);  // own repo content only
+  } else {
+    body.appendChild(el("pre", {}, d.text));
+  }
+  body.querySelectorAll("a[href]").forEach(a => {
+    const href = a.getAttribute("href");
+    if (/^[a-z]+:/i.test(href) || href.startsWith("#")) return;
+    const target = resolve(d.path, href.split("#")[0]);
+    if (byPath.has(target)) a.setAttribute("href", "#" + target);
+    else if (byPath.has(target + "/README.md")) a.setAttribute("href", "#" + target + "/README.md");
+    else a.setAttribute("href", "../" + target);  // a script or folder: open the raw file
+  });
+  art.appendChild(body);
+  document.querySelector("main").scrollTop = 0;
+  document.title = d.title;
+}
+
+window.addEventListener("hashchange", () => show(decodeURIComponent(location.hash.slice(1))));
+document.getElementById("q").addEventListener("input", filter);
+
+fetch("manifest.json")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data => {
+    DOCS = data.docs;
+    DOCS.forEach(d => byPath.set(d.path, d));
+    filter();
+    show(decodeURIComponent(location.hash.slice(1)) || "README.md");
+  })
+  .catch(err => {
+    document.getElementById("doc").textContent =
+      "No manifest.json (" + err + "). Run: python3 tools/site/build_index.py, then serve the repo root.";
+  });
+</script>
+</body>
+</html>
