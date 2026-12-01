@@ -3,6 +3,9 @@
 Lab: EKS with GPU nodes (paid: budget alarm first, teardown after, see `gpu/session-1`)
 Status: not run
 
+
+**Free M1 path:** see `docs/m1-free-path.md` (row for this lesson). Do the free path first, then spend only to confirm what it cannot show.
+
 ## Scenario
 
 Extend the GPU session 1 deployment (`gpu/session-1/vllm.yaml`) so it scales out when requests start queueing, reuses work for repeated prompt prefixes, and can spread a larger model across GPUs.

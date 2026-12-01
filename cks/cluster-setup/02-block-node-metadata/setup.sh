@@ -7,7 +7,7 @@ export KUBE_CONTEXT="${KUBE_CONTEXT:-kind-cks}"
 NS=cks-cs-02
 
 ensure_ns "$NS"
-kc -n "$NS" create deployment catalog --image=nginx:1.27 --dry-run=client -o yaml | kc apply -f - >/dev/null
+kc -n "$NS" create deployment catalog --image=nginx:1.27.3 --dry-run=client -o yaml | kc apply -f - >/dev/null
 kc -n "$NS" expose deployment catalog --port=80 --dry-run=client -o yaml | kc apply -f - >/dev/null
 kc -n "$NS" apply -f - >/dev/null <<'YAML'
 apiVersion: v1
@@ -19,7 +19,7 @@ metadata:
 spec:
   containers:
     - name: app
-      image: busybox:1.36
+      image: busybox:1.36.1
       command: ["sleep", "36000"]
 YAML
 kc -n "$NS" rollout status deployment/catalog --timeout=120s >/dev/null
