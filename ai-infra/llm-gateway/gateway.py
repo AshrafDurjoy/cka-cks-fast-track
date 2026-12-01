@@ -4,6 +4,7 @@ The HTTP server with streaming is server.py.
 """
 
 import json
+import os
 import time
 from collections import defaultdict
 
@@ -76,13 +77,14 @@ def valid(body):
 
 
 class Gateway:
-    def __init__(self, backends, budgets, rate, burst, send, clock=time.monotonic, cooldown=30):
+    def __init__(self, backends, budgets, rate, burst, send, clock=time.monotonic, cooldown=30, tracer=None):
         self.router = Router(backends, cooldown, clock)
         self.budgets = Budgets(budgets)
         self.limiter = Limiter(rate, burst, clock)
         self.send = send  # send(url, body) -> (status, json_body)
         self.requests = defaultdict(int)
         self.tokens = defaultdict(int)
+        self.tracer = tracer  # tracer(span_dict) per backend call; see observability/otel/otlp.py
 
     def _count(self, team, code):
         self.requests[(team or "unknown", code)] += 1
@@ -116,14 +118,22 @@ class Gateway:
         status, err = self.precheck(team, body)
         if status != 200:
             return status, err
-        for url in self.router.order():
+        trace_id = os.urandom(16).hex() if self.tracer else None
+        for attempt, url in enumerate(self.router.order()):
             self.router.in_flight[url] += 1
+            start = time.time_ns()
             try:
                 status, resp = self.send(url, body)
             except OSError:
                 status, resp = 599, {"error": "backend unreachable"}
             finally:
                 self.router.in_flight[url] -= 1
+            if self.tracer:
+                self.tracer({"trace_id": trace_id, "span_id": os.urandom(8).hex(), "name": "backend call",
+                             "start_ns": start, "end_ns": time.time_ns(), "error": status >= 500,
+                             "attributes": {"gateway.team": team, "gateway.backend": url,
+                                            "gateway.attempt": attempt, "http.response.status_code": status,
+                                            "gen_ai.request.model": body.get("model")}})
             if status < 500:
                 self.router.mark_ok(url)
                 usage = resp.get("usage", {}) if isinstance(resp, dict) else {}
