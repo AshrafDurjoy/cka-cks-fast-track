@@ -1,0 +1,73 @@
+# Template, Status: not run. Copy to .github/workflows/ only when the OIDC roles, the S3 backend,
+# the repo variables and the "sandbox" environment protection rule exist (see gitops/README.md).
+# Action major versions are not checked; pin to commit SHAs before relying on this.
+name: terraform-eks-lab
+
+on:
+  pull_request:
+    paths: ["terraform/eks-lab/**"]
+  push:
+    branches: [main]
+    paths: ["terraform/eks-lab/**"]
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: terraform-eks-lab
+  cancel-in-progress: false
+
+env:
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform/eks-lab
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse to run without a remote backend
+        run: grep -q 'backend "s3"' ./*.tf || { echo "Add an S3 backend first (see gitops/README.md)"; exit 1; }
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ vars.TERRAFORM_VERSION }}
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: terraform fmt -check -recursive
+      - run: terraform init -input=false
+      - run: terraform validate
+      - run: terraform plan -input=false -out=tfplan -var "alert_email=${{ vars.ALERT_EMAIL }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tfplan
+          path: terraform/eks-lab/tfplan
+          retention-days: 1
+
+  apply:
+    needs: plan
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: sandbox
+    defaults:
+      run:
+        working-directory: terraform/eks-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ vars.TERRAFORM_VERSION }}
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_APPLY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: tfplan
+          path: terraform/eks-lab
+      - run: terraform init -input=false
+      - run: terraform apply -input=false tfplan
