@@ -79,3 +79,7 @@ brew install colima kind kubectl
 colima start --cpu 4 --memory 8
 kind create cluster --config labs/kind-config.yaml
 ```
+
+## CI
+
+`.github/workflows/labs.yml` runs on every pull request and push to main: unit tests (Python, Go, bats, shellcheck), then every scenario on a kind cluster with `scripts/run-scenario.sh --all <folder>`. Each scenario must fail `verify.sh` before its solution and pass after. Scenarios with a `SKIP-CI` file (kubeadm lab, bpftrace, perf) run only on the M1. Run the same thing locally: `scripts/run-scenario.sh --all cka/workloads`.
