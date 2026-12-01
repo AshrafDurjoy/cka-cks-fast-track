@@ -34,7 +34,7 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B03 | `cka/workloads/` scenarios 01-06: rollout and rollback, probes, requests and limits, HPA, ConfigMap and Secret, node affinity and taints | M07 | 2, 6 | 6 scenarios to convention | written |
 | B04 | `cka/storage/` scenarios 01-04: StorageClass and dynamic provisioning, access modes, reclaim policy, PVC Pending | M07 | 6 | 4 scenarios to convention | written |
 | B05 | `observability/`: kube-prometheus-stack install script with pinned chart version, one PrometheusRule, alert fire-and-fix lesson, GPU metric names note (DCGM, not checked) | M05 | 5 | README, scripts, rule YAML parsed | written |
-| B06 | `cka/cluster-admin/` scenarios on the kubeadm lab: etcd backup and restore, control-plane upgrade, worker upgrade, certificate expiry check, RBAC user via CSR | M06 | 8-11 | 5 scenarios, `Lab: kubeadm` | todo |
+| B06 | `cka/cluster-admin/` scenarios on the kubeadm lab: etcd backup and restore, control-plane upgrade, worker upgrade, certificate expiry check, RBAC user via CSR | M06 | 8-11 | 5 scenarios, `Lab: kubeadm` | written |
 | B07 | `cka/cluster-admin/` Helm, Kustomize, CRD and operator scenarios | M06 | 10 | 3 scenarios | todo |
 | B08 | CKA mock set: one own 2-hour timed set built from existing scenario folders, with a scoring sheet | M07 | 12-15 | `cka/mock/README.md`, runner list | todo |
 | B09 | `coding/`: Python practice set for days 1-30, pattern by pattern, each with a worked solution, a cold variant and unittest tests | M02, M19 | daily | 30 problems, tests compile | todo |
@@ -61,4 +61,5 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B02: troubleshooting 06 and 07 added | 6a91d05 |
 | 2026-12-01 | B03: workloads 01-06 | afd61f7 |
 | 2026-12-01 | B04: storage 01-04 | c089de0 |
-| 2026-12-01 | B05: observability stack, rules with tests, alert lesson, runbooks, GPU metrics | see git log |
+| 2026-12-01 | B05: observability stack, rules with tests, alert lesson, runbooks, GPU metrics | 70ce666 |
+| 2026-12-01 | B06: cluster-admin 01-05 | see git log |
