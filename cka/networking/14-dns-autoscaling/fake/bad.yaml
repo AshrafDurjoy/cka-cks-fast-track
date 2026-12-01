@@ -1,0 +1,6 @@
+# Mistakes on purpose: a typo in a key, min of 1, and max below min.
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: coredns-autoscaler, namespace: kube-system}
+data:
+  linear: '{"nodePerReplica":16,"coresPerReplica":256,"min":3,"max":2}'
