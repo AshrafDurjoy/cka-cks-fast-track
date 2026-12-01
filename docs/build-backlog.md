@@ -163,4 +163,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B57: KServe raw with KEDA, serverless with canary, LLM KEDA sketch, replica calculator, six-level map (part c828e3b) | fb77e7a |
 | 2026-12-01 | B58: agent sandbox, policy checker, gVisor RuntimeClass, Agent Sandbox template, pool and claim, six-level map (part 81dd31a) | f70925e |
 | 2026-12-01 | B59: control plane at scale, APF scenario 09, Go 429 backoff client, etcd notes, six-level map (part 2dce437) | 53bac82 |
-| 2026-12-01 | B60: idle GPU cost, SM-activity idle finder, reaper, team cost, rules, six-level map (parts bb65d56, 2e7cc9e) | see git log |
+| 2026-12-01 | B60: idle GPU cost, SM-activity idle finder, reaper, team cost, rules, six-level map (parts bb65d56, 2e7cc9e) | 0f575d5 |
