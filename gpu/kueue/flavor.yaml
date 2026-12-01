@@ -1,0 +1,12 @@
+# The kind of GPU node the quota applies to. Status: not run. Kueue API version not checked.
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ResourceFlavor
+metadata:
+  name: gpu-node
+spec:
+  nodeLabels:
+    accelerator: gpu
+  tolerations:
+    - key: nvidia.com/gpu
+      operator: Exists
+      effect: NoSchedule
