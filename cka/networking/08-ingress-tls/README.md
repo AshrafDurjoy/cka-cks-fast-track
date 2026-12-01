@@ -3,6 +3,8 @@
 Lab: kind-cka
 Status: not run
 
+Note: the community ingress-nginx controller used here was announced as retired on 11 Nov 2025 and its repository was archived in March 2026 (search snippets, pages not opened). This lab still teaches the Ingress API, which the exam covers, and a lab cluster that is deleted afterwards is not exposed. Do not copy this controller into a real cluster. For the move to Gateway API see `cka/networking/12-ingress-to-gateway/`.
+
 ## Scenario
 
 `setup.sh` installs ingress-nginx (`controller-v1.12.1`, same as scenario 07), creates Service `secure` in `cka-net-08` (port 80, replies `secure-ok`) and generates a self-signed certificate and key for `secure.acme.local` with `openssl` into `./.work/tls.crt` and `./.work/tls.key` next to the scripts.
