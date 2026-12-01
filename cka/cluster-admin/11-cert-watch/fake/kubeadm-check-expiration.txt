@@ -1,0 +1,13 @@
+[check-expiration] Reading configuration from the cluster...
+[check-expiration] FYI: You can look at this config file with 'kubectl -n kube-system get cm kubeadm-config -o yaml'
+
+CERTIFICATE                EXPIRES                  RESIDUAL TIME   CERTIFICATE AUTHORITY   EXTERNALLY MANAGED
+admin.conf                 Dec 08, 2026 21:30 UTC   7d              ca                      no
+apiserver                  Dec 01, 2027 21:30 UTC   364d            ca                      no
+apiserver-etcd-client      Dec 20, 2026 21:30 UTC   18d             etcd-ca                 no
+controller-manager.conf    Nov 30, 2026 21:30 UTC   <invalid>       ca                      no
+front-proxy-client         Dec 01, 2027 21:30 UTC   364d            front-proxy-ca          no
+
+CERTIFICATE AUTHORITY   EXPIRES                  RESIDUAL TIME   EXTERNALLY MANAGED
+ca                      Nov 29, 2036 21:30 UTC   9y              no
+front-proxy-ca          Nov 29, 2036 21:30 UTC   9y              no

@@ -14,6 +14,7 @@ Status: not run. Layout and rules: `docs/conventions.md`.
 | 08 | CRDs and custom resources, what an operator adds | kind | 10 |
 | 09 | API Priority and Fairness: isolate a noisy client | kind | 15 |
 | 10 | Drain blocked by PodDisruptionBudgets: find and fix with pdb_check.py | kind | 10 |
+| 11 | Certificate watch: rank expiry from kubeadm and cert-manager with cert_watch.py | kubeadm | 11 |
 
 `etcd-backup-restore.md` is the older command note for scenario 01.
 
