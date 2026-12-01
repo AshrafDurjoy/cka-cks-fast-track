@@ -67,5 +67,22 @@ class RayService(unittest.TestCase):
         self.assertEqual(set(images(self.rs["spec"]["rayClusterConfig"])), set(images(rc["spec"])))
 
 
+@unittest.skipUnless(yaml, "PyYAML not installed")
+class RayJob(unittest.TestCase):
+    def setUp(self):
+        self.rj = load("rayjob.yaml")["RayJob"]
+
+    def test_runs_train_job_and_cleans_up(self):
+        self.assertIn("train_job.py", self.rj["spec"]["entrypoint"])
+        self.assertTrue(self.rj["spec"]["shutdownAfterJobFinishes"])
+        self.assertGreater(self.rj["spec"]["ttlSecondsAfterFinished"], 0)
+
+    def test_two_cpu_workers_same_image(self):
+        spec = self.rj["spec"]["rayClusterSpec"]
+        self.assertEqual(spec["workerGroupSpecs"][0]["replicas"], 2)
+        rc = load("raycluster.yaml")["RayCluster"]
+        self.assertEqual(set(images(spec)), set(images(rc["spec"])))
+
+
 if __name__ == "__main__":
     unittest.main()

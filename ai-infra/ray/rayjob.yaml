@@ -1,0 +1,48 @@
+# RayJob: a cluster that exists only for one training run, then is deleted. Status: not run.
+#   kubectl -n ai-ray-01 create configmap train-app --from-file=ai-infra/ray/train_job.py
+# torch is installed through the runtime env (needs network on the M1; CPU wheel on arm64 not checked).
+apiVersion: ray.io/v1
+kind: RayJob
+metadata:
+  name: train-linear
+  namespace: ai-ray-01
+spec:
+  entrypoint: python /home/ray/app/train_job.py
+  runtimeEnvYAML: |
+    pip:
+      - torch==2.5.1
+  shutdownAfterJobFinishes: true
+  ttlSecondsAfterFinished: 300
+  rayClusterSpec:
+    rayVersion: "2.40.0"
+    headGroupSpec:
+      rayStartParams:
+        dashboard-host: "0.0.0.0"
+        num-cpus: "0"
+      template:
+        spec:
+          containers:
+            - name: ray-head
+              image: rayproject/ray:2.40.0-aarch64
+              volumeMounts:
+                - {name: app, mountPath: /home/ray/app}
+              resources:
+                requests: {cpu: 500m, memory: 2Gi}
+                limits: {memory: 2Gi}
+          volumes:
+            - name: app
+              configMap: {name: train-app}
+    workerGroupSpecs:
+      - groupName: cpu
+        replicas: 2
+        minReplicas: 2
+        maxReplicas: 2
+        rayStartParams: {}
+        template:
+          spec:
+            containers:
+              - name: ray-worker
+                image: rayproject/ray:2.40.0-aarch64
+                resources:
+                  requests: {cpu: "1", memory: 2Gi}
+                  limits: {cpu: "1", memory: 2Gi}
