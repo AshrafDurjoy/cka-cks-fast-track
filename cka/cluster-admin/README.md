@@ -9,7 +9,9 @@ Status: not run. Layout and rules: `docs/conventions.md`.
 | 03 | Upgrade a worker node | kubeadm, after 02 | 10 |
 | 04 | Certificate expiry report and API server renewal | kubeadm | 11 |
 | 05 | User with a client certificate (CSR) and RBAC | kind | 11 |
-| 06+ | Helm, Kustomize, CRDs and operators (backlog B07) | kind | 10 |
+| 06 | Helm: install, upgrade, roll back (local chart) | kind | 10 |
+| 07 | Kustomize: base and a prod overlay | kind | 10 |
+| 08 | CRDs and custom resources, what an operator adds | kind | 10 |
 
 `etcd-backup-restore.md` is the older command note for scenario 01.
 
