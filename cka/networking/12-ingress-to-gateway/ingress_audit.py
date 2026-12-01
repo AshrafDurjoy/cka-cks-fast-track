@@ -36,7 +36,8 @@ NONE = {"configuration-snippet", "server-snippet", "auth-snippet", "stream-snipp
 NOTES = {
     "none": "no Gateway API equivalent; snippets run arbitrary nginx config and were called an unmaintainable security surface. "
             "Rewrite the behaviour with standard filters or a gateway-specific policy, or drop it",
-    "policy": "needs a controller-specific policy or a newer Gateway API feature; check what your chosen gateway supports",
+    "policy": "needs a controller-specific policy or a newer Gateway API feature (the Gateway API site lists user guides for timeouts, "
+              "retries and CORS, so some of these may be native now); check what your chosen gateway supports",
     "translatable": "has a Gateway API equivalent (HTTPRoute filter, match or weight)",
     "unknown": "not known to this tool; look it up before you migrate",
 }
@@ -121,6 +122,8 @@ if __name__ == "__main__":
     src = open(sys.argv[1]) if len(sys.argv) > 1 else sys.stdin
     try:
         docs = [d for d in yaml.safe_load_all(src) if d]
+        if not docs:
+            raise ValueError("no objects in the input (did kubectl fail?)")
         data = docs[0] if len(docs) == 1 else {"kind": "List", "items": [x for d in docs for x in (d.get("items", [d]) if isinstance(d, dict) else [])]}
         a = audit(data)
     except (ValueError, yaml.YAMLError) as e:
