@@ -78,6 +78,7 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B45 | Bare-metal Kubernetes: `labs/baremetal/` kubeadm or Talos on Lima VMs, MetalLB L2, local storage, node maintenance runbook, Cluster API note; all six test levels | Speechmatics ad | phase 2 | Free on M1 | todo |
 | B46 | Platform job API: `tools/go/jobapi/` Go HTTP API with a Backend interface (Kubernetes Job, Kueue, RayJob, Slurm) and fakes; all six test levels | Together AI ad | phase 2 | go test | todo |
 | B47 | Dynamic Resource Allocation (DRA) for GPUs: `gpu/dra/` concepts (DeviceClass, ResourceClaim, ResourceClaimTemplate, selectors with CEL), example claims for a whole GPU and a shared GPU, comparison with the device plugin `nvidia.com/gpu` model, a kind lab using the example DRA driver if it runs on arm64 (not checked); all six test levels | Sweep cycle 1: DRA is the new GPU request model (snippets, not opened) | phase 2 | Free on M1 if the example driver runs | todo |
+| B48 | Distributed inference: `ai-infra/llm-d/` concepts (prefill and decode disaggregation, KV-cache-aware routing, Gateway API Inference Extension InferencePool), a CPU-only kind lab routing between two llama.cpp pools by a simple cache-affinity rule (not real llm-d), the paid GPU path with llm-d well-lit paths, comparison with design 01 and B44; all six test levels | Sweep cycle 2: llm-d CNCF Sandbox 2026 (snippets) | phase 2 | CPU lab free, real llm-d paid | todo |
 
 ## Done log
 
