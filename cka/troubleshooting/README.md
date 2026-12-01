@@ -20,7 +20,8 @@ LAB_LIVE=1 SCENARIO_GLOB='cka/troubleshooting/*' bats tests/scenarios.bats   # s
 | 03 | Scheduler static pod broken | kubeadm | 8 |
 | 04 | kube-apiserver bad flag | kubeadm | 8 |
 | 05 | Service with no endpoints, then wrong targetPort | kind | 3 |
-| 06, 07 | Not written yet (backlog B02) | | 2 |
+| 06 | CrashLoopBackOff from a failing start command | kind | 2 |
+| 07 | Release stuck on ImagePullBackOff | kind | 2 |
 | 08 | Cluster DNS down (CoreDNS at zero) | kind, touches kube-system | 3 |
 | 09 | Rollout stuck on a bad readiness probe | kind | 2 |
 | 10 | RBAC: service account forbidden | kind | 11 |

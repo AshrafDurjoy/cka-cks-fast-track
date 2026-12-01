@@ -30,7 +30,7 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | # | Item | Roadmap | Plan day | Done when | Status |
 | --- | --- | --- | --- | --- | --- |
 | B01 | Rework `cka/troubleshooting/08`-`15` to the convention (setup, verify, solution, reset, README sections, `kc` helper, namespaces `cka-ts-NN`) | M03 | 3, 4, 6 | `tests/scenarios.bats` structure checks would pass for them | written |
-| B02 | Add `cka/troubleshooting/06` and `07` to close the numbering gap (pod crash from a bad command; image pull failure) | M03 | 2 | Same | todo |
+| B02 | Add `cka/troubleshooting/06` and `07` to close the numbering gap (pod crash from a bad command; image pull failure) | M03 | 2 | Same | written |
 | B03 | `cka/workloads/` scenarios 01-06: rollout and rollback, probes, requests and limits, HPA, ConfigMap and Secret, node affinity and taints | M07 | 2, 6 | 6 scenarios to convention | todo |
 | B04 | `cka/storage/` scenarios 01-04: StorageClass and dynamic provisioning, access modes, reclaim policy, PVC Pending | M07 | 6 | 4 scenarios to convention | todo |
 | B05 | `observability/`: kube-prometheus-stack install script with pinned chart version, one PrometheusRule, alert fire-and-fix lesson, GPU metric names note (DCGM, not checked) | M05 | 5 | README, scripts, rule YAML parsed | todo |
@@ -57,4 +57,5 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | --- | --- | --- |
 | 2026-12-01 | `tools/python` tools with tests (M02 part) | 610cf8c |
 | 2026-12-01 | Plan scenario references, module status, verified CKA facts | b3063b0 |
-| 2026-12-01 | B01: troubleshooting 08-15 reworked to the convention | see git log |
+| 2026-12-01 | B01: troubleshooting 08-15 reworked to the convention | b723a15 |
+| 2026-12-01 | B02: troubleshooting 06 and 07 added | see git log |
