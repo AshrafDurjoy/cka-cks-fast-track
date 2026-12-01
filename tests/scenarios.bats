@@ -51,7 +51,7 @@ scenarios() {
 }
 
 @test "no image uses the latest tag" {
-  run grep -rEn 'image: *[^ ]+:latest|image: *[a-z0-9./-]+$' cka cks ai-infra gitops observability 2>/dev/null
+  run grep -rEn 'image: *[^ ]+:latest|image: *[a-z0-9./-]+$' cka cks ai-infra platform mocks 2>/dev/null
   [ "$status" -ne 0 ] || { echo "$output"; false; }
 }
 

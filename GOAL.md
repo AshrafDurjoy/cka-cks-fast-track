@@ -1,84 +1,111 @@
-# GOAL: Build the whole personal course
+# GOAL: Market ready in 12 weeks
 
 ## One line
 
-Use my Cloud Foundation role as the edge. Add Kubernetes and AI platform skills on top, so I become the cloud platform engineer who can run AI workloads safely at enterprise scale. Not an ML, LLM or AI researcher.
+Be hireable as a Senior Cloud Platform Engineer for AI workloads in the UK. My Cloud Foundation work is the base. Kubernetes and the AI platform go on top. I learn only from working solutions, and I learn only the 20% that UK job ads ask for most.
 
-## The edge I already have
+## What "market ready" means (the finish line)
 
-From my Cloud Foundation work: landing zones, Control Tower, account vending, SCPs, Terraform at account scale, networking (Transit Gateway, DNS), CI/CD for infrastructure, security guardrails, cost and observability.
+I am market ready when all of these are true:
 
-Most AI engineers do not have this. Regulated firms (banks, insurers) need it before any AI workload can go live.
+1. CKA passed.
+2. Three portfolio projects run from one command, and I can explain each one in 2 minutes and in 10 minutes.
+3. I can draw each project's architecture from memory and defend every choice.
+4. I can fix 20 broken-cluster scenarios, each in under 6 minutes.
+5. I can answer 30 scenario-style interview questions out loud, without notes.
+6. 10 real UK ads checked: I meet at least 80% of the required skills in each.
+7. CV and LinkedIn rewritten around one line: "enterprise cloud foundation plus Kubernetes plus AI platform".
 
-## The augmentation (what I add)
+The CKS comes after this line. It adds a pay premium, but it is not needed to start applying.
 
-| Layer | Add | Why it pays |
+## The 80/20: what I learn, and what I cut
+
+Learn (the 20% that shows up in most ads):
+
+| Skill | Why | Proof |
 | --- | --- | --- |
-| Kubernetes | CKA, then CKS | Proves I can run the platform workloads sit on |
-| AI platform | Serve a model on Kubernetes, GPU scheduling, scaling | I understand what the AI team needs from the platform |
-| AI guardrails | Landing zone controls for AI: SCPs for model services, private endpoints, data boundaries, audit logging | Where my current role gives me a head start (my inference, to verify in job ads) |
-| AI cost control | GPU quotas, budgets, tagging, chargeback | GPUs are expensive. Someone must govern them |
-| Delivery | GitOps (ArgoCD or Flux), Terraform modules, Python tooling | Named in most UK platform ads |
+| Kubernetes operations | In almost every platform ad | CKA plus 20 scenarios |
+| Terraform for EKS | Most named IaC tool, and I already know it | Project 1 |
+| GitOps with ArgoCD | Named in most platform ads | Project 1 |
+| Prometheus and Grafana | On-call and reliability | Project 1 |
+| Kubernetes security basics: RBAC, NetworkPolicy, Pod Security | Regulated firms ask first | Projects 1 and 3 |
+| Serving a model on Kubernetes | The "AI platform" part of the role | Project 1 |
+| AI guardrails in a landing zone | My edge. Few AI engineers have it | Project 2 |
 
-I do not need: model training, research, prompt work, or deep ML maths.
+Cut for now (low return, or not asked for in the ads):
 
-## Target roles (to check against real ads)
+- Go and writing operators.
+- KubeRay, Kueue, multi-node GPU training.
+- Service mesh deep dives.
+- Model training, ML theory, prompt engineering.
+- Any tool that appears in fewer than 2 of my 10 counted ads.
 
-1. Senior Cloud Platform / Platform Engineer, enterprise, with AI workloads in scope.
-2. AI / ML Platform Engineer (infrastructure side, not modelling).
-3. Cloud security or governance lead for AI adoption.
-4. Later, optional: infrastructure roles at large AI companies. These are mostly coding-heavy Staff roles, so they are a stretch, not the plan.
+## How I learn (the only method)
 
-## Method (applies to every lesson)
+Every lesson follows the same six steps. No step is skipped.
 
-1. Show a working fix first. Run it on a real cluster or account.
-2. Explain every field and command: what it does, why it is needed, how to check it.
-3. Break it on purpose. Redo it, timed.
-4. Write the lesson: scenario, solution, explanation, timed result.
-5. Tie it back: where would this show up in my Cloud Foundation work?
+1. **Run it.** Start from a solution that works. Run it and watch it work.
+2. **Read it.** Go through every line: each YAML field, each flag, each resource.
+3. **Explain it.** Write in plain words what each part does and why it is there. If I cannot explain a line, I look it up in the official docs. I do not guess.
+4. **Break it.** Change one thing on purpose. Watch how it fails. Read the error.
+5. **Rebuild it.** Fix it from memory, timed. Then rebuild the whole thing from a blank file.
+6. **Tie it back.** One line: where would this show up in my Cloud Foundation work?
 
-## Steps
+Rules that keep it honest:
 
-| Step | Deliverable | Done when |
+- No guessing. A fact comes from a run I did or an official doc I opened. Anything else is marked "not checked".
+- Every command in the repo is marked "run" or "not run".
+- Times are real stopwatch times.
+- Scripts get tests first.
+- Nothing from L&G systems, accounts or internal docs goes in this repo.
+
+## The three portfolio projects (these are my interview stories)
+
+| Project | What it is | Shows |
 | --- | --- | --- |
-| 0 | Count skills in 10 real UK ads: 5 enterprise platform roles that mention AI, 3 AI platform roles, 2 frontier-lab roles | `docs/uk-market.md` uses my counts, and says whether "landing zone plus AI" is really asked for |
-| 1 | Lab: Colima + kind, 3 nodes, one script to rebuild | Lab rebuilds from scratch |
-| 2 | CKA, in weight order: troubleshooting, cluster admin, networking, workloads, storage | 10+ run and timed scenarios per domain |
-| 3 | Terraform: EKS cluster, VPC, remote state, reusable modules | Cluster built and destroyed by code |
-| 4 | GitOps with ArgoCD or Flux | One app synced, one rollback done |
-| 5 | Observability: Prometheus, Grafana, alerts | One alert fires and is fixed |
-| 6 | CKS, all six domains | 8+ run and timed scenarios per domain |
-| 7 | AI on Kubernetes, platform view: serve a small model, volume for weights, Ingress, HPA, NetworkPolicy, Pod Security | Runs from one command, with measured numbers |
-| 8 | AI guardrails in a landing zone: SCP examples, private endpoints, logging, tagging, GPU budgets | Written as Terraform, tested in a sandbox account |
-| 9 | GPU on a cloud cluster: node pool, taints, device plugin, cost per hour | Run once, torn down, cost recorded. Budget alarm first |
-| 10 | Mock exams | 3 CKA and 3 CKS, each under 2 hours, over the pass mark |
-| 11 | Optional: Python tooling with tests, small Go operator | Only if step 0 shows ads asking for it |
+| 1. AI-ready EKS platform | Terraform builds EKS. ArgoCD deploys apps. Prometheus watches. A small model is served behind a Service, with HPA, NetworkPolicy, Pod Security and a budget alarm | I can run a platform that AI teams use |
+| 2. AI landing zone guardrails | Terraform: SCPs for AI (regions, approved models, logging, GPU cost tags, VPC only), Bedrock invocation logging, VPC endpoints. Tested with `terraform test`, applied in a sandbox | I can make AI safe to adopt in a regulated firm |
+| 3. Kubernetes incident playbook | 20 runnable broken-cluster scenarios. Each has break, check, fix, explanation and my timed result | I can be on call for Kubernetes |
 
-## Quality rules
+Each project needs: a README with an architecture diagram, one-command up and down, measured numbers, and a "what broke and how I fixed it" section.
 
-- Every command in the repo was run. If not run, mark it "not run".
-- A figure from a paper, blog or search snippet is "snippet only" until I open the source.
-- Timed results are real stopwatch times.
-- Tests before code for any script (TDD).
-- Exam facts (weights, pass mark, version) checked against current CNCF pages before booking.
-- Nothing from L&G systems, accounts or internal docs goes into this personal repo. Use public or invented examples only.
-- No secrets in the repo. Private repo. Personal git identity only.
+## Plan (12 weeks, about 10 hours a week)
 
-## Exit criteria
+| Week | Focus | Done when |
+| --- | --- | --- |
+| 0 | Set up the Mac. `make lab-up`, `make verify`, `make selftest`. Check exam facts on the CNCF pages. Count skills in 10 UK ads | Lab works. Ad counts written in `docs/uk-market.md` |
+| 1 | Troubleshooting scenarios 01-10, using the six-step method | Each fixed in under 6 minutes |
+| 2 | Networking: Services, DNS, Ingress, NetworkPolicy. Scenarios 11-15 | Same |
+| 3 | Cluster admin: kubeadm upgrade, etcd backup and restore, RBAC. Scenarios 16-20 | Restore done twice, timed |
+| 4 | Workloads, scheduling, storage. CKA mock 1 | Mock score written down |
+| 5 | CKA mocks 2 and 3. Book and sit the CKA | **CKA passed** |
+| 6 | Project 1, part 1: Terraform EKS in a sandbox, budget first, ArgoCD | App deployed from Git, cluster destroyed by code |
+| 7 | Project 1, part 2: Prometheus, Grafana, alert, model served, HPA, NetworkPolicy, Pod Security | One alert fires and is fixed. Model numbers measured |
+| 8 | Project 2: guardrails module, tests, sandbox apply, deny tests | Every guardrail proven by a real AccessDenied |
+| 9 | Project 3 write-up. All three READMEs and diagrams | Each project explained out loud in 2 and 10 minutes |
+| 10 | Interview prep: 30 questions, architecture drawings, mock interview | Answered without notes |
+| 11 | CV, LinkedIn, 10 applications matched to the ad counts | **Market ready** |
+| 12 | Start the CKS while applying | First CKS domain done |
 
-1. CKA passed. Date: ____
-2. CKS passed. Date: ____
-3. One AI-on-Kubernetes project with a README, one-command run and measured numbers.
-4. One landing-zone-for-AI guardrails module, tested in a sandbox.
-5. CV rewritten around the edge: "enterprise cloud foundation plus Kubernetes plus AI platform".
-6. 10 applications sent, matched to the ad skill counts.
+If a week slips, cut scope inside the week. Do not move the CKA date.
+
+## After market ready (phase 2)
+
+1. CKS, all six domains, using the same six-step method.
+2. GPU node pool on EKS: taints, device plugin, cost per hour. Run once, measure, destroy.
+3. Only if the ads ask for them: Python platform tooling, Go operator.
 
 ## Not in scope
 
-- Model training, research, ML theory.
-- Anything that needs real money without my explicit decision.
-- Steps nobody asks for in the ads I counted. Cut them.
+- Becoming an ML, LLM or AI researcher.
+- Spending real money without my explicit decision. Budget alarm before any cloud build.
+- Learning anything no ad asks for.
 
-## Progress
+## Weekly check (Sunday, 15 minutes)
 
-Tracked in `docs/tracker.md`. Review every Sunday: what was run, what was not, what moves next.
+1. What did I run, and what did I only read?
+2. Which scenarios can I fix from memory, and how fast?
+3. Am I on track for the CKA date?
+4. What gets cut next week to stay on track?
+
+Tracked in `docs/tracker.md`.
