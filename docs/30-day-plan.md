@@ -36,8 +36,8 @@ Rest: day 7, 14 (after the exam), 21 and 28 are half days (4 hours, recall and w
 | 2 | Pods, Deployments, rollouts, probes, requests and limits | Files, JSON, YAML, CLI with argparse | Scenarios 01, 03, 04, 09 | Each under 6 min |
 | 3 | Services, DNS, Ingress | `subprocess` and HTTP calls | Scenarios 02, 08, 11, 12 | Same |
 | 4 | NetworkPolicy, CNI, how a packet moves pod to pod | Parse `kubectl get -o json` | Scenarios 06, 13. Install Calico if 06 fails | Same |
-| 5 | Observability: kube-prometheus-stack on kind, one alert | Script that queries the Prometheus API | Alert fires, then fixed | Alert screenshot in repo |
-| 6 | Config, Secrets, storage, scheduling, taints | Kubernetes Python client: list unhealthy pods | Scenarios 05, 14, 15 | Same |
+| 5 | Observability: kube-prometheus-stack on kind, one alert. GPU metric names from DCGM exporter (utilisation, memory, XID errors) and an idle-GPU alert rule | Script that queries the Prometheus API | Alert fires, then fixed | Alert screenshot in repo |
+| 6 | Config, Secrets, storage, scheduling, taints. GPU scheduling concepts: device plugin, extended resources, why GPUs are whole numbers | Kubernetes Python client: list unhealthy pods, and GPU requests vs capacity per node | Scenarios 05, 14, 15 | Same |
 | 7 | Half day: all 15 scenarios cold, timed | | | Times in tracker |
 
 ## Week 2: Cluster admin, then the exam (CKA part 2)
@@ -63,8 +63,8 @@ Cloud: personal sandbox account, budget alarm applied first, `terraform destroy`
 | 17 | Observability on EKS: SLOs, alerts, Grafana dashboard | Alert webhook receiver | One alert fires and resolves | Dashboard in repo |
 | 18 | On-call: runbooks, incident write-up, canary with Argo Rollouts | Timed problems | Bad canary rolled back by itself | Runbook written |
 | 19 | Security: IRSA, Pod Security restricted, image scanning in CI | Timed problems | Pipeline blocks a bad image | Same |
-| 20 | Model serving: llama.cpp on kind behind a Service, volume for weights | Benchmark script (TDD): TTFT, p50, p95, tokens per second | Benchmark table filled | Real numbers |
-| 21 | Half day: serving concepts (KV cache, batching, quantisation, memory sizing). Write them up | | | Write-up done |
+| 20 | Model serving: llama.cpp on kind behind a Service, volume for weights. Make the manifests GPU-ready (`nvidia.com/gpu` limit, toleration, node selector) | Benchmark script (TDD): TTFT, p50, p95, tokens per second | Benchmark table filled | Real numbers |
+| 21 | **GPU session 1** (your spend decision, 2-4 hours): one GPU node on EKS, NVIDIA GPU Operator, vLLM, same benchmark, cost per million tokens. Destroy after. Then serving concepts write-up (KV cache, batching, quantisation, memory sizing) | | GPU vs CPU table | Cost in `docs/gpu-spend.md` |
 
 Each day of weeks 3-4: 1 hour of distributed systems (replication, consensus, Raft, how etcd uses it, failure modes) instead of the recall block, plus 20 minutes of recall.
 
