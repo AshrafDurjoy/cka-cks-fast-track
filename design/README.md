@@ -1,6 +1,6 @@
 # System design practice
 
-Status: not run. Plan day 27 (3 designs, 40 minutes each, spoken and recorded). Roadmap M17 now, M27 (20 designs) in Phase 2. System design appears in 6 of the 20 counted ads and in every lab and trading-firm onsite described in `docs/research/hiring-bar.md`.
+Status: not run. Plan day 27 (3 designs, 40 minutes each, spoken and recorded). Roadmap M17 (designs 01-03) in the holiday month, M27 (all 20) in Phase 2: one new design a week, then each one again cold. System design appears in 6 of the 20 counted ads and in every lab and trading-firm onsite described in `docs/research/hiring-bar.md`.
 
 | Design | Topic |
 | --- | --- |
@@ -22,6 +22,8 @@ Status: not run. Plan day 27 (3 designs, 40 minutes each, spoken and recorded). 
 | `16-llm-gateway.md` | Routing, budgets and guardrails for model calls |
 | `17-rag-retrieval.md` | Permission-aware search over 10 million documents |
 | `18-service-discovery-dns.md` | DNS for 20 clusters and on-premises |
+| `19-cost-chargeback.md` | Spend per team across accounts, clusters and GPUs |
+| `20-paging-incidents.md` | Alert routing, escalation, incident records |
 
 The 40-minute shape, every time:
 1. Requirements and what is out of scope (5 minutes).
