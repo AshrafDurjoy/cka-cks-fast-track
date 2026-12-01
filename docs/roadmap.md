@@ -37,7 +37,7 @@ Each module names the ad count that justifies it. GPU work appears only where it
 | M02 | Python tools and coding practice, every day | Python 14 | `tools/`, `tools/python/` (pod health, GPU capacity, Prometheus, tag audit, alert sink, retry, benchmark, tests first) | written (tools), todo (`coding/` practice set) |
 | M03 | Kubernetes troubleshooting scenarios | Kubernetes 13, on-call 7 | `cka/troubleshooting/` | written: 01-15 to convention |
 | M04 | Networking and Linux: Services, DNS, NetworkPolicy, Ingress, Gateway API, iptables, conntrack, tcpdump | networking 10, Linux 6 | `cka/networking/` (11 scenarios) | written |
-| M05 | Observability: kube-prometheus-stack, one alert fires and is fixed | observability 12 | `observability/` | todo |
+| M05 | Observability: kube-prometheus-stack, one alert fires and is fixed | observability 12 | `observability/` | written |
 | M06 | Cluster admin: kubeadm, etcd, upgrade, RBAC, certificates, Helm, Kustomize, CRDs and operators, HA control plane (all in the CKA curriculum) | Kubernetes 13 | `cka/cluster-admin/`, `labs/kubeadm/` | written (kubeadm lab, etcd note). todo: `cka/cluster-admin/` scenarios (folder has none) |
 | M07 | CKA mocks and exam: 2 simulator attempts come with the exam (verified 2026-12-01), plus one own timed set. Also `cka/workloads/` and `cka/storage/` scenarios (both empty) | structure for Kubernetes | `cka/` | todo |
 | M08 | Terraform EKS, remote state, budget alarm first | Terraform 9 | `terraform/eks-lab` | written |

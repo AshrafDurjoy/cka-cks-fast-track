@@ -1,0 +1,27 @@
+# Status: not run. Picked up by kube-prometheus-stack because values-kind.yaml
+# turns off the release-label rule selector.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: workload-health
+  namespace: monitoring
+spec:
+  groups:
+    - name: workload-health
+      rules:
+        - alert: PodRestartingOften
+          expr: increase(kube_pod_container_status_restarts_total[10m]) > 3
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.namespace }}/{{ $labels.pod }} container {{ $labels.container }} restarted more than 3 times in 10 minutes"
+            runbook: observability/runbooks/pod-restarting.md
+        - alert: DeploymentReplicasMismatch
+          expr: kube_deployment_spec_replicas != kube_deployment_status_replicas_available
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.namespace }}/{{ $labels.deployment }} has fewer available replicas than desired for 10 minutes"
+            runbook: observability/runbooks/pod-restarting.md
