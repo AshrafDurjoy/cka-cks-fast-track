@@ -81,3 +81,7 @@ Extra break: add `readinessProbe` with a wrong path to a copy of the Deployment 
 ## Cloud Foundation tie-back
 
 This is the "target group has no healthy targets" ticket. In AWS you check that the target group's targets are registered (selector), that the health check port and traffic port match what the app listens on (targetPort), and then you curl the instance directly from inside the VPC to split app fault from load balancer fault. The EndpointSlice is the target group, `conditions.ready` is the health check status, and a mismatched selector is the same class of bug as an ECS service registering into the wrong target group ARN because a Terraform variable pointed at the old blue stack. Encode the check in your platform runbook: name resolves, targets registered, targets healthy, port matches.
+
+## Sources
+
+- Kubernetes docs pages on Services, EndpointSlices, NetworkPolicy, Ingress, Gateway API and DNS (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

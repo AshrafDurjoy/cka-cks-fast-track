@@ -111,3 +111,7 @@ Target: under 6 minutes.
 A default deny NetworkPolicy is a security group with no inbound rules plus a NACL default deny, applied to every pod in the namespace automatically. The allow rules are security group references (`role=frontend` to `app=web` is like allowing `sg-frontend` into `sg-web` on 80) rather than CIDRs, so they survive scaling and IP churn.
 
 In a landing zone you vend accounts with a baseline: VPC with no internet route until approved, flow logs on. Do the same with namespaces: the namespace vending pipeline (Terraform or a GitOps repo) creates the namespace, the default deny policy and the DNS allow in one change, so no team ever gets an open namespace. Treat a namespace without `default-deny-all` like an account without the baseline StackSet: a drift finding.
+
+## Sources
+
+- Kubernetes docs security pages, CIS Kubernetes Benchmark, `aquasecurity/kube-bench` README (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

@@ -26,3 +26,7 @@ Notes:
 - `bench.py` counts streamed chunks as tokens. That is close to, not exactly, the real token count. Say so next to any number you publish.
 - `bench.py` cost is single-stream. Batched serving gives much lower cost per token. Measure with concurrency before you compare GPUs.
 - `kv_cache_bytes_per_token` uses 2 x layers x KV heads x head size x bytes. Take the numbers from the model's `config.json`.
+
+## Sources
+
+- Python standard library docs, Prometheus HTTP API docs, Alertmanager webhook payload docs, AWS Resource Groups Tagging API reference: not opened this cycle, not checked.

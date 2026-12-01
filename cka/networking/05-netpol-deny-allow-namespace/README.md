@@ -101,3 +101,7 @@ Start the stopwatch and redo all three steps. Second round: write the allow rule
 ## Cloud Foundation tie-back
 
 `default-deny-ingress` is a security group with no inbound rules, and the namespace label is the equivalent of a prefix list or a source security group reference: you allow "anything tagged as frontend", not a list of IPs. The pattern also maps to how you build guardrails: an SCP that denies broadly and a narrow allow for tagged principals (`aws:PrincipalTag/team = frontend`). The same risk exists too: whoever can label a namespace can grant themselves access, exactly as whoever can tag an IAM role can pass an ABAC condition. In a vended cluster, the namespace vending pipeline should own the `team` label and RBAC should stop tenants from patching namespace labels, just as you stop account owners from editing the tags your SCPs depend on.
+
+## Sources
+
+- Kubernetes docs pages on Services, EndpointSlices, NetworkPolicy, Ingress, Gateway API and DNS (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

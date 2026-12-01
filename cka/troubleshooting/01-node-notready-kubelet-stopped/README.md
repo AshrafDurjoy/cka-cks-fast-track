@@ -82,3 +82,7 @@ Where it shows up in landing zone work:
 - Golden AMI or node image pipelines: a hardening step that disables or masks a unit (CIS benchmarks touch systemd units) can ship nodes that join and then go NotReady after the first reboot. Add a post-bake check that `kubelet` is enabled, the same way you would check the SSM agent is enabled in an AMI.
 - Guardrails and observability: an EventBridge rule on EC2 status check failures maps to an alert on `kube_node_status_condition{condition="Ready",status!="true"}`. Put both in the account baseline, not in each team's stack.
 - Patching: SSM Patch Manager or unattended-upgrades restarting services is the usual cause of "nobody touched it but it stopped". Hold kubelet packages (`apt-mark hold`) as the kubeadm lab does.
+
+## Sources
+
+- Kubernetes docs task pages "Debug Pods", "Debug Services", "Troubleshooting Clusters" (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

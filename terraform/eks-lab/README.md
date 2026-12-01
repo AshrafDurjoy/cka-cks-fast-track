@@ -9,3 +9,7 @@ Order:
 4. When done: `terraform destroy`. A NAT gateway and nodes bill every hour.
 
 Put `alert_email = "you@example.com"` in `terraform.tfvars` (git-ignored).
+
+## Sources
+
+- `terraform-aws-modules/terraform-aws-eks` and `terraform-aws-modules/terraform-aws-vpc` examples, `aws-ia/terraform-aws-eks-blueprints`, per `docs/enterprise-patterns.md`: not opened this cycle, not checked.

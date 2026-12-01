@@ -71,3 +71,7 @@ Variant: do it without the solution open, using only `kubeadm upgrade plan` outp
 ## Cloud Foundation tie-back
 
 Same shape as a Control Tower or landing-zone version upgrade: read the release notes, upgrade the management plane first, then roll members in waves, with the "drain" being a change freeze and a rollback plan written before you start. On EKS, AWS upgrades the control plane; you still own add-ons and node groups, in that order.
+
+## Sources
+
+- Kubernetes docs pages on kubeadm upgrade, etcd operations, certificates, CSR, Helm and Kustomize (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

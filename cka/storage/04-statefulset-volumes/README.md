@@ -53,3 +53,7 @@ Variant: scale to 3, then to 1, and list which PVCs remain. Then delete the Stat
 ## Cloud Foundation tie-back
 
 Each replica owning its disk is the cluster version of one EBS volume per instance with a stable name, rather than a shared drive. Retained PVCs after a scale-down are orphaned volumes that keep billing: a cost-hygiene check (and the tag audit in `tools/python/tagaudit.py`) should find them.
+
+## Sources
+
+- Kubernetes docs pages on StorageClasses, Persistent Volumes, Volumes and StatefulSets (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

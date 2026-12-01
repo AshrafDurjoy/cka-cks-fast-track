@@ -55,3 +55,7 @@ Variant: do it all declaratively. Export the YAML with `get deploy web -o yaml`,
 ## Cloud Foundation tie-back
 
 Same choices as a pipeline-driven Auto Scaling group instance refresh: minimum healthy percentage 100 with extra capacity during the change, and a fast rollback path to the last known good launch template. Write the rollback step in the deployment plan before you need it.
+
+## Sources
+
+- Kubernetes docs pages on Deployments, probes, resource management, HPA, ConfigMaps and Secrets, affinity (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

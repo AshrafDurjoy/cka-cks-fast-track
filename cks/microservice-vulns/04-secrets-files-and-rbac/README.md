@@ -89,3 +89,7 @@ Target: under 5 minutes.
 ## Cloud Foundation tie-back
 
 This is least privilege on Secrets Manager. A Lambda or ECS task role should have `secretsmanager:GetSecretValue` on one secret ARN, not `secretsmanager:*` on `*`, and `ListSecrets` should be denied where it is not needed. `resourceNames` is the Kubernetes version of a resource ARN in an IAM policy, and the fact that `list` cannot be scoped by name matches IAM actions that do not support resource-level permissions. Env vs file maps to ECS task definitions: `secrets` with `valueFrom` injects into env, which shows up in `docker inspect`; a sidecar or the Secrets Manager agent writing to a tmpfs file is the stronger pattern. In a regulated landing zone you also deny `secretsmanager:GetSecretValue` outside the VPC endpoint with an SCP or resource policy, which maps to the NetworkPolicy work in scenario 05.
+
+## Sources
+
+- Kubernetes docs "Pod Security Standards", "Encrypting Confidential Data at Rest", "Secrets" and multi-tenancy pages (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

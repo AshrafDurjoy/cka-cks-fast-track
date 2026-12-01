@@ -53,3 +53,7 @@ Variant: solve it with a LimitRange that sets defaults instead of editing the De
 ## Cloud Foundation tie-back
 
 ResourceQuota is the namespace version of service quotas and budgets per account: a team gets a box, and every workload must say what it uses. In a multi-tenant cluster this is the chargeback basis, the same way cost-allocation tags are in a landing zone. Requests are the bill; limits are the circuit breaker.
+
+## Sources
+
+- Kubernetes docs pages on Deployments, probes, resource management, HPA, ConfigMaps and Secrets, affinity (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

@@ -53,3 +53,7 @@ Variant: change `mode` to `staging` in the ConfigMap and see that `APP_MODE` doe
 ## Cloud Foundation tie-back
 
 Same split as SSM Parameter Store for config and Secrets Manager for credentials, read at runtime rather than baked into the image or the user data. On EKS the production pattern is the Secrets Store CSI driver or External Secrets pulling from Secrets Manager through IRSA, so the secret never lives in Git.
+
+## Sources
+
+- Kubernetes docs pages on Deployments, probes, resource management, HPA, ConfigMaps and Secrets, affinity (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

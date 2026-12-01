@@ -99,3 +99,7 @@ Target: under 4 minutes. Typing the securityContext from memory is the skill to 
 ## Cloud Foundation tie-back
 
 PSA `enforce` is a preventive control, like a Service Control Policy (SCP) that denies an API call before it happens. `audit` and `warn` are detective controls, like an AWS Config rule that flags a non-compliant resource but lets it exist. In a landing zone you would not attach a new deny SCP to the production OU on day one; you would first run the matching Config rule and look at the findings. Pinning `enforce-version` is the same discipline as pinning a Terraform module version in account vending: a platform upgrade must not change guardrail behaviour without a reviewed change. A namespace label per tenant maps to an OU per workload class, for example `acme-prod` (restricted) and `acme-sandbox` (baseline).
+
+## Sources
+
+- Kubernetes docs "Pod Security Standards", "Encrypting Confidential Data at Rest", "Secrets" and multi-tenancy pages (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

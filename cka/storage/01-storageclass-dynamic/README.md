@@ -55,3 +55,7 @@ Variant: delete the PVC and watch the PV go `Released` instead of disappearing. 
 ## Cloud Foundation tie-back
 
 On EKS, the StorageClass is where landing-zone policy meets the cluster: `encrypted: "true"` with a customer-managed KMS key, a gp3 volume type, `WaitForFirstConsumer` so the disk lands in the pod's AZ, and `Retain` for anything a backup policy must protect. An SCP or config rule that denies unencrypted EBS will make a careless class fail here.
+
+## Sources
+
+- Kubernetes docs pages on StorageClasses, Persistent Volumes, Volumes and StatefulSets (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

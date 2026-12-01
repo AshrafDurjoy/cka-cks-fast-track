@@ -57,3 +57,7 @@ Variant: read the SANs of `apiserver.crt` with `openssl x509 -noout -text | grep
 ## Cloud Foundation tie-back
 
 Certificate expiry is an operational risk register item in any estate: ACM handles public certs, but private CAs, IAM Roles Anywhere trust anchors and VPN certificates all need an owner, a report and an alert before expiry. A monthly `check-expiration` report is the Kubernetes line in that register.
+
+## Sources
+
+- Kubernetes docs pages on kubeadm upgrade, etcd operations, certificates, CSR, Helm and Kustomize (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

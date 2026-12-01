@@ -85,3 +85,7 @@ Then time a clean redo of the Solution.
 ## Cloud Foundation tie-back
 
 On EKS this Service would make the AWS Load Balancer Controller create an NLB, and the IP pool question becomes subnet tagging (`kubernetes.io/role/elb` on public subnets, `kubernetes.io/role/internal-elb` on private ones) in your VPC vending module. The MetalLB `IPAddressPool` is the same decision as reserving a CIDR slice in IPAM for load balancers so nothing else in the account takes those addresses. `<pending>` maps directly to the EKS failure mode where the controller is missing, lacks IAM permissions, or cannot find tagged subnets. A good guardrail mirrors this: deny `type: LoadBalancer` without an `internal` annotation in workload accounts through policy, the way an SCP denies `ec2:CreateInternetGateway` outside the network account.
+
+## Sources
+
+- Kubernetes docs pages on Services, EndpointSlices, NetworkPolicy, Ingress, Gateway API and DNS (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

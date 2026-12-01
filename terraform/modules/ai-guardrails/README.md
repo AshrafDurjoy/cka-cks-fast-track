@@ -44,3 +44,7 @@ Personal sandbox only. No work accounts, no work OU ids.
 ## Proving the denies
 
 See `SANDBOX-PROOF.md` and `tests/deny-tests.sh` (offline classifier tests in `tests/deny-tests.bats`).
+
+## Sources
+
+- AWS Organizations SCP documentation and SCP examples, the AWS service authorization reference (Bedrock, EC2, SageMaker), per `docs/enterprise-patterns.md`: not opened this cycle, not checked.

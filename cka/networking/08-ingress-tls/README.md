@@ -110,3 +110,7 @@ Break variant: create the Secret with `kubectl create secret generic secure-tls 
 This is an HTTPS listener on an ALB with an ACM certificate. The TLS Secret plays the role of the ACM certificate ARN on the listener, and `tls.hosts` is the SNI certificate list. In a landing zone you usually do not hand-roll certificates: ACM issues them with DNS validation in the Route 53 zone, and on Kubernetes cert-manager does the same with an issuer per environment. The failure mode is the same too: a wrong certificate key name or a host mismatch silently serves a default certificate, like an ALB listener whose default cert does not match the SNI. Also note the private key now sits in etcd. Treat that like ACM private CA exports: enable encryption at rest (CKS topic) and restrict `get secrets` with RBAC.
 
 Note for the repo: `.work/` holds the generated key. It is deleted by `reset.sh`; keep `.work/` in `.gitignore`.
+
+## Sources
+
+- Kubernetes docs pages on Services, EndpointSlices, NetworkPolicy, Ingress, Gateway API and DNS (kubernetes.io, allowed in the exam): not opened this cycle, not checked.

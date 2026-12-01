@@ -72,3 +72,7 @@ Variant: add a `staging` overlay with `images: [{name: nginx, newTag: "1.27.4"}]
 ## Cloud Foundation tie-back
 
 Base plus overlays is the same pattern as one Terraform module with per-account tfvars, or a CfCT/landing-zone customisation with an OU-specific parameter file. Keep the base boring and shared; make every environment difference visible in a small overlay that a reviewer can read in one screen.
+
+## Sources
+
+- Kubernetes docs pages on kubeadm upgrade, etcd operations, certificates, CSR, Helm and Kustomize (kubernetes.io, allowed in the exam): not opened this cycle, not checked.
