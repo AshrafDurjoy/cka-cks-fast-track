@@ -1,0 +1,30 @@
+# kube-prometheus-stack values for the kind lab. Status: not run. Keys not checked against the chart version.
+prometheus:
+  prometheusSpec:
+    # Pick up PrometheusRules without the Helm release label, so our own rules load.
+    ruleSelectorNilUsesHelmValues: false
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    retention: 2d
+    resources:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+grafana:
+  adminPassword: change-me-local-only
+  # Local lab only. Reach it with a port-forward, never expose it.
+# kind runs control-plane components bound to localhost, so these scrapes fail by default.
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeProxy:
+  enabled: false
