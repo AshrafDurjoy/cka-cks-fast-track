@@ -21,7 +21,7 @@ Status: not run. Everything here runs on an M1 Mac with Colima and kind, at no c
 1. Do the free path first. Spend on GPUs only to confirm what the free path could not show.
 2. Every paid lesson README has a "Free M1 path" line pointing here.
 3. Images must have arm64 builds: run `tools/check-arm64.sh --repo` once, and `--cluster` after each install (`docs/images.md`).
-4. Colima size for the heavier labs (kube-prometheus-stack plus Kueue plus KEDA): `colima start --cpu 6 --memory 12` (sizes not checked against the M1's RAM; lower them on an 8 GB machine).
+4. Colima size for the heavier labs (kube-prometheus-stack plus Kueue plus KEDA): `colima start --cpu 6 --memory 8 --disk 60` on a 16 GB Mac, `--memory 10` for KServe and MultiKueue (see `docs/lab-run-order-16gb.md`; 12 GB leaves macOS too little on 16 GB, sizes not measured).
 
 ## LocalStack
 

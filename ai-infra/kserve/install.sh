@@ -10,6 +10,9 @@ CTX="${KUBE_CONTEXT:-kind-cka}"
 for v in CERT_MANAGER_VERSION KNATIVE_VERSION KEDA_CHART_VERSION KSERVE_VERSION; do
   [[ -n "${!v:-}" ]] || { echo "Pin $v in ai-infra/kserve/versions.env first." >&2; exit 1; }
 done
+# shellcheck source=../../lib/resources.sh
+source "$(cd "$(dirname "$0")/../.." && pwd)/lib/resources.sh"
+require_resources 5000 15 "KServe plus Knative on kind" 6144
 k() { kubectl --context "$CTX" "$@"; }
 
 k apply -f "https://github.com/cert-manager/cert-manager/releases/download/${CERT_MANAGER_VERSION}/cert-manager.yaml"

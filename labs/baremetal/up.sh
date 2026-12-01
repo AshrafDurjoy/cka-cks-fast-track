@@ -5,6 +5,9 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
+# shellcheck source=../../lib/resources.sh
+source "$(cd "$(dirname "$0")/../.." && pwd)/lib/resources.sh"
+require_resources 10500 30 "bare-metal lab (3 Lima VMs, 9 GiB)"
 NODES=(bm-cp bm-w1 bm-w2)
 FLANNEL=v0.26.1
 METALLB=v0.14.9

@@ -12,6 +12,9 @@ for v in OTEL_COLLECTOR_CHART_VERSION TEMPO_CHART_VERSION; do
     exit 1
   fi
 done
+# shellcheck source=../../lib/resources.sh
+source "$(cd "$(dirname "$0")/../.." && pwd)/lib/resources.sh"
+require_resources 4000 10 "OpenTelemetry plus Tempo" 4096
 helm repo add open-telemetry https://open-telemetry.github.io/opentelemetry-helm-charts >/dev/null 2>&1 || true
 helm repo add grafana https://grafana.github.io/helm-charts >/dev/null 2>&1 || true
 helm repo update open-telemetry grafana >/dev/null
