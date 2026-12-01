@@ -23,6 +23,8 @@ Regenerate the list: `tools/check-arm64.sh --list`.
 | registry.k8s.io/e2e-test-images/jessie-dnsutils:1.3 | cka/networking/11 | not checked | Suspect amd64 only: fall back to busybox nslookup |
 | quay.io/iovisor/bpftrace:v0.21.2 | linux/deep/04 | not checked | Tag and arm64 build not checked |
 | nicolaka/netshoot:v0.13 | linux/, linux/deep/03 | not checked | Used with kubectl debug, missed by the YAML scan |
+| localstack/localstack:4.0.3 | ai-infra/training | not checked | Tag and arm64 build not checked |
+| python:3.12.8-slim | ai-infra/training | not checked | Official image, multi-arch expected |
 | vllm/vllm-openai:v0.6.4 | gpu/session-1 | not checked | Runs on a paid amd64 GPU node, not the M1 |
 
 ## What to do with a "no"
