@@ -38,7 +38,7 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B07 | `cka/cluster-admin/` Helm, Kustomize, CRD and operator scenarios | M06 | 10 | 3 scenarios | written |
 | B08 | CKA mock set: one own 2-hour timed set built from existing scenario folders, with a scoring sheet | M07 | 12-15 | `cka/mock/README.md`, runner list | written |
 | B09 | `coding/`: Python practice set for days 1-30, pattern by pattern, each with a worked solution, a cold variant and unittest tests | M02, M19 | daily | 30 problems, tests compile | written |
-| B10 | `gitops/`: GitHub Actions Terraform plan and apply workflow (OIDC, no stored keys), ArgoCD app-of-apps, one rollback lesson | M09 | 18 | Workflow and manifests parsed | todo |
+| B10 | `gitops/`: GitHub Actions Terraform plan and apply workflow (OIDC, no stored keys), ArgoCD app-of-apps, one rollback lesson | M09 | 18 | Workflow and manifests parsed | written |
 | B11 | `observability/` SLO, runbook template, incident write-up template, Argo Rollouts canary with an analysis that rolls back | M10 | 19 | Same | todo |
 | B12 | Security lesson for Project 1: IRSA, Pod Security restricted, image scan in CI (reference `cks/`) | M11 | 20 | Lesson plus CI step | todo |
 | B13 | `ai-infra/llamacpp/`: llama.cpp server on kind, weights volume, Ingress, HPA, `tools/python/bench.py` run sheet, capacity maths lesson | M12 | 22 | Manifests parsed, lesson written | todo |
@@ -65,4 +65,5 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B06: cluster-admin 01-05 | 95dca73 |
 | 2026-12-01 | B07: Helm, Kustomize, CRD scenarios | 8dc8998, f034490 |
 | 2026-12-01 | B08: mock A, runner, scorer with tests | 0a61978 |
-| 2026-12-01 | B09: coding practice set, 30 problems, tests, blank tool | see git log |
+| 2026-12-01 | B09: coding practice set, 30 problems, tests, blank tool | 50493f5 |
+| 2026-12-01 | B10: gitops (OIDC roles, workflow template, Argo CD app of apps, rollback lesson) | see git log |
