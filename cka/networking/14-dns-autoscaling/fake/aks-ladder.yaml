@@ -1,0 +1,8 @@
+# The example ConfigMap printed on the AKS CoreDNS autoscaling page (opened 2026-12-01), trimmed to the data block.
+apiVersion: v1
+data:
+  ladder: '{"coresToReplicas":[[1,2],[512,3],[1024,4],[2048,5]],"nodesToReplicas":[[1,2],[8,3],[16,4],[32,5]]}'
+kind: ConfigMap
+metadata:
+  name: coredns-autoscaler
+  namespace: kube-system

@@ -1,0 +1,6 @@
+# Hand-written linear example. The numbers are a teaching choice, not a recommendation.
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: coredns-autoscaler, namespace: kube-system}
+data:
+  linear: '{"coresPerReplica":256,"nodesPerReplica":16,"min":2}'
