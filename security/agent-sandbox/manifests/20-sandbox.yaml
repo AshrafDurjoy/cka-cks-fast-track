@@ -1,0 +1,53 @@
+# Agent Sandbox resources (kubernetes-sigs/agent-sandbox). Checked against the opened quickstart
+# (sweep cycle 40): kinds SandboxTemplate, SandboxWarmPool and SandboxClaim exist; SandboxWarmPool is
+# extensions.agents.x-k8s.io/v1beta1 with spec.replicas and spec.sandboxTemplateRef.name.
+# NOT CHECKED: the SandboxTemplate and SandboxClaim field names below (spec.podTemplate,
+# spec.sandboxTemplateRef). Run `kubectl explain sandboxtemplate.spec` after installing. Status: not run.
+apiVersion: extensions.agents.x-k8s.io/v1beta1
+kind: SandboxTemplate
+metadata:
+  name: python-runtime
+  namespace: agent-sandbox
+spec:
+  podTemplate:
+    spec:
+      runtimeClassName: gvisor
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: python
+          image: python:3.12.8-slim
+          command: ["sleep", "infinity"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          volumeMounts: [{name: work, mountPath: /work}]
+      volumes:
+        - name: work
+          emptyDir: {sizeLimit: 256Mi}
+---
+apiVersion: extensions.agents.x-k8s.io/v1beta1
+kind: SandboxWarmPool
+metadata:
+  name: python-warmpool
+  namespace: agent-sandbox
+spec:
+  replicas: 2
+  sandboxTemplateRef:
+    name: python-runtime
+---
+apiVersion: extensions.agents.x-k8s.io/v1beta1
+kind: SandboxClaim
+metadata:
+  name: task-0001
+  namespace: agent-sandbox
+spec:
+  sandboxTemplateRef:
+    name: python-runtime
