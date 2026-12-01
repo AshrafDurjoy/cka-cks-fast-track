@@ -1,0 +1,40 @@
+# The MCP server's own identity: read pods and events in one namespace, nothing else.
+# Defence in depth: even if the tool code were wrong, the API server refuses writes and secrets.
+# Status: not run.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: mcp
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: mcp-readonly
+  namespace: mcp
+automountServiceAccountToken: true
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: mcp-readonly
+  namespace: payments
+rules:
+  - apiGroups: [""]
+    resources: [pods, events]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: mcp-readonly
+  namespace: payments
+subjects:
+  - kind: ServiceAccount
+    name: mcp-readonly
+    namespace: mcp
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: mcp-readonly
