@@ -1,20 +1,54 @@
-# 12 Expose a Deployment on a NodePort
+# 12. NodePort Service on the wrong protocol
 
-Task (exam style): make `web` in `s12` reachable on every node at port 30080.
+Lab: kind-cka
+Status: not run
 
-Fix (reference):
+## Scenario
+
+In `cka-ts-12`, Service `web` is a NodePort on 30812. Pods are Ready, endpoints exist, the port numbers are right, and still nothing answers. Fix the Service. Writing a NodePort from scratch is covered in `cka/networking/02-nodeport`; this one is about reading what is already there.
+
 ```bash
-kubectl -n s12 patch svc web -p '{"spec":{"type":"NodePort","ports":[{"port":80,"targetPort":80,"nodePort":30080}]}}'
+cka/troubleshooting/12-nodeport/setup.sh
 ```
-Faster on the exam, when allowed to recreate:
+
+## Solution
+
 ```bash
-kubectl -n s12 delete svc web
-kubectl -n s12 expose deploy web --type=NodePort --port=80 --dry-run=client -o yaml > svc.yaml
-# add nodePort: 30080 under ports, then
-kubectl apply -f svc.yaml
+kubectl -n cka-ts-12 get svc web                          # PORT(S) 80:30812/UDP
+kubectl -n cka-ts-12 get endpointslices -l kubernetes.io/service-name=web
+kubectl -n cka-ts-12 exec client -- wget -qO- -T 3 http://web   # times out
+kubectl -n cka-ts-12 patch svc web --type=json -p '[{"op":"replace","path":"/spec/ports/0/protocol","value":"TCP"}]'
+kubectl -n cka-ts-12 get svc web                          # 80:30812/TCP
+kubectl -n cka-ts-12 exec client -- wget -qO- -T 3 http://web   # Welcome to nginx
+docker exec cka-worker curl -s -m 3 localhost:30812 | head -3    # node port works too (kind nodes are containers)
 ```
-Check: `kubectl -n s12 get svc web` shows `80:30080/TCP`.
 
-Explain: three service types build on each other. ClusterIP is inside the cluster only. NodePort adds a port (30000-32767 by default) on every node. LoadBalancer adds a cloud load balancer on top of the NodePort. `kubectl expose` cannot set a fixed nodePort, so you edit YAML.
+## Explanation
 
-Real-world tie: on EKS a LoadBalancer Service creates an NLB. In a landing zone that is a public entry point a guardrail may need to block.
+| Field | What it does | How to check |
+| --- | --- | --- |
+| `ports[].protocol` | TCP (default), UDP or SCTP. kube-proxy only forwards the protocol you name. HTTP is TCP | `get svc` shows `/UDP` |
+| `ports[].port` | Port on the ClusterIP | `get svc` |
+| `ports[].nodePort` | Port opened on every node, default range 30000-32767 | `get svc`, then call `<node-ip>:<nodePort>` |
+| `ports[].targetPort` | Port on the pod | EndpointSlice ports |
+
+The lesson is to read every column of `kubectl get svc`, not just the numbers. `80:30812/UDP` has the fault in plain sight. DNS is the common real case that needs both: CoreDNS Services list port 53 twice, once UDP and once TCP.
+
+## Break it and redo
+
+```bash
+cka/troubleshooting/12-nodeport/reset.sh
+cka/troubleshooting/12-nodeport/setup.sh
+cka/troubleshooting/12-nodeport/verify.sh   # after your fix
+```
+
+Variant: add a second port entry instead of changing the first (one UDP, one TCP, each with a `name`, which is required once there are two).
+
+## Timed results
+
+| Date | Attempt | Time | Notes |
+| --- | --- | --- | --- |
+
+## Cloud Foundation tie-back
+
+Same as a security group or network ACL rule that opens the right port on the wrong protocol, or an NLB listener created as UDP. Every field matches the design doc except the one you skimmed. Network reviews should read protocol and port as one value.
