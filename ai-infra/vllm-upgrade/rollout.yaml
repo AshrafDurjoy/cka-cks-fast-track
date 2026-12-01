@@ -1,0 +1,78 @@
+# GPU path: vLLM as an Argo Rollout, canary steps 5, 25, 50, 100 with analysis between steps.
+# Needs a paid GPU node, Argo Rollouts and Prometheus scraping vLLM. Status: not run.
+# Image tags are examples (sweep cycle 30: v0.33 is CUDA 13 only); run compat.py against the node
+# driver and GPU before changing the tag. Without a traffic router, weights follow pod ratios.
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: vllm
+  namespace: vllm-upgrade
+spec:
+  replicas: 20
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels: {app: vllm}
+  template:
+    metadata:
+      labels: {app: vllm}
+    spec:
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai:v0.33.0
+          args: ["--model", "Qwen/Qwen2.5-7B-Instruct", "--gpu-memory-utilization", "0.90", "--port", "8000"]
+          ports: [{containerPort: 8000, name: http}]
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 10
+          resources:
+            limits: {nvidia.com/gpu: "1", memory: 48Gi}
+  strategy:
+    canary:
+      steps:
+        - setWeight: 5
+        - pause: {duration: 10m}
+        - analysis: {templates: [{templateName: vllm-canary}]}
+        - setWeight: 25
+        - pause: {duration: 10m}
+        - analysis: {templates: [{templateName: vllm-canary}]}
+        - setWeight: 50
+        - pause: {duration: 10m}
+        - analysis: {templates: [{templateName: vllm-canary}]}
+        - setWeight: 100
+---
+# Same limits as gate.py: p95 end-to-end latency within 10% of stable, under 1% errors.
+# vLLM exposes about 37 metric families under the vllm: prefix with request-level histograms
+# (snippet, sweep cycle 48); the exact metric and label names below are not checked.
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: vllm-canary
+  namespace: vllm-upgrade
+spec:
+  metrics:
+    - name: p95-latency-ratio
+      interval: 2m
+      count: 3
+      failureLimit: 1
+      successCondition: result[0] <= 1.10
+      provider:
+        prometheus:
+          address: http://kps-kube-prometheus-stack-prometheus.monitoring.svc:9090
+          query: |
+            histogram_quantile(0.95, sum by (le) (rate(vllm:e2e_request_latency_seconds_bucket{namespace="vllm-upgrade",rollouts_pod_template_hash="{{args.canary-hash}}"}[5m])))
+            /
+            histogram_quantile(0.95, sum by (le) (rate(vllm:e2e_request_latency_seconds_bucket{namespace="vllm-upgrade",rollouts_pod_template_hash="{{args.stable-hash}}"}[5m])))
+    - name: error-rate
+      interval: 2m
+      count: 3
+      failureLimit: 1
+      successCondition: result[0] < 0.01
+      provider:
+        prometheus:
+          address: http://kps-kube-prometheus-stack-prometheus.monitoring.svc:9090
+          query: |
+            sum(rate(vllm:request_success_total{namespace="vllm-upgrade",finished_reason="error"}[5m]))
+            / sum(rate(vllm:request_success_total{namespace="vllm-upgrade"}[5m]))
+  args:
+    - name: canary-hash
+    - name: stable-hash
