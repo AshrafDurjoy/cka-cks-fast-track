@@ -46,6 +46,8 @@ module "eks" {
     #   max_size       = 1
     #   desired_size   = 1
     #   taints = { gpu = { key = "nvidia.com/gpu", value = "true", effect = "NO_SCHEDULE" } }
+    #   labels = { accelerator = "gpu" }
+    #   tags   = { CostCentre = "lab-gpu" }   # required by the GPU cost-tag guardrail
     # }
   }
 }
