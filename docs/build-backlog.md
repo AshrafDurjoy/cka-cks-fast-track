@@ -40,7 +40,7 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B09 | `coding/`: Python practice set for days 1-30, pattern by pattern, each with a worked solution, a cold variant and unittest tests | M02, M19 | daily | 30 problems, tests compile | written |
 | B10 | `gitops/`: GitHub Actions Terraform plan and apply workflow (OIDC, no stored keys), ArgoCD app-of-apps, one rollback lesson | M09 | 18 | Workflow and manifests parsed | written |
 | B11 | `observability/` SLO, runbook template, incident write-up template, Argo Rollouts canary with an analysis that rolls back | M10 | 19 | Same | written |
-| B12 | Security lesson for Project 1: IRSA, Pod Security restricted, image scan in CI (reference `cks/`) | M11 | 20 | Lesson plus CI step | todo |
+| B12 | Security lesson for Project 1: IRSA, Pod Security restricted, image scan in CI (reference `cks/`) | M11 | 20 | Lesson plus CI step | written |
 | B13 | `ai-infra/llamacpp/`: llama.cpp server on kind, weights volume, Ingress, HPA, `tools/python/bench.py` run sheet, capacity maths lesson | M12 | 22 | Manifests parsed, lesson written | todo |
 | B14 | `gpu/`: optional GPU session 1 runbook (budget first, one GPU node, device plugin, vLLM, bench, destroy) and GPU scheduling concepts note for when it is skipped | M13 | 23 | Runbook with cost and teardown steps | todo |
 | B15 | Project 2 sandbox proof: deny-test script per guardrail in `terraform/modules/ai-guardrails` | M14 | 24 | Script and expected AccessDenied list | todo |
@@ -67,4 +67,5 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B08: mock A, runner, scorer with tests | 0a61978 |
 | 2026-12-01 | B09: coding practice set, 30 problems, tests, blank tool | 50493f5 |
 | 2026-12-01 | B10: gitops (OIDC roles, workflow template, Argo CD app of apps, rollback lesson) | 27051a6 |
-| 2026-12-01 | B11: SLO, burn-rate rules, runbook and incident templates, canary with analysis | see git log |
+| 2026-12-01 | B11: SLO, burn-rate rules, runbook and incident templates, canary with analysis | d3b1a3b |
+| 2026-12-01 | B12: security (Pod Security restricted, IRSA with terraform test, Trivy CI template) | see git log |

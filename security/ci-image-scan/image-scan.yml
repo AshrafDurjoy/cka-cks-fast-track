@@ -1,0 +1,32 @@
+# Template, Status: not run. Copy to .github/workflows/ to use. Action versions are not checked;
+# pin to commit SHAs before relying on this.
+name: image-scan
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        image:
+          - nginx:1.27.3
+          - nginxinc/nginx-unprivileged:1.27.3
+          - busybox:1.36.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan image for known vulnerabilities
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: ${{ matrix.image }}
+          format: table
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+          trivyignores: security/ci-image-scan/.trivyignore
