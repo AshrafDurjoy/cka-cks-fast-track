@@ -1,0 +1,42 @@
+# A small Ray cluster on CPU in kind: 1 head, 2 workers. Status: not run.
+# KubeRay operator first (chart and version not checked):
+#   helm repo add kuberay https://ray-project.github.io/kuberay-helm/
+#   helm install kuberay-operator kuberay/kuberay-operator --version 1.2.2 -n ai-ray-01 --create-namespace
+# Image: the aarch64 tag naming is not checked; run tools/check-arm64.sh on it first.
+apiVersion: ray.io/v1
+kind: RayCluster
+metadata:
+  name: ray
+  namespace: ai-ray-01
+spec:
+  rayVersion: "2.40.0"
+  headGroupSpec:
+    rayStartParams:
+      dashboard-host: "0.0.0.0"
+      num-cpus: "0"          # keep work off the head
+    template:
+      spec:
+        containers:
+          - name: ray-head
+            image: rayproject/ray:2.40.0-aarch64
+            ports:
+              - {containerPort: 6379, name: gcs}
+              - {containerPort: 8265, name: dashboard}
+              - {containerPort: 10001, name: client}
+            resources:
+              requests: {cpu: 500m, memory: 2Gi}
+              limits: {memory: 2Gi}
+  workerGroupSpecs:
+    - groupName: cpu
+      replicas: 2
+      minReplicas: 1
+      maxReplicas: 3
+      rayStartParams: {}
+      template:
+        spec:
+          containers:
+            - name: ray-worker
+              image: rayproject/ray:2.40.0-aarch64
+              resources:
+                requests: {cpu: "1", memory: 2Gi}
+                limits: {cpu: "1", memory: 2Gi}
