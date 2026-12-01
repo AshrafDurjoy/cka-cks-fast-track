@@ -77,6 +77,7 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B44 | LLM gateway service: `ai-infra/llm-gateway/` asyncio service in front of OpenAI-compatible backends: per-team token budgets, token bucket, least-loaded routing with fallback, streaming passthrough, /metrics; all six test levels | Scale ad | phase 1 | Free on M1 | todo |
 | B45 | Bare-metal Kubernetes: `labs/baremetal/` kubeadm or Talos on Lima VMs, MetalLB L2, local storage, node maintenance runbook, Cluster API note; all six test levels | Speechmatics ad | phase 2 | Free on M1 | todo |
 | B46 | Platform job API: `tools/go/jobapi/` Go HTTP API with a Backend interface (Kubernetes Job, Kueue, RayJob, Slurm) and fakes; all six test levels | Together AI ad | phase 2 | go test | todo |
+| B47 | Dynamic Resource Allocation (DRA) for GPUs: `gpu/dra/` concepts (DeviceClass, ResourceClaim, ResourceClaimTemplate, selectors with CEL), example claims for a whole GPU and a shared GPU, comparison with the device plugin `nvidia.com/gpu` model, a kind lab using the example DRA driver if it runs on arm64 (not checked); all six test levels | Sweep cycle 1: DRA is the new GPU request model (snippets, not opened) | phase 2 | Free on M1 if the example driver runs | todo |
 
 ## Done log
 
