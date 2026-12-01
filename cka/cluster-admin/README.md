@@ -12,6 +12,7 @@ Status: not run. Layout and rules: `docs/conventions.md`.
 | 06 | Helm: install, upgrade, roll back (local chart) | kind | 10 |
 | 07 | Kustomize: base and a prod overlay | kind | 10 |
 | 08 | CRDs and custom resources, what an operator adds | kind | 10 |
+| 09 | API Priority and Fairness: isolate a noisy client | kind | 15 |
 
 `etcd-backup-restore.md` is the older command note for scenario 01.
 
