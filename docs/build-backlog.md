@@ -37,7 +37,7 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B06 | `cka/cluster-admin/` scenarios on the kubeadm lab: etcd backup and restore, control-plane upgrade, worker upgrade, certificate expiry check, RBAC user via CSR | M06 | 8-11 | 5 scenarios, `Lab: kubeadm` | written |
 | B07 | `cka/cluster-admin/` Helm, Kustomize, CRD and operator scenarios | M06 | 10 | 3 scenarios | written |
 | B08 | CKA mock set: one own 2-hour timed set built from existing scenario folders, with a scoring sheet | M07 | 12-15 | `cka/mock/README.md`, runner list | written |
-| B09 | `coding/`: Python practice set for days 1-30, pattern by pattern, each with a worked solution, a cold variant and unittest tests | M02, M19 | daily | 30 problems, tests compile | todo |
+| B09 | `coding/`: Python practice set for days 1-30, pattern by pattern, each with a worked solution, a cold variant and unittest tests | M02, M19 | daily | 30 problems, tests compile | written |
 | B10 | `gitops/`: GitHub Actions Terraform plan and apply workflow (OIDC, no stored keys), ArgoCD app-of-apps, one rollback lesson | M09 | 18 | Workflow and manifests parsed | todo |
 | B11 | `observability/` SLO, runbook template, incident write-up template, Argo Rollouts canary with an analysis that rolls back | M10 | 19 | Same | todo |
 | B12 | Security lesson for Project 1: IRSA, Pod Security restricted, image scan in CI (reference `cks/`) | M11 | 20 | Lesson plus CI step | todo |
@@ -64,4 +64,5 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B05: observability stack, rules with tests, alert lesson, runbooks, GPU metrics | 70ce666 |
 | 2026-12-01 | B06: cluster-admin 01-05 | 95dca73 |
 | 2026-12-01 | B07: Helm, Kustomize, CRD scenarios | 8dc8998, f034490 |
-| 2026-12-01 | B08: mock A, runner, scorer with tests | see git log |
+| 2026-12-01 | B08: mock A, runner, scorer with tests | 0a61978 |
+| 2026-12-01 | B09: coding practice set, 30 problems, tests, blank tool | see git log |

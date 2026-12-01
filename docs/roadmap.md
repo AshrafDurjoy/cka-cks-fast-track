@@ -34,7 +34,7 @@ Each module names the ad count that justifies it. GPU work appears only where it
 | # | Module | Why (ads of 20) | Materials | Status |
 | --- | --- | --- | --- | --- |
 | M01 | Lab setup (Colima, kind, one rebuild script) | foundation | `scripts/`, `labs/`, `Makefile`, `docs/START-HERE.md` | written |
-| M02 | Python tools and coding practice, every day | Python 14 | `tools/`, `tools/python/` (pod health, GPU capacity, Prometheus, tag audit, alert sink, retry, benchmark, tests first) | written (tools), todo (`coding/` practice set) |
+| M02 | Python tools and coding practice, every day | Python 14 | `tools/`, `tools/python/` (pod health, GPU capacity, Prometheus, tag audit, alert sink, retry, benchmark, tests first) | written (tools and `coding/` practice set) |
 | M03 | Kubernetes troubleshooting scenarios | Kubernetes 13, on-call 7 | `cka/troubleshooting/` | written: 01-15 to convention |
 | M04 | Networking and Linux: Services, DNS, NetworkPolicy, Ingress, Gateway API, iptables, conntrack, tcpdump | networking 10, Linux 6 | `cka/networking/` (11 scenarios) | written |
 | M05 | Observability: kube-prometheus-stack, one alert fires and is fixed | observability 12 | `observability/` | written |
