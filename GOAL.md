@@ -11,6 +11,7 @@ Source: search snippets from Levels.fyi, Glassdoor, Indeed and recruiter sites. 
 | Band | Who | UK pay seen | What they hire on |
 | --- | --- | --- | --- |
 | S | Frontier AI labs (OpenAI, Anthropic, xAI), top trading firms (Citadel, Jane Street, HRT), Meta at Staff | OpenAI London median ~$518k; Meta Staff London median ~$507k; Citadel SWE London median ~£320k; Anthropic Staff+ infra £325-485k base | Coding, system design, distributed systems, infra at huge scale |
+| S-T | HFT, prop trading and hedge fund infrastructure and platform teams, London | Base 80k to 450k by seniority; total 120k (associate) to 1.5m+ (MD); senior infrastructure total can reach about 1m (Selby Jennings 2026 guide, snippet only). Jane Street and Citadel Securities average salary about $266k and $244k, engineers below traders and researchers (efinancialcareers, snippet only) | Linux at scale and kernel tuning, low-latency networking, OpenStack or VMware, Terraform and Ansible, Kubernetes growing, exchange colocation, coding |
 | A | Big tech Senior and Staff, hedge fund platform teams | Google Staff SRE London ad £180-198k base; hedge fund platform engineer £180k base | Same, at lower scale |
 | B | Senior platform, MLOps and AI infra in enterprises and fintech; specialist contractors | £90-150k; specialist contractors £900-1,100 a day | Cloud, Kubernetes, Terraform, GitOps, AI platform |
 | C | Typical cloud and platform engineers | Glassdoor London cloud engineer average ~£53k | Tools and tickets |
@@ -19,7 +20,8 @@ What this means:
 1. Pay follows **level and employer**, not title. A Staff engineer at a band S firm earns 3-5 times a band B senior.
 2. Band S and A firms hire through **coding and system design interviews**. They do not look at certificates.
 3. My edge (landing zones, guardrails, Terraform at account scale, networking, cost) maps to their **infrastructure, cluster and SRE teams**. Anthropic's Cluster Infrastructure and OpenAI's Cloud Infrastructure ads describe cluster lifecycle, provisioning and safe upgrades across clouds, which is close to my work at a bigger scale.
-4. Band B is reachable soon with what I have plus Kubernetes and AI platform proof. Band S needs coding depth I do not yet have.
+4. Trading firms (HFT, prop, hedge funds) have the widest gap between salary and total pay, and infrastructure is paid near the top. Their infra ads differ from cloud ads: one sample asks for bare-metal Linux (RHEL, SLES, Ubuntu), VMware or OpenStack, BMC provisioning, Terraform and Ansible, low-latency systems in colocation data centres, and Kubernetes plus AI/ML workloads as extras (snippet only). My Terraform, networking and governance cover half of it. The gaps are bare-metal Linux depth and low-latency tuning. Risks: bonuses vary, hiring is long and selective, on-call can be heavy.
+5. Band B is reachable soon with what I have plus Kubernetes and AI platform proof. Band S needs coding depth I do not yet have.
 
 ## The two moves
 
@@ -41,6 +43,7 @@ Move 1 pays for move 2 and gives me bigger-scale stories. I can skip move 1 if m
 | Coding: Python first, then Go | Useful | **Gate** | 150 timed problems, one Go Kubernetes tool |
 | System design for infrastructure | Useful | **Gate** | 20 designs written and spoken |
 | Distributed systems basics (consensus, replication, failure, etcd internals) | Nice | Core | Notes plus one build |
+| Trading infrastructure (Gate T): bare-metal Linux, kernel and NIC tuning, TCP and multicast basics, PTP clock sync concepts, OpenStack or VMware small lab, Ansible | Optional | **Gate for band S-T** | A tuned lab VM with before and after latency numbers, a one-page market-data and colocation explainer |
 | Scale stories: impact in numbers | Core | Core | 8 STAR stories with numbers |
 
 Cut or defer: CKS before move 1 (a small pay signal), ML theory, training, fine-tuning, prompt work, CUDA, service mesh deep dives, any tool in fewer than 2 of my counted ads.
@@ -98,6 +101,7 @@ From week 1, add 3 hours a week of coding (Python, problem patterns), so move 2 
 | Months 4-6 | Coding to interview level: 150 problems across the common patterns, timed | 2 medium problems in 45 minutes, 4 times in a row |
 | Months 6-8 | Infra system design: 20 designs (multi-region cluster fleet, GPU scheduler, model serving platform, control plane, rate limiter, observability pipeline) | Each spoken in 40 minutes, recorded and reviewed |
 | Months 8-10 | Go, a Kubernetes tool or controller with tests, etcd and scheduler internals | Portfolio 4 runs |
+| Months 8-12 (optional, decided by the quarterly rules) | Gate T: tuned Linux lab, packet-level networking, OpenStack or VMware, Ansible. 6 hours a week | Lab demo with real before and after latency numbers |
 | Months 10-18 | Referrals, applications to band A and S infra roles, mock onsites | **Move 2 offer** |
 
 CKS fits here if band B or A ads count it.
@@ -115,6 +119,8 @@ The plan changes on evidence, not mood. Each quarter, recount skills in 20 fresh
 | Coding reaches the target early | Start move 2 applications early |
 | Contract rates beat permanent pay by more than 30% after tax | Consider contracting for move 1 |
 | Band S firms stop hiring infra in London | Aim move 2 at band A |
+| 3 or more trading-firm infra ads match 60% of my skills after Gate T | Aim move 2 at trading firms first, since their total pay can exceed labs |
+| After 12 weeks of Gate T I cannot explain and demo kernel and network tuning | Stop Gate T and say so in the tracker |
 | A new tool shows up in 5 or more AI infra ads | Run the six-step method on it once, then decide |
 
 ## Finish lines
