@@ -31,3 +31,7 @@ Add this table to each item's README:
 ## Whole-repo check (offline)
 
 `make offline` (or `scripts/offline-regression.sh`) runs every unit suite and every integration script that needs no cluster, and prints one summary. On 2026-12-01 on the work Mac: 107 passed, 0 failed, 5 skipped. The five skipped integration scripts need a kind cluster, the DRA driver, the Lima VMs or a signed image; they are listed with the reason in `scripts/offline-skip.txt`. A skipped script is not a pass. The functional and end to end scripts are never part of this run.
+
+## Finding what is unverified
+
+`scripts/unchecked-claims.sh` counts the phrases "not checked", "from memory" and "not verified" per file (`--total` for one line, a number for the top N). On 2026-12-01 it found 604 lines in 372 files. A high count in a file means read the official source before you trust it. It is a pointer, not a measure of correctness: a file with no such phrase may still be wrong.

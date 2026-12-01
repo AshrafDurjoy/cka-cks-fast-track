@@ -67,3 +67,7 @@ The install scripts check their pinned versions first, so an unpinned install st
 | Free space to keep | 50 GB or more |
 
 If disk gets short: `kind delete clusters --all`, `docker system prune -a -f`, `limactl delete bm-cp bm-w1 bm-w2`.
+
+## Items added in the second build loop
+
+See `docs/loop-2-index.md` for B73 to B90: what each one is, which levels ran offline, what needs the M1 and a rough memory estimate. Most are small tools that need no cluster. The ones that need one are mapped onto the steps above: B73, B75, B78, B82, B86, B89 fit step 1 (one kind cluster `cka`, Colima 8 GB), B74 and B81 need extra installs on kind, and B83, B84, B85 need the kubeadm lab (step 9, with Colima stopped).
