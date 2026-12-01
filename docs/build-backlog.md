@@ -179,4 +179,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B67: serving stack decision guide, design 23, stack chooser, six-level map | bcde5b2 |
 | 2026-12-01 | B68: live log hunt, generator, grader, solver, answer key, six-level map (parts 2c44fc0, 35f3c6c) | 410b127 |
 | 2026-12-01 | B69: Kubeflow Trainer TrainJob, deadlock checker, Kueue gang admission, six-level map (part 25ec071) | a1480d7 |
-| 2026-12-01 | B70: GPU scheduler bake-off, trace, simulator, replay, kwok fleet, design 24, six-level map (parts b73640e, 4ce7188, 78e5a67) | see git log |
+| 2026-12-01 | B70: GPU scheduler bake-off, trace, simulator, replay, kwok fleet, design 24, six-level map (parts b73640e, 4ce7188, 78e5a67) | 691f1bd |
