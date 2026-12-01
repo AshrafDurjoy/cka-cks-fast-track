@@ -46,7 +46,7 @@ Fix: a Pod's volume mounts cannot be edited in place, so delete `crashy` and app
 
 An ephemeral container cannot be removed from a pod once added; it lives until the pod is deleted (from snippets). Use a copy when you do not want to leave anything in the original.
 
-Checked in `kubectl debug --help` on this machine: a copy drops the original labels unless you pass `--keep-labels`, so a Service will not send traffic to it. `--share-processes` is on by default for a copy and `--replace` deletes the original. Profiles for the debug container are legacy (the default), general, baseline, netadmin, restricted and sysadmin: use the least privilege that works. `kubectl debug node/<name> -it --image=busybox:1.36.1` runs a pod in the node's host namespaces with the node file system at `/host`.
+Checked in `kubectl debug --help` of the kubectl client on the build machine (v1.33.3, older than the v1.37 cluster release, so recheck on your own kubectl): a copy drops the original labels unless you pass `--keep-labels`, so a Service will not send traffic to it. `--share-processes` is on by default for a copy and `--replace` deletes the original. Profiles for the debug container are legacy (the default), general, baseline, netadmin, restricted and sysadmin: use the least privilege that works. `kubectl debug node/<name> -it --image=busybox:1.36.1` runs a pod in the node's host namespaces with the node file system at `/host`.
 
 ## Break it and redo
 
@@ -77,4 +77,4 @@ Like attaching a diagnostic session to a running instance that has no SSH or she
 
 ## Sources
 
-- Search snippets (perfectscale, oneuptime, alexandre-vazquez, dev.to, 2026), pages not opened: what kubectl debug is for, the backoff timing, ephemeral containers staying until the pod is deleted. Everything about flags was checked against `kubectl debug --help`.
+- Search snippets (perfectscale, oneuptime, alexandre-vazquez, dev.to, 2026), pages not opened: what kubectl debug is for, the backoff timing, ephemeral containers staying until the pod is deleted. Everything about flags was checked against `kubectl debug --help` of kubectl v1.33.3.

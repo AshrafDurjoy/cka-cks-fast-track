@@ -37,3 +37,9 @@ If `make selftest` shows BAD for a scenario, fix the scenario first and note it 
 
 - Personal repo, personal identity. No L&G material, accounts or internal docs.
 - AWS only in a personal sandbox account, with the budget alarm first (`terraform/eks-lab`).
+
+## What was added later
+
+- `docs/loop-2-index.md`: eighteen more items (B73 to B90) with what ran offline and what still needs your Mac.
+- `make offline`: runs every test that needs no cluster (about 90 seconds) and says how many were skipped.
+- `scripts/unchecked-claims.sh`: lists the files with the most claims marked "not checked" or "from memory", so you know what to verify first.
