@@ -1,0 +1,93 @@
+# Triage service and a read-only identity for the kubectl agent. Status: not run.
+#   kubectl create ns ai-ops-01
+#   kubectl -n ai-ops-01 create configmap triage-code --from-file=ai-infra/aiops/triage.py --from-file=ai-infra/aiops/kagent.py
+#   kubectl -n ai-ops-01 create configmap runbooks --from-file=observability/runbooks/
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ops-agent
+  namespace: ai-ops-01
+---
+# Reads everything except Secrets. No create, update, patch, delete or exec.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: ops-agent-read
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log", "services", "endpoints", "events", "nodes", "namespaces",
+                "configmaps", "persistentvolumeclaims", "persistentvolumes"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps", "batch", "networking.k8s.io", "autoscaling", "discovery.k8s.io"]
+    resources: ["*"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["metrics.k8s.io"]
+    resources: ["pods", "nodes"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: ops-agent-read
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: ops-agent-read
+subjects:
+  - kind: ServiceAccount
+    name: ops-agent
+    namespace: ai-ops-01
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: triage
+  namespace: ai-ops-01
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: triage}
+  template:
+    metadata:
+      labels: {app: triage}
+    spec:
+      serviceAccountName: ops-agent
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: triage
+          image: python:3.12.8-slim
+          command: ["python3", "/app/triage.py", "--bind", "0.0.0.0", "--port", "9095", "--root", "/work"]
+          env:
+            - name: LLM_URL
+              value: http://llamacpp.ai-llm-01:8080/v1/chat/completions   # service name not checked against ai-infra/llamacpp
+          ports:
+            - containerPort: 9095
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 128Mi}
+          volumeMounts:
+            - {name: code, mountPath: /app}
+            - {name: runbooks, mountPath: /work/observability/runbooks}
+      volumes:
+        - name: code
+          configMap: {name: triage-code}
+        - name: runbooks
+          configMap: {name: runbooks}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: triage
+  namespace: ai-ops-01
+spec:
+  selector: {app: triage}
+  ports:
+    - port: 9095
+      targetPort: 9095
