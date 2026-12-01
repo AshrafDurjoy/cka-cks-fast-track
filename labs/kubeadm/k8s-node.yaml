@@ -1,0 +1,94 @@
+# Lima template for one kubeadm node (control plane or worker). Status: not run.
+# Used by labs/kubeadm/up.sh. Apple Silicon (aarch64), Ubuntu 24.04 LTS, containerd,
+# kubeadm/kubelet/kubectl from pkgs.k8s.io at minor PARAM_KUBEADM_MINOR.
+# up.sh overrides the param with: --set '.param.KUBEADM_MINOR="<minor from versions.env>"'
+minimumLimaVersion: "1.0.0"
+vmType: vz
+images:
+  - location: "https://cloud-images.ubuntu.com/releases/24.04/release/ubuntu-24.04-server-cloudimg-arm64.img"
+    arch: "aarch64"
+cpus: 2
+memory: "4GiB"
+disk: "20GiB"
+# No host home mount: the nodes should look like plain servers.
+mounts: []
+# Lima's own nerdctl/containerd setup is off. We install containerd ourselves the kubeadm way.
+containerd:
+  system: false
+  user: false
+# user-v2 gives every VM an address on 192.168.104.0/24 that the other VMs can reach.
+networks:
+  - lima: user-v2
+# Forward only the API server port to the host (127.0.0.1:6443). Only k8s-cp listens on it.
+portForwards:
+  - guestPort: 6443
+    hostPort: 6443
+  - guestPortRange: [1, 65535]
+    ignore: true
+param:
+  KUBEADM_MINOR: "1.33"
+provision:
+  - mode: system
+    script: |
+      #!/bin/bash
+      set -eux -o pipefail
+      MINOR="${PARAM_KUBEADM_MINOR:?missing PARAM_KUBEADM_MINOR}"
+      export DEBIAN_FRONTEND=noninteractive
+
+      # 1. Swap off. The kubelet refuses to start with swap on unless configured for it.
+      swapoff -a
+      sed -i '/\sswap\s/ s/^#*/#/' /etc/fstab
+
+      # 2. Kernel modules: overlay for container layers, br_netfilter so bridged pod traffic hits iptables.
+      cat >/etc/modules-load.d/k8s.conf <<EOF
+      overlay
+      br_netfilter
+      EOF
+      modprobe overlay
+      modprobe br_netfilter
+
+      # 3. Sysctls: let iptables see bridged traffic and let the node route pod traffic.
+      cat >/etc/sysctl.d/99-k8s.conf <<EOF
+      net.bridge.bridge-nf-call-iptables  = 1
+      net.bridge.bridge-nf-call-ip6tables = 1
+      net.ipv4.ip_forward                 = 1
+      EOF
+      sysctl --system
+
+      # 4. containerd with the systemd cgroup driver (must match the kubelet, which kubeadm sets to systemd).
+      apt-get update
+      apt-get install -y apt-transport-https ca-certificates curl gpg containerd etcd-client
+      mkdir -p /etc/containerd
+      containerd config default >/etc/containerd/config.toml
+      sed -i 's/SystemdCgroup = false/SystemdCgroup = true/' /etc/containerd/config.toml
+      sed -i 's#sandbox_image = ".*"#sandbox_image = "registry.k8s.io/pause:3.10"#' /etc/containerd/config.toml
+      systemctl restart containerd
+      systemctl enable containerd
+      cat >/etc/crictl.yaml <<EOF
+      runtime-endpoint: unix:///run/containerd/containerd.sock
+      image-endpoint: unix:///run/containerd/containerd.sock
+      timeout: 10
+      EOF
+
+      # 5. kubeadm, kubelet, kubectl from the community repo for one minor, then hold them.
+      mkdir -p -m 755 /etc/apt/keyrings
+      curl -fsSL "https://pkgs.k8s.io/core:/stable:/v${MINOR}/deb/Release.key" \
+        | gpg --dearmor --yes -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+      echo "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v${MINOR}/deb/ /" \
+        >/etc/apt/sources.list.d/kubernetes.list
+      apt-get update
+      apt-get install -y kubelet kubeadm kubectl
+      apt-mark hold kubelet kubeadm kubectl
+      systemctl enable kubelet
+probes:
+  - mode: readiness
+    description: kubeadm installed
+    script: |
+      #!/bin/bash
+      set -eux -o pipefail
+      if ! timeout 600s bash -c "until command -v kubeadm >/dev/null 2>&1; do sleep 5; done"; then
+        echo >&2 "kubeadm is not installed yet"
+        exit 1
+      fi
+message: |
+  kubeadm node ready for labs/kubeadm/up.sh. Shell in with: labs/kubeadm/ssh.sh {{.Name}} -- bash

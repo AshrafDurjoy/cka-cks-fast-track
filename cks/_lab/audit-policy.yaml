@@ -1,0 +1,58 @@
+# Audit policy for the kind cks cluster. Status: not run.
+# Rules are evaluated top to bottom, first match wins. Keep noisy, low value traffic at None
+# and put the catch-all last.
+apiVersion: audit.k8s.io/v1
+kind: Policy
+# RequestReceived fires before the request is processed. ResponseComplete carries the outcome,
+# so dropping RequestReceived halves the volume with no loss of answers.
+omitStages:
+  - RequestReceived
+rules:
+  # Health checks and version probes: noise.
+  - level: None
+    nonResourceURLs:
+      - /healthz*
+      - /readyz*
+      - /livez*
+      - /version
+  # Leader election and node heartbeats write leases every few seconds.
+  - level: None
+    resources:
+      - group: coordination.k8s.io
+        resources: ["leases"]
+  # kube-proxy watches endpoints and services constantly.
+  - level: None
+    users: ["system:kube-proxy"]
+    verbs: ["watch"]
+    resources:
+      - group: ""
+        resources: ["endpoints", "services", "services/status"]
+      - group: discovery.k8s.io
+        resources: ["endpointslices"]
+  # Never log secret or token bodies, only who touched them.
+  - level: Metadata
+    resources:
+      - group: ""
+        resources: ["secrets", "configmaps", "serviceaccounts/token"]
+      - group: authentication.k8s.io
+        resources: ["tokenreviews"]
+  # Interactive access to running containers: who, which pod, when.
+  - level: Metadata
+    resources:
+      - group: ""
+        resources: ["pods/exec", "pods/attach", "pods/portforward", "pods/ephemeralcontainers"]
+  # RBAC changes are rare and high value: keep the full request and response.
+  - level: RequestResponse
+    verbs: ["create", "update", "patch", "delete", "deletecollection"]
+    resources:
+      - group: rbac.authorization.k8s.io
+  # Writes to workloads: keep the request body (the spec that was submitted).
+  - level: Request
+    verbs: ["create", "update", "patch", "delete"]
+    resources:
+      - group: ""
+        resources: ["pods", "services", "serviceaccounts"]
+      - group: apps
+      - group: networking.k8s.io
+  # Everything else: metadata only.
+  - level: Metadata
