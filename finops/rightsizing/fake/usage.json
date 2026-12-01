@@ -1,0 +1,109 @@
+[
+ {
+  "namespace": "shop",
+  "workload": "api",
+  "container": "app",
+  "replicas": 6,
+  "window_days": 14,
+  "oom_kills": 0,
+  "cpu": {
+   "p50": 0.05,
+   "p95": 0.12,
+   "p99": 0.2,
+   "max": 0.3
+  },
+  "memory": {
+   "p50": 104857600,
+   "p95": 146800640,
+   "max": 178257920
+  },
+  "requests": {
+   "cpu": 1.0,
+   "memory": 1073741824
+  },
+  "limits": {
+   "cpu": 2.0,
+   "memory": 2147483648
+  }
+ },
+ {
+  "namespace": "shop",
+  "workload": "worker",
+  "container": "app",
+  "replicas": 2,
+  "window_days": 14,
+  "oom_kills": 3,
+  "cpu": {
+   "p50": 0.2,
+   "p95": 0.5,
+   "p99": 0.7,
+   "max": 0.9
+  },
+  "memory": {
+   "p50": 314572800,
+   "p95": 398458880,
+   "max": 536870912
+  },
+  "requests": {
+   "cpu": 0.5,
+   "memory": 536870912
+  },
+  "limits": {
+   "cpu": 0.5,
+   "memory": 536870912
+  }
+ },
+ {
+  "namespace": "data",
+  "workload": "batch",
+  "container": "app",
+  "replicas": 1,
+  "window_days": 3,
+  "oom_kills": 0,
+  "cpu": {
+   "p50": 0.01,
+   "p95": 0.05,
+   "p99": 2.0,
+   "max": 3.5
+  },
+  "memory": {
+   "p50": 52428800,
+   "p95": 83886080,
+   "max": 125829120
+  },
+  "requests": {
+   "cpu": 0.25,
+   "memory": 268435456
+  },
+  "limits": {
+   "cpu": 0.3,
+   "memory": 268435456
+  }
+ },
+ {
+  "namespace": "shop",
+  "workload": "tuned",
+  "container": "app",
+  "replicas": 4,
+  "window_days": 30,
+  "oom_kills": 0,
+  "cpu": {
+   "p50": 0.08,
+   "p95": 0.14,
+   "p99": 0.2,
+   "max": 0.3
+  },
+  "memory": {
+   "p50": 157286400,
+   "p95": 188743680,
+   "max": 220200960
+  },
+  "requests": {
+   "cpu": 0.15,
+   "memory": 268435456
+  },
+  "limits": {
+   "memory": 268435456
+  }
+ }
+]
