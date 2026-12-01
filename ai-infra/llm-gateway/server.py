@@ -10,6 +10,8 @@ Status: integration tested on the build laptop against a fake backend on 127.0.0
 import argparse
 import json
 import os
+import sys
+import threading
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -115,6 +117,25 @@ def serve(gw, host, port):
     return Server((host, port), make_handler(gw))
 
 
+def make_tracer(url, service="llm-gateway", every=2.0):
+    """OTLP_URL set: return (tracer, exporter) with a daemon thread flushing every `every` seconds.
+    Unset: (None, None), so tracing costs nothing. The exporter lives in observability/otel/otlp.py."""
+    if not url:
+        return None, None
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "observability", "otel"))
+    import otlp
+
+    exp = otlp.BatchExporter(url, service)
+
+    def loop():
+        while True:
+            threading.Event().wait(every)
+            exp.flush()
+
+    threading.Thread(target=loop, daemon=True).start()
+    return exp.add, exp
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8080)
@@ -122,5 +143,5 @@ if __name__ == "__main__":
     a = ap.parse_args()
     gw = Gateway(backends=os.environ["BACKENDS"].split(","), budgets=parse_budgets(os.environ["BUDGETS"]),
                  rate=float(os.environ.get("RATE", "20")), burst=int(os.environ.get("BURST", "40")),
-                 send=urllib_send)
+                 send=urllib_send, tracer=make_tracer(os.environ.get("OTLP_URL"))[0])
     serve(gw, a.bind, a.port).serve_forever()
