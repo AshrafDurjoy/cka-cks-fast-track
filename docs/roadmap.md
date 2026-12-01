@@ -43,7 +43,7 @@ Each module names the ad count that justifies it. GPU work appears only where it
 | M08 | Terraform EKS, remote state, budget alarm first | Terraform 9 | `terraform/eks-lab` | written |
 | M09 | CI/CD and GitOps: GitHub Actions, ArgoCD, one rollback | CI/CD 9, GitOps 3 | `gitops/` | written |
 | M10 | SLOs, runbook, incident write-up, canary | on-call 7 | `observability/` | written |
-| M11 | Security: IRSA, Pod Security, image scan in CI | security 6 | `cks/` (reference) | todo |
+| M11 | Security: IRSA, Pod Security, image scan in CI | security 6 | `security/`, `cks/` (reference) | written |
 | M12 | Model serving: llama.cpp on kind, volume for weights, Ingress, HPA, benchmark | model serving 6 | `ai-infra/` | written (Ollama), todo (llama.cpp) |
 | M13 | Optional GPU session 1: one GPU node, device plugin, vLLM, cost per million tokens | GPU 5 | `ai-infra/gpu-session-1/` | todo |
 | M14 | AI guardrails module in Terraform, `terraform test` | governance 5, cost 4 | `terraform/modules/ai-guardrails` | written |

@@ -1,0 +1,13 @@
+# A pod that must be rejected in a restricted namespace. Status: not run.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: bad
+  namespace: sec-01
+spec:
+  containers:
+    - name: bad
+      image: busybox:1.36.1
+      command: ["sleep", "3600"]
+      securityContext:
+        privileged: true
