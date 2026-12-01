@@ -4,6 +4,18 @@
 
 Reach the top pay band for engineers in the UK, whatever the title. Get there in two moves: cash in my Cloud Foundation edge on AI platforms first, then climb to Staff-level infrastructure at the firms that pay the most. Learn only from working solutions, and only the 20% that moves pay.
 
+## Learning goal
+
+Learn the skills that top UK infrastructure jobs test, in this order:
+
+1. Kubernetes operations, proven by the CKA.
+2. Linux internals and networking basics.
+3. Python, then Go, at coding-interview level.
+4. System design for infrastructure.
+5. Model serving and its capacity numbers.
+
+My Cloud Foundation work stays the base the whole time. First target: cloud and platform teams at trading firms. Stretch target: infrastructure at frontier AI labs.
+
 ## What the market pays (research, 2026-12-01)
 
 Source: search snippets from Levels.fyi, Glassdoor, Indeed and recruiter sites. I did not open the full pages. Levels.fyi figures are self-reported total pay (salary, bonus, stock) and lean towards big US firms.
