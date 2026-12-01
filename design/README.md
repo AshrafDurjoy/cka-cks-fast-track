@@ -27,6 +27,7 @@ Status: not run. Plan day 27 (3 designs, 40 minutes each, spoken and recorded). 
 | `21-serving-sizing.md` | 70B model at 150 ms TTFT and 40 tokens/s (with `tools/python/sizing.py`) |
 | `22-gpu-buying.md` | Buying GPUs for training plus inference: commitments, blocks, spot, regret (with `gpu/cost/commit.py`) |
 | `23-serving-stacks.md` | vLLM or SGLang, and Deployment, KServe, llm-d, Dynamo or LWS (with `tools/python/stack_choice.py`) |
+| `24-gpu-schedulers.md` | Kueue, Volcano, KAI, YuniKorn or Slurm: admission vs placement (with `gpu/scheduler-bakeoff`) |
 
 The 40-minute shape, every time:
 1. Requirements and what is out of scope (5 minutes).
