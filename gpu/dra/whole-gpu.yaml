@@ -1,0 +1,41 @@
+# One whole device per pod, chosen by its properties, not by a count. Status: not run.
+# The memory capacity name in the selector depends on what the driver publishes (not checked).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gpu-dra-01
+---
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaimTemplate
+metadata:
+  name: one-big-gpu
+  namespace: gpu-dra-01
+spec:
+  spec:
+    devices:
+      requests:
+        - name: gpu
+          exactly:
+            deviceClassName: gpu.example.com
+            count: 1
+            selectors:
+              - cel:
+                  expression: device.capacity["gpu.example.com"].memory.compareTo(quantity("40Gi")) >= 0
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: trainer
+  namespace: gpu-dra-01
+  labels: {team: platform, cost-centre: ai-lab}
+spec:
+  resourceClaims:
+    - name: gpu
+      resourceClaimTemplateName: one-big-gpu
+  containers:
+    - name: train
+      image: busybox:1.36.1
+      command: ["sh", "-c", "env | grep -i gpu; sleep 3600"]
+      resources:
+        claims:
+          - name: gpu
