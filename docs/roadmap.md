@@ -34,12 +34,12 @@ Each module names the ad count that justifies it. GPU work appears only where it
 | # | Module | Why (ads of 20) | Materials | Status |
 | --- | --- | --- | --- | --- |
 | M01 | Lab setup (Colima, kind, one rebuild script) | foundation | `scripts/`, `labs/`, `Makefile`, `docs/START-HERE.md` | written |
-| M02 | Python tools and coding practice, every day | Python 14 | `tools/` | written (parts), todo (rest) |
-| M03 | Kubernetes troubleshooting, scenarios 01-15 | Kubernetes 13, on-call 7 | `cka/troubleshooting/` | written |
-| M04 | Networking and Linux: Services, DNS, NetworkPolicy, iptables, conntrack, tcpdump | networking 10, Linux 6 | `cka/networking/` | written |
+| M02 | Python tools and coding practice, every day | Python 14 | `tools/`, `tools/python/` (pod health, GPU capacity, Prometheus, tag audit, alert sink, retry, benchmark, tests first) | written (tools), todo (`coding/` practice set) |
+| M03 | Kubernetes troubleshooting scenarios | Kubernetes 13, on-call 7 | `cka/troubleshooting/` | written: 01-05 to convention. Needs rework: 08-15 use the old break/check/fix layout, no README sections, kubectl without `--context`. Gaps: 06, 07 |
+| M04 | Networking and Linux: Services, DNS, NetworkPolicy, Ingress, Gateway API, iptables, conntrack, tcpdump | networking 10, Linux 6 | `cka/networking/` (11 scenarios) | written |
 | M05 | Observability: kube-prometheus-stack, one alert fires and is fixed | observability 12 | `observability/` | todo |
-| M06 | Cluster admin: kubeadm, etcd, upgrade, RBAC, certificates | Kubernetes 13 | `cka/cluster-admin/`, `labs/kubeadm/` | written |
-| M07 | CKA mocks and exam | structure for Kubernetes | `cka/` | written |
+| M06 | Cluster admin: kubeadm, etcd, upgrade, RBAC, certificates, Helm, Kustomize, CRDs and operators, HA control plane (all in the CKA curriculum) | Kubernetes 13 | `cka/cluster-admin/`, `labs/kubeadm/` | written (kubeadm lab, etcd note). todo: `cka/cluster-admin/` scenarios (folder has none) |
+| M07 | CKA mocks and exam: 2 simulator attempts come with the exam (verified 2026-12-01), plus one own timed set. Also `cka/workloads/` and `cka/storage/` scenarios (both empty) | structure for Kubernetes | `cka/` | todo |
 | M08 | Terraform EKS, remote state, budget alarm first | Terraform 9 | `terraform/eks-lab` | written |
 | M09 | CI/CD and GitOps: GitHub Actions, ArgoCD, one rollback | CI/CD 9, GitOps 3 | `gitops/` | todo |
 | M10 | SLOs, runbook, incident write-up, canary | on-call 7 | `observability/` | todo |
@@ -90,7 +90,7 @@ Recount 20 fresh ads from `docs/employers.md`, update `docs/ad-count-*.md`, appl
 
 | Item | When |
 | --- | --- |
-| CKA exam | Days 16 to 22 of the holiday month |
+| CKA exam | Days 16 to 22 of the holiday month. $445 exam only, verified 2026-12-01 |
 | EKS sandbox, no GPU | Week 3, destroyed nightly |
 | GPU session 1 | Optional, 2 to 4 hours, budget alarm first |
 | CKS exam | Only if the recount shows 5 or more ads naming it |
