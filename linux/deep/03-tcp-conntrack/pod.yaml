@@ -1,0 +1,10 @@
+# A client that opens many short outgoing connections. Status: not run.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: client
+spec:
+  containers:
+    - name: client
+      image: busybox:1.36.1
+      command: ["sleep", "3600"]

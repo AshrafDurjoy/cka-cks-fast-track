@@ -58,7 +58,7 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B25 | M19 coding to interview level: `coding/phase1/` with 20 timed medium problems (Python, tests first), a Go set of 8 (`coding/go/`, table tests), a timing log template | M19 | months 2-4 | Tests and blanks | written |
 | B26 | M24 interview loops: `docs/interview-loops.md` (loop stages per employer track from docs/employers.md, prep checklist per stage, debrief template, offer comparison table). No pay figures unless printed in an ad | M24 | months 2-4 | Templates | written |
 | B27 | M25 coding gate: `coding/gate/` with 12 mediums in pairs, a 45-minute runner script, and a gate log (4 passes in a row) | M25 | months 5-12 | Runner plus tests | written |
-| B28 | M26 Linux internals and network stack: `linux/deep/` lessons on cgroups v2, namespaces, TCP tuning and conntrack, eBPF basics, perf and flame graphs, each runnable in a Colima VM | M26 | months 5-12 | One lesson each | todo |
+| B28 | M26 Linux internals and network stack: `linux/deep/` lessons on cgroups v2, namespaces, TCP tuning and conntrack, eBPF basics, perf and flame graphs, each runnable in a Colima VM | M26 | months 5-12 | One lesson each | written |
 | B29 | M27 system design: extend `design/` from 3 to 20 designs, each with requirements, numbers, diagram in text, trade-offs, failure modes, and a spoken-review checklist | M27 | months 5-12 | 20 designs | todo |
 | B30 | M28 Go Kubernetes controller: `tools/go/gpu-quota-controller` with controller-runtime, envtest-style tests written first (marked not run), CRD, README | M28 | months 5-12 | Controller plus tests | todo |
 | B31 | M29 training infrastructure basics: `ai-infra/training/` with PyTorch DDP on CPU (gloo) across 2 kind pods for the free path, checkpoint to a PVC and to S3 (LocalStack), NCCL concepts note, and the paid 2-node GPU run sheet | M29 | months 5-12 | Free run plus paid sheet | todo |
@@ -98,4 +98,5 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B24: free M1 path doc, fake GPU scenario and exporter, floating tags pinned | f4b088d |
 | 2026-12-01 | B25: M19 coding set, 20 Python mediums and 8 Go problems with tests, timing log | 01328af |
 | 2026-12-01 | B26: M24 interview loops, prep checklist, debrief and offer templates | f881af4 |
-| 2026-12-01 | B27: M25 coding gate, 6 pairs with tests, 45-minute runner with bats tests | see git log |
+| 2026-12-01 | B27: M25 coding gate, 6 pairs with tests, 45-minute runner with bats tests | 47fc259 |
+| 2026-12-01 | B28: M26 linux/deep, 5 lessons (cgroups, namespaces, TCP and conntrack, eBPF, perf) | see git log |
