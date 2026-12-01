@@ -49,7 +49,7 @@ Each module names the ad count that justifies it. GPU work appears only where it
 | M14 | AI guardrails module in Terraform, `terraform test` | governance 5, cost 4 | `terraform/modules/ai-guardrails` | written |
 | M15 | Distributed systems basics: Raft, replication, how etcd uses it | distributed systems 11 | `distsys/` | written |
 | M16 | Go taster: a small Kubernetes API CLI | Go 8 | `tools/go/` | written |
-| M17 | System design and interview pack: 30 questions out loud, 3 designs | system design 6, interview gate | `docs/interview-questions.md` | todo |
+| M17 | System design and interview pack: 30 questions out loud, 3 designs | system design 6, interview gate | `docs/interview-questions.md`, `design/` | written |
 | M18 | CV, LinkedIn, 8 STAR stories, applications | exit criterion | `docs/cv-outline.md`, `docs/applications.md` | written (templates) |
 
 ### Phase 1: months 2 to 4 (about 10 hours a week alongside job search or the new job)
