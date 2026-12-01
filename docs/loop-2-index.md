@@ -1,4 +1,4 @@
-# Second build loop: B73 to B93 (what was added, and what still needs your Mac)
+# Second build loop: B73 to B94 (what was added, and what still needs your Mac)
 
 Status: written 2026-12-01 between 21:37 and about 23:30 UTC on the work Mac, all commits local. Each item has unit and integration tests that ran offline and passed (run `make offline` to repeat). The functional and end to end scripts need a cluster or VMs and were NOT run. Every fact marked "not checked" in an item's README came from a search snippet, memory, or a page that returned only its menu.
 
@@ -24,6 +24,7 @@ Status: written 2026-12-01 between 21:37 and about 23:30 UTC on the work Mac, al
 | B91 | `observability/rule-lint/` | lint alert rules: raw counters, stale OOM reason, missing for, short ranges, unguarded division | unit, integration, functional, performance | e2e against live PrometheusRules | none for the tool |
 | B92 | `cka/cluster-admin/14-kubelet-eviction/` | lint kubelet eviction settings, compute allocatable memory | unit, integration, functional, performance | e2e on a node (configz) | none for the tool |
 | B93 | `cka/networking/14-dns-autoscaling/` | predict CoreDNS replicas from the autoscaler ConfigMap, lint it | unit, integration, functional, performance | e2e on a cluster with the ConfigMap (AKS) | none for the tool |
+| B94 | `tools/helm4_check.py`, `docs/helm4.md` | find Helm 3 flags that change under Helm 4 in this repo | unit, CLI, performance, real scan of this repo | try Helm 4 on one install (not run) | none |
 
 B80 is part of B75 (the checker also finds do-not-disrupt pods and bare pods).
 
