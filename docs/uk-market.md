@@ -1,4 +1,36 @@
-# UK market: what to learn, ranked by pay
+# UK market: what to learn, ranked by ads
+
+## Step 0: my counts (replace the snippet section below once done)
+
+Status: not run. Counts below are empty until you open and save real ads.
+
+Method:
+
+1. Open 10 real UK ads in full (not search snippets): 5 enterprise platform roles that mention AI, 3 AI or ML platform roles (infrastructure side), 2 frontier-lab infrastructure roles.
+2. Save each as `market/ads/NN.md` with front matter (`category: enterprise-ai | ai-platform | frontier`, `title`, `company`, `url`, `opened: YYYY-MM-DD`) and the ad text. `market/ads/` is git-ignored, so ad text never lands in the repo.
+3. Run `make ads`. It writes `market/counts.md` with skill counts per category and how many ads ask for landing zone or guardrails together with AI.
+4. Read every ad yourself as well. The script matches keywords, so check its counts against your own reading and correct by hand where it is wrong. Note corrections below.
+5. Paste the table here. Then answer the question below and cut any GOAL step that no ad asks for.
+
+### Counts
+
+Paste `market/counts.md` here.
+
+### Is "landing zone plus AI" really asked for?
+
+Answer in one line with the number from the counts: X of 10 ads.
+
+### Steps cut or kept
+
+| Step | Ads asking for it | Keep or cut |
+| --- | --- | --- |
+| 9 GPU on cloud | | |
+| 11 Python tooling | | |
+| 11 Go operator | | |
+
+---
+
+## Earlier snippet research (snippet only, superseded by step 0)
 
 Source: web search snippets, 2026-12-01. I did not open full job ads.
 Salary figures come from recruiter and calculator sites. Treat them as rough.
