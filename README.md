@@ -66,6 +66,9 @@ Weights are from memory. Check them against the current CNCF curriculum before y
 - `cks/` same
 - `labs/` local cluster setup
 - `ai-infra/` LLM-on-Kubernetes builds, one per stage
+- `scripts/`, `Makefile` lab setup and the scenario runner
+- `terraform/` EKS lab (sandbox account only)
+- `docs/START-HERE.md` begin here on the new Mac
 
 ## Local lab
 
