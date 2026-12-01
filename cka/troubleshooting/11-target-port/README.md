@@ -1,17 +1,54 @@
-# 11 Service has endpoints, but connections are refused
+# 11. Named targetPort that does not exist
 
-Symptom: `get endpoints` shows pod IPs, yet requests to the Service fail with "connection refused".
+Lab: kind-cka
+Status: not run
 
-Find it:
+## Scenario
+
+In `cka-ts-11`, pods are Running and Ready and the Service selector matches them, but `http://web` from pod `client` fails. Fix the Service, not the Deployment. Scenario 05 covered a numeric targetPort; this one uses a port name.
+
 ```bash
-kubectl -n s11 get endpoints web        # IPs listed, port 8080
-kubectl -n s11 get svc web -o yaml | grep -A4 ports
-kubectl -n s11 get pod -l app=web -o jsonpath='{.items[0].spec.containers[0].ports}'
+cka/troubleshooting/11-target-port/setup.sh
 ```
-Fix (reference):
-```bash
-kubectl -n s11 patch svc web --type=json -p '[{"op":"replace","path":"/spec/ports/0/targetPort","value":80}]'
-```
-Explain: `port` is what clients call on the Service (80). `targetPort` is where traffic goes on the pod (must be 80 for nginx). The selector was right, so endpoints existed, but they pointed at a port nothing listens on. Compare with scenario 02, where the selector was wrong and there were no endpoints at all.
 
-Real-world tie: same as a target group health check on the wrong port behind an ALB.
+## Solution
+
+```bash
+kubectl -n cka-ts-11 get pods -l app=web                     # 2/2 Ready
+kubectl -n cka-ts-11 describe svc web                        # TargetPort: http/TCP
+kubectl -n cka-ts-11 get endpointslices -l kubernetes.io/service-name=web -o yaml | grep -A3 ports
+kubectl -n cka-ts-11 get deploy web -o jsonpath='{.spec.template.spec.containers[0].ports}'   # name: web
+kubectl -n cka-ts-11 patch svc web --type=json -p '[{"op":"replace","path":"/spec/ports/0/targetPort","value":"web"}]'
+kubectl -n cka-ts-11 exec client -- wget -qO- -T 3 http://web   # Welcome to nginx
+```
+
+## Explanation
+
+| Field | What it does | How to check |
+| --- | --- | --- |
+| `containers[].ports[].name` | Gives a container port a name (`web`) | `get deploy -o jsonpath` |
+| Service `targetPort: http` | Means "the container port named http". No pod has that name, so the EndpointSlice has addresses but no usable port | EndpointSlice `ports` is empty or missing |
+| `targetPort` as a number | Bypasses names. Works, but breaks if the container port changes | Compare with scenario 05 |
+
+Why names are worth it: if the image later moves nginx to 8080, you change the container port once and every Service that targets the name keeps working.
+
+Fast check order for "pods fine, Service broken": selector (endpoints present?), then port (endpoint port matches what the app listens on?), then policy (NetworkPolicy, scenario 13).
+
+## Break it and redo
+
+```bash
+cka/troubleshooting/11-target-port/reset.sh
+cka/troubleshooting/11-target-port/setup.sh
+cka/troubleshooting/11-target-port/verify.sh   # after your fix
+```
+
+Variant: fix it from the other side instead, renaming the container port to `http` in the Deployment, and watch the pods roll.
+
+## Timed results
+
+| Date | Attempt | Time | Notes |
+| --- | --- | --- | --- |
+
+## Cloud Foundation tie-back
+
+Like a security group rule that references a prefix list or a named port mapping that was renamed: the rule exists, it just points at nothing. Names make change safer, but only if everyone uses the same name. That is a naming-standard problem as much as a technical one.
