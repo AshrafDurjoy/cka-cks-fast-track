@@ -1,0 +1,84 @@
+{
+ "kind": "List",
+ "items": [
+  {
+   "kind": "Certificate",
+   "metadata": {
+    "name": "web",
+    "namespace": "shop"
+   },
+   "spec": {
+    "secretName": "web-tls"
+   },
+   "status": {
+    "notAfter": "2026-12-10T00:00:00Z",
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True"
+     }
+    ],
+    "renewalTime": "2026-12-05T00:00:00Z"
+   }
+  },
+  {
+   "kind": "Certificate",
+   "metadata": {
+    "name": "api",
+    "namespace": "shop"
+   },
+   "spec": {
+    "secretName": "api-tls"
+   },
+   "status": {
+    "notAfter": "2027-06-01T00:00:00Z",
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "False"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Certificate",
+   "metadata": {
+    "name": "old",
+    "namespace": "shop"
+   },
+   "spec": {
+    "secretName": "old-tls"
+   },
+   "status": {
+    "notAfter": "2026-12-20T00:00:00Z",
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True"
+     }
+    ],
+    "renewalTime": "2026-11-28T00:00:00Z"
+   }
+  },
+  {
+   "kind": "Certificate",
+   "metadata": {
+    "name": "fine",
+    "namespace": "shop"
+   },
+   "spec": {
+    "secretName": "fine-tls"
+   },
+   "status": {
+    "notAfter": "2027-09-01T00:00:00Z",
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True"
+     }
+    ],
+    "renewalTime": "2027-07-01T00:00:00Z"
+   }
+  }
+ ]
+}
