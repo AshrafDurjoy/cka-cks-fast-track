@@ -1,0 +1,15 @@
+# kind cluster for the Topology-Aware Scheduling lab: 4 workers in 2 blocks x 2 racks (fake labels).
+# Node `labels` in kind config from memory, not checked. Status: not run.
+#   kind create cluster --name tas --config ai-infra/kueue-tas/kind-config.yaml
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+  - role: worker
+    labels: {lab.example.com/tas-node: "true", lab.example.com/topology-block: b1, lab.example.com/topology-rack: r1}
+  - role: worker
+    labels: {lab.example.com/tas-node: "true", lab.example.com/topology-block: b1, lab.example.com/topology-rack: r2}
+  - role: worker
+    labels: {lab.example.com/tas-node: "true", lab.example.com/topology-block: b2, lab.example.com/topology-rack: r3}
+  - role: worker
+    labels: {lab.example.com/tas-node: "true", lab.example.com/topology-block: b2, lab.example.com/topology-rack: r4}
