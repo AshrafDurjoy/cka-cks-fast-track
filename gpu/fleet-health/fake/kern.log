@@ -1,0 +1,5 @@
+[  812.004] nvidia-nvlink: Nvlink Core is being initialized
+[ 9031.552] NVRM: Xid (PCI:0000:3b:00): 13, pid=22118, name=python, Graphics Exception: ESR 0x404600=0x80000002
+[12011.110] NVRM: Xid (PCI:0000:3b:00): 79, pid=22118, name=python, GPU has fallen off the bus.
+[12011.111] NVRM: GPU 0000:3b:00.0: GPU has fallen off the bus.
+[13000.000] eth0: Link is Up - 400Gbps/Full
