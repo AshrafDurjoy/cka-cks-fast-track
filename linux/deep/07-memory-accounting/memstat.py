@@ -19,6 +19,7 @@ import os
 import sys
 
 MIB = 1024 * 1024
+FILES = ("memory.current", "memory.max", "memory.high", "memory.stat", "memory.events")
 
 
 def _num(text, name):
@@ -45,7 +46,7 @@ def _kv(text, name):
 
 def read(path):
     texts = {}
-    for n in ("memory.current", "memory.max", "memory.high", "memory.stat", "memory.events"):
+    for n in FILES:
         try:
             with open(os.path.join(path, n)) as f:
                 texts[n] = f.read()

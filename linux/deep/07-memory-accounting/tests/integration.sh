@@ -22,4 +22,14 @@ trend="$(python3 "$HERE/memstat.py" --trend "$HERE/fake/cache-heavy" "$HERE/fake
 grep -q 'grows' <<<"$trend" || fail "trend output missing"
 
 if python3 "$HERE/memstat.py" "$HERE/fake" >/dev/null 2>&1; then fail "a folder without memory files was accepted"; fi
+
+# the lab scripts must agree with the explainer and with each other
+for f in $(cd "$HERE" && python3 -c 'import memstat; print(*memstat.FILES)'); do
+  grep -q "$f" "$HERE/snapshot.sh" || fail "snapshot.sh does not copy $f"
+done
+grep -q 'limits: {memory: 64Mi}' "$HERE/setup.sh" || fail "setup: grower limit changed"
+grep -q 'limits: {memory: 256Mi}' "$HERE/solution.sh" || fail "solution: grower limit changed"
+grep -q 'limits: {memory: 128Mi}' "$HERE/setup.sh" || fail "setup: filler limit changed"
+grep -q 'dd if=/dev/zero' "$HERE/setup.sh" || fail "setup: filler no longer fills the page cache"
+grep -q 'lnx-deep-07' "$HERE/reset.sh" || fail "reset namespace"
 echo "PASS: three fixture groups read correctly, trend works, broken input refused"
