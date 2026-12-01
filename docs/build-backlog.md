@@ -166,4 +166,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B59: control plane at scale, APF scenario 09, Go 429 backoff client, etcd notes, six-level map (part 2dce437) | 53bac82 |
 | 2026-12-01 | B60: idle GPU cost, SM-activity idle finder, reaper, team cost, rules, six-level map (parts bb65d56, 2e7cc9e) | 0f575d5 |
 | 2026-12-01 | B61: engine upgrade drill, compat checker, canary gate, Argo Rollout, CPU drill, runbook, six-level map (parts 6d07c05, 869aeb0) | 493e623 |
-| 2026-12-01 | B62: Kueue TAS lab, placement checker, MultiKueue manager and worker, six-level map (part 302329b) | see git log |
+| 2026-12-01 | B62: Kueue TAS lab, placement checker, MultiKueue manager and worker, six-level map (part 302329b) | 9f3ddbc |
