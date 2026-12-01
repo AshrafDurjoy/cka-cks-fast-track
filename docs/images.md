@@ -9,6 +9,7 @@ Regenerate the list: `tools/check-arm64.sh --list`.
 | aquasec/kube-bench:v0.15.6 | cks/cluster-setup 03, 04 | not checked | |
 | busybox:1.36.1 | most CKA scenarios, kueue job | not checked | Multi-arch on Docker Hub |
 | curlimages/curl:8.11.1 | cka/networking | not checked | |
+| registry.k8s.io/pause:3.10 | ai-infra/predictive-scaling (warm pool) | not checked | Multi-arch expected, not checked |
 | gcr.io/distroless/static-debian12:nonroot | cks/supply-chain | not checked | Tag moves: pin by digest in the lesson |
 | ghcr.io/ggml-org/llama.cpp:server-b6000 | ai-infra/llamacpp | not checked | Confirm the CPU server tag has arm64 |
 | golang:1.24.4 | cks/supply-chain | not checked | |
