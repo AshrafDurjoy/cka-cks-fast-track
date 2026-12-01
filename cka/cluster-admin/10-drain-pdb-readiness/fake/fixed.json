@@ -8,7 +8,14 @@
     "namespace": "cka-adm-10",
     "labels": {
      "app": "web"
-    }
+    },
+    "ownerReferences": [
+     {
+      "kind": "ReplicaSet",
+      "name": "rs",
+      "controller": true
+     }
+    ]
    },
    "status": {
     "phase": "Running",
@@ -27,7 +34,14 @@
     "namespace": "cka-adm-10",
     "labels": {
      "app": "web"
-    }
+    },
+    "ownerReferences": [
+     {
+      "kind": "ReplicaSet",
+      "name": "rs",
+      "controller": true
+     }
+    ]
    },
    "status": {
     "phase": "Running",
@@ -46,7 +60,14 @@
     "namespace": "cka-adm-10",
     "labels": {
      "app": "web"
-    }
+    },
+    "ownerReferences": [
+     {
+      "kind": "ReplicaSet",
+      "name": "rs",
+      "controller": true
+     }
+    ]
    },
    "status": {
     "phase": "Running",

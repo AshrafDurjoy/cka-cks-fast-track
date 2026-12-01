@@ -16,10 +16,17 @@ sys.path.insert(0, HERE)
 import pdb_check as pc  # noqa: E402
 
 
-def pod(name, labels, ready=True, ns="shop", phase="Running", deleting=False):
+OWNED = [{"kind": "ReplicaSet", "name": "rs", "controller": True}]
+
+
+def pod(name, labels, ready=True, ns="shop", phase="Running", deleting=False, annotations=None, owners=OWNED):
     md = {"name": name, "namespace": ns, "labels": labels}
     if deleting:
         md["deletionTimestamp"] = "2026-12-01T00:00:00Z"
+    if annotations:
+        md["annotations"] = annotations
+    if owners:
+        md["ownerReferences"] = owners
     return {"kind": "Pod", "metadata": md,
             "status": {"phase": phase, "conditions": [{"type": "Ready", "status": "True" if ready else "False"}]}}
 
@@ -133,6 +140,50 @@ class TestFindings(unittest.TestCase):
     def test_terminating_and_finished_pods_are_ignored(self):
         items = self.pods(2) + [pod("old", {"app": "api"}, deleting=True), pod("done", {"app": "api"}, phase="Succeeded")]
         self.assertEqual(pc.check(lst(*items, pdb("api", API, min_available=1))), [])
+
+
+class TestConsolidationBlockers(unittest.TestCase):
+    """B80: pods that stop a node from being removed. The annotation karpenter.sh/do-not-disrupt is from search snippets (cast.ai,
+    perfectscale); the Karpenter disruption page opened confirms the disruption order and the do-not-repair annotation but its
+    pod-level section was cut off. Bare pods blocking a drain is from memory of kubectl drain, not checked."""
+
+    DND = {"karpenter.sh/do-not-disrupt": "true"}
+
+    def test_do_not_disrupt_pod_is_a_warning(self):
+        f = pc.check(lst(pod("train-0", {"app": "train"}, annotations=self.DND)))
+        self.assertEqual(kinds(f), ["do-not-disrupt-pod"])
+        self.assertEqual(f[0]["severity"], "warn")
+        self.assertIn("train-0", f[0]["detail"])
+
+    def test_annotation_false_is_ignored(self):
+        f = pc.check(lst(pod("a", {}, annotations={"karpenter.sh/do-not-disrupt": "false"})))
+        self.assertEqual(f, [])
+
+    def test_bare_pod_is_a_warning(self):
+        f = pc.check(lst(pod("debug", {}, owners=None)))
+        self.assertEqual(kinds(f), ["bare-pod"])
+        self.assertIn("no controller", f[0]["detail"])
+
+    def test_daemonset_and_static_pods_are_left_alone(self):
+        ds = pod("ds-1", {}, owners=[{"kind": "DaemonSet", "name": "d", "controller": True}], annotations=self.DND)
+        static = pod("kube-apiserver", {}, owners=None, annotations={"kubernetes.io/config.mirror": "abc"})
+        self.assertEqual(pc.check(lst(ds, static)), [])
+
+    def test_blockers_are_grouped_per_namespace_and_listed_by_name(self):
+        items = [pod(f"b{i}", {}, owners=None) for i in range(3)] + [pod("other", {}, owners=None, ns="x")]
+        f = pc.check(lst(*items))
+        shop = [x for x in f if x["namespace"] == "shop"]
+        self.assertEqual(len(shop), 1)
+        self.assertIn("b0", shop[0]["detail"])
+        self.assertIn("3 pods", shop[0]["detail"])
+
+    def test_warnings_do_not_change_the_exit_code(self):
+        _, code = pc.report(lst(pod("debug", {}, owners=None)))
+        self.assertEqual(code, 0)
+
+    def test_report_names_the_kind(self):
+        text, _ = pc.report(lst(pod("train-0", {}, annotations=self.DND)))
+        self.assertIn("do-not-disrupt-pod", text)
 
 
 class TestReport(unittest.TestCase):

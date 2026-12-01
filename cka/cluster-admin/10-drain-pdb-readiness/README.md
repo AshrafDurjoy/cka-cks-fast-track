@@ -43,4 +43,5 @@ A budget says how many of the selected pods must stay Ready during voluntary dis
 - A budget does not stop node pressure, a shutdown or a hardware failure, because those skip the eviction API (from a snippet).
 - A pod that is not Ready counts against the budget, so one broken pod can stall a drain for the whole Deployment. `pdb_check.py` names it.
 - Percent values round up (from memory, not checked).
+- Karpenter and the cluster autoscaler also skip a node that holds a pod with `karpenter.sh/do-not-disrupt` (snippets) or a pod with no controller. `pdb_check.py` lists both as warnings. A NodePool budget (platform side) and a PDB (workload side) are separate controls: allowing disruption in one does not override the other (snippet).
 - Managed upgrades (AKS, EKS) drain nodes the same way, so a bad budget stalls the upgrade. Run `pdb_check.py` before one.
