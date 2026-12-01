@@ -35,3 +35,7 @@ Add this table to each item's README:
 ## Finding what is unverified
 
 `scripts/unchecked-claims.sh` counts the phrases "not checked", "from memory" and "not verified" per file (`--total` for one line, a number for the top N). On 2026-12-01 it found 604 lines in 372 files. A high count in a file means read the official source before you trust it. It is a pointer, not a measure of correctness: a file with no such phrase may still be wrong.
+
+## Checking flags against the tools you have
+
+`tools/tests/test_cli_flags.py` holds a table of commands and the flags the repo's scripts and READMEs rely on (kubectl, terraform, helm, kind, docker, shellcheck, etcdctl). It reads each installed tool's own help and fails when a flag is missing; a tool that is not installed is skipped and named. On 2026-12-01 it checked 32 commands on the work Mac (kubectl v1.33.3, Terraform 1.12.2, helm v3.17.3, etcdctl 3.7.3). Rerun it on the personal MacBook after `make bootstrap`: newer kubectl and Terraform versions are where a wrong flag would show up. It proves a flag exists, not that it does what a README says.

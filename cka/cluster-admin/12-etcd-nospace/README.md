@@ -47,3 +47,7 @@ A CORRUPT alarm is a different problem. The tool gives no compact or defrag step
 - It treats the quota as 2 GiB unless you pass `--quota-bytes`, and it cannot read the real value from `endpoint status`.
 - It prints plain `etcdctl` commands without TLS flags. Add them as in the example above.
 - One vendor article (snippet) says to avoid online defrag on etcd v3.5.0 to 3.5.5. The tool notes it when it sees those versions.
+
+## Checked against the installed etcdctl
+
+`tools/tests/test_cli_flags.py` reads the help of etcdctl 3.7.3 on the build machine. It confirms: `compact` is accepted (the help shows the command as `compaction`, so `compact` works as an alias), `defrag` and its `--cluster` flag, `alarm disarm`, `endpoint status` with `--cluster`, and the global flags `--endpoints`, `--cacert`, `--cert`, `--key` and `--write-out`. It does not run etcd, so the JSON fields and the alarm text still come from the etcd blog and from memory. Rerun the test on a newer etcdctl.
