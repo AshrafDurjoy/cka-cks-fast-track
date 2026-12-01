@@ -28,5 +28,5 @@ jobs:
         run: |
           echo "${{ '${{ secrets.GITHUB_TOKEN }}' }}" | docker login ghcr.io -u "${{ '${{ github.actor }}' }}" --password-stdin
           docker push "ghcr.io/ashrafdurjoy/${{ values.name }}:${GITHUB_SHA::12}"
-          DIGEST="$(docker inspect --format '{{ '{{index .RepoDigests 0}}' }}' "ghcr.io/ashrafdurjoy/${{ values.name }}:${GITHUB_SHA::12}")"
+          DIGEST="$(docker inspect --format '{{index .RepoDigests 0}}' "ghcr.io/ashrafdurjoy/${{ values.name }}:${GITHUB_SHA::12}")"
           cosign sign --yes "$DIGEST"

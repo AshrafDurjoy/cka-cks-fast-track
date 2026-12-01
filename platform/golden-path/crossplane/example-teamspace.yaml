@@ -1,0 +1,9 @@
+# What a team applies. The platform turns it into namespace payments-dev with quota and default deny.
+apiVersion: platform.ashrafdurjoy.dev/v1alpha1
+kind: TeamSpace
+metadata:
+  name: payments-dev
+spec:
+  team: group:payments
+  costCentre: cc-104
+  cpu: "4"
