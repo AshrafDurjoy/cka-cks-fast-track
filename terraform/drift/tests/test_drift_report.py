@@ -4,7 +4,8 @@ Written before the code. Status: run on the work Mac with fixture plan JSON.
 Checked against the Terraform JSON format page (developer.hashicorp.com/terraform/internals/json-format, opened, partly
 truncated): resource_changes[].change.actions is one of no-op, create, read, update, delete, [delete, create] or
 [create, delete] (the last two are replace); resource_drift uses the same structure as resource_changes; action_reason
-and replace_paths exist on a change. Not checked: the exact top-level `address` and `type` keys (from memory).
+and replace_paths exist on a change. Also checked by running terraform v1.12.2 here with the built-in terraform_data provider (no download): a real plan JSON has
+top-level address, type, name, mode, provider_name and change.actions; fake/real-*.json are those real plans.
 
 Run: python3 terraform/drift/tests/test_drift_report.py   (stdlib only)
 """
@@ -102,6 +103,31 @@ class TestClassify(unittest.TestCase):
     def test_extra_stateful_types_can_be_added(self):
         a = dr.analyse(plan([rc("custom_thing.x", "custom_thing", ["delete"], {"a": 1}, None)]), extra_stateful={"custom_thing"})
         self.assertEqual(a["entries"][0]["severity"], "danger")
+
+
+class TestRealPlans(unittest.TestCase):
+    def load(self, name):
+        with open(os.path.join(HERE, "fake", name)) as f:
+            return json.load(f)
+
+    def test_real_update_plan(self):
+        a = dr.analyse(self.load("real-update.json"))
+        self.assertEqual([(e["kind"], e["action"], e["address"]) for e in a["entries"]], [("change", "update", "terraform_data.a")])
+        self.assertEqual(a["exit_code"], 0)
+
+    def test_real_replace_plan_names_the_path(self):
+        e = dr.analyse(self.load("real-replace.json"))["entries"][0]
+        self.assertEqual((e["action"], e["replace_paths"]), ("replace", ["triggers_replace"]))
+        self.assertEqual(e["severity"], "warn")  # terraform_data is not stateful
+
+    def test_real_replace_is_danger_when_the_type_is_marked_stateful(self):
+        a = dr.analyse(self.load("real-replace.json"), extra_stateful={"terraform_data"})
+        self.assertEqual(a["exit_code"], 2)
+
+    def test_real_plans_hold_no_local_paths(self):
+        for n in ("real-update.json", "real-replace.json"):
+            with open(os.path.join(HERE, "fake", n)) as f:
+                self.assertNotIn(os.path.expanduser("~"), f.read())
 
 
 class TestSecrets(unittest.TestCase):
