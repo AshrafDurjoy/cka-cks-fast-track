@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llama
+  namespace: llm
+spec:
+  template:
+    spec:
+      nodeSelector:
+        accelerator: gpu
+      tolerations:
+        - key: nvidia.com/gpu
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: server
+          resources:
+            limits:
+              nvidia.com/gpu: 1
