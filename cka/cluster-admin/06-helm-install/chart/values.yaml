@@ -1,0 +1,7 @@
+# Default values. Status: not run.
+replicaCount: 1
+image:
+  repository: nginx
+  tag: "1.27.3"
+service:
+  port: 80
