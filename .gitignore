@@ -17,3 +17,5 @@ __pycache__/
 *.pyc
 # Model weights downloaded for step 7
 ai-infra/**/models/
+# Logs from scripts/run-scenario.sh
+.ci-*.log
