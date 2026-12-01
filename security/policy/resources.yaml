@@ -1,0 +1,62 @@
+# Test pods for kyverno-test.yaml: one good, one per way to fail. Status: not run.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: good-pod
+  namespace: sec-pol-01
+  labels: {team: platform, cost-centre: ai-lab}
+spec:
+  securityContext:
+    runAsNonRoot: true
+    seccompProfile: {type: RuntimeDefault}
+  containers:
+    - name: app
+      image: nginxinc/nginx-unprivileged:1.27.3
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities: {drop: ["ALL"]}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: latest-pod
+  namespace: sec-pol-01
+  labels: {team: platform, cost-centre: ai-lab}
+spec:
+  containers:
+    - name: app
+      image: nginx:latest
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: untagged-pod
+  namespace: sec-pol-01
+  labels: {team: platform, cost-centre: ai-lab}
+spec:
+  containers:
+    - name: app
+      image: nginx
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: unlabelled-pod
+  namespace: sec-pol-01
+spec:
+  containers:
+    - name: app
+      image: nginx:1.27.3
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: privileged-pod
+  namespace: sec-pol-01
+  labels: {team: platform, cost-centre: ai-lab}
+spec:
+  containers:
+    - name: app
+      image: nginx:1.27.3
+      securityContext:
+        privileged: true
