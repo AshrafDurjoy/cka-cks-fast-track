@@ -12,6 +12,11 @@ Status: not run. Plan day 27 (3 designs, 40 minutes each, spoken and recorded). 
 | `06-model-distribution.md` | 300 GB of weights to 1,000 workers in 15 minutes |
 | `07-rate-limiter.md` | Per-key limits across 50 gateways |
 | `08-cicd-500-services.md` | CI/CD and GitOps for 500 services |
+| `09-secrets-management.md` | Secrets for 500 services, rotation, audit |
+| `10-multi-region-api.md` | Active-active API in two regions |
+| `11-audit-log-pipeline.md` | Tamper-evident audit logs for 7 years |
+| `12-cluster-fleet-upgrades.md` | Upgrading 50 clusters three times a year |
+| `13-training-failure-detection.md` | Hangs and bad GPUs in 1,024-GPU runs |
 
 The 40-minute shape, every time:
 1. Requirements and what is out of scope (5 minutes).
