@@ -1,0 +1,28 @@
+{
+ "engines": {
+  "vllm-0.6.4": {
+   "cuda": "12.4"
+  },
+  "vllm-0.33.0": {
+   "cuda": "13.0"
+  }
+ },
+ "full_driver": {
+  "12.4": 550,
+  "13.0": 580
+ },
+ "minor_compat_driver": {
+  "12": 525,
+  "13": 580
+ },
+ "forward_compat_gpus": [
+  "ampere",
+  "hopper",
+  "blackwell"
+ ],
+ "gpu_min_cuda": {
+  "ampere": "11.0",
+  "hopper": "11.8",
+  "blackwell": "12.8"
+ }
+}
