@@ -47,7 +47,7 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B14 | `gpu/`: optional GPU session 1 runbook (budget first, one GPU node, device plugin, vLLM, bench, destroy) and GPU scheduling concepts note for when it is skipped | M13 | 23 | Runbook with cost and teardown steps | written |
 | B15 | Project 2 sandbox proof: deny-test script per guardrail in `terraform/modules/ai-guardrails` | M14 | 24 | Script and expected AccessDenied list | written |
 | B16 | `distsys/`: Raft, replication, failure modes, how etcd uses Raft, with a small runnable Python model and tests | M15 | 25 | Tests compile | written |
-| B17 | Linux and networking depth lesson: processes, memory, `strace`, `tcpdump`, conntrack, trace one request through a kind node | M04, M26 | 25 | Lesson with commands | todo |
+| B17 | Linux and networking depth lesson: processes, memory, `strace`, `tcpdump`, conntrack, trace one request through a kind node | M04, M26 | 25 | Lesson with commands | written |
 | B18 | `tools/go/`: Go taster, Kubernetes API CLI that lists pods and GPU allocation, with tests | M16 | 26 | `go vet` not run, files written | todo |
 | B19 | `docs/interview-questions.md`: 30 questions with "listen for" lines, at least 8 on serving and GPU; `design/` 3 system designs with a 40-minute script each | M17 | 27, 28 | 30 questions, 3 designs | todo |
 | B20 | CKS remaining domains (cluster-hardening, system-hardening, supply-chain, runtime) and the missing READMEs for `cks/cluster-setup/03`, `04`. Low priority: CKS is deferred until 5 ads name it | phase 1+ | none | To convention | todo |
@@ -76,4 +76,5 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B13: llama.cpp serving, download Job, GPU overlay, bench run sheet, capacity maths | 845a853 |
 | 2026-12-01 | B14: GPU session 1 runbook, vLLM manifest with tests, concepts note, spend log | c2a0d60 |
 | 2026-12-01 | B15: guardrail sandbox proof (deny-tests.sh, bats classifier tests, expected results) | 502cf63 |
-| 2026-12-01 | B16: distsys Raft model with tests, quorum and failure modes lesson | see git log |
+| 2026-12-01 | B16: distsys Raft model with tests, quorum and failure modes lesson | 6e4253d |
+| 2026-12-01 | B17: linux lesson (request trace, signals, OOM) with worksheet | see git log |
