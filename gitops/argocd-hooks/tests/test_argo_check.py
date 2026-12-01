@@ -145,6 +145,14 @@ class TestPostSync(unittest.TestCase):
         self.assertEqual(ac.check(d), [])
 
 
+class TestSkipDirs(unittest.TestCase):
+    def test_fake_lab_and_git_folders_are_not_scanned(self):
+        d = tree({"apps/web.yaml": app("web", "w/web", self_heal=False), "w/web/dep.yaml": res("Deployment", "web"),
+                  "fake/broken/apps/x.yaml": app("x", "nowhere"), "lab/apps/y.yaml": app("y", "nowhere"),
+                  ".git/z.yaml": app("z", "nowhere")})
+        self.assertEqual(ac.check(d), [])
+
+
 class TestReport(unittest.TestCase):
     def test_exit_code_only_for_error_and_warn(self):
         d = tree({"apps/web.yaml": app("web", "w/web", self_heal=False), "w/web/smoke.yaml": good_hook("smoke", "PostSync")})

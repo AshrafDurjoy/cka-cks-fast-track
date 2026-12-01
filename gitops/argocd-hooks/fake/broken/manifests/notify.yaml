@@ -1,0 +1,17 @@
+# Planted fault: PreDeploy is not a hook phase. This job is meant to tell the team when a sync fails.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: notify-team
+  namespace: shop
+  annotations:
+    argocd.argoproj.io/hook: PreDeploy
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: notify
+          image: busybox:1.36.1
+          command: ["sh", "-c", "echo sync failed, telling the team"]

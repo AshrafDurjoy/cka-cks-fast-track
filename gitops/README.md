@@ -10,6 +10,7 @@ Status: not run. Plan day 18. Roadmap M09. CI/CD is in 9 and GitOps in 3 of the 
 | `apps/` | Child Applications, one file each |
 | `workloads/demo-web/` | Kustomize manifests Argo CD deploys |
 | `01-sync-and-rollback/` | Lesson: sync, bad release, rollback by commit |
+| `argocd-hooks/` | Lint-and-fix lesson: hooks, sync waves, self-heal skipping hooks (`argo_check.py`, no cluster) |
 | `tests/test_gitops.py` | Unit tests for the workflow and manifests (`python3 -m unittest discover -s gitops/tests -t .`, needs PyYAML) |
 
 ## Order on day 18 (sandbox account, budget alarm already in place)
