@@ -26,6 +26,7 @@ Status: not run. Plan day 27 (3 designs, 40 minutes each, spoken and recorded). 
 | `20-paging-incidents.md` | Alert routing, escalation, incident records |
 | `21-serving-sizing.md` | 70B model at 150 ms TTFT and 40 tokens/s (with `tools/python/sizing.py`) |
 | `22-gpu-buying.md` | Buying GPUs for training plus inference: commitments, blocks, spot, regret (with `gpu/cost/commit.py`) |
+| `23-serving-stacks.md` | vLLM or SGLang, and Deployment, KServe, llm-d, Dynamo or LWS (with `tools/python/stack_choice.py`) |
 
 The 40-minute shape, every time:
 1. Requirements and what is out of scope (5 minutes).
