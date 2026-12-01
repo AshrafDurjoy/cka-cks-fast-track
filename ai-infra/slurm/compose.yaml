@@ -1,0 +1,24 @@
+# Slurm lab on the M1 with Colima's Docker: docker compose -f ai-infra/slurm/compose.yaml up -d --build
+# Status: not run. Containers share the munge key and /shared through named volumes.
+services:
+  slurmctld:
+    build: .
+    image: local/slurm-lab:24.04
+    hostname: slurmctld
+    command: ["controller"]
+    volumes: [munge:/etc/munge, shared:/shared]
+  c1:
+    image: local/slurm-lab:24.04
+    hostname: c1
+    command: ["node"]
+    depends_on: [slurmctld]
+    volumes: [munge:/etc/munge, shared:/shared]
+  c2:
+    image: local/slurm-lab:24.04
+    hostname: c2
+    command: ["node"]
+    depends_on: [slurmctld]
+    volumes: [munge:/etc/munge, shared:/shared]
+volumes:
+  munge: {}
+  shared: {}
