@@ -40,3 +40,7 @@ The tests use a mock provider. They check every statement exists, the policy fit
 4. SCPs do not affect the management account. Test from a member account.
 
 Personal sandbox only. No work accounts, no work OU ids.
+
+## Proving the denies
+
+See `SANDBOX-PROOF.md` and `tests/deny-tests.sh` (offline classifier tests in `tests/deny-tests.bats`).
