@@ -20,6 +20,7 @@ Learn the enterprise pattern from these, the same way as every lesson: run the w
 | `ai-infra/` | `ggml-org/llama.cpp` server docs; `vllm-project/vllm` deployment docs; `kubernetes-sigs/lws` and `kserve/kserve` examples | Serving flags, OpenAI-compatible API, Kubernetes deployment patterns |
 | `gpu/` | `NVIDIA/gpu-operator` docs; `NVIDIA/dcgm-exporter`; `kubernetes-sigs/kueue` examples | Device plugin, time-slicing and MIG, GPU metrics, quotas |
 | `cka/`, `cks/` | Kubernetes docs task pages (allowed in the exam); `kubernetes/website` | Exact commands the exam expects |
+| `distsys/`, `cka/cluster-admin/01-etcd-backup-restore` | Ongaro and Ousterhout, "In Search of an Understandable Consensus Algorithm" (the Raft paper, raft.github.io); etcd docs (etcd.io): FAQ, "Hardware recommendations", "Tuning", "Disaster recovery" | Leader election, log replication and quorum maths; why etcd runs 3 or 5 members; disk latency and snapshot restore. Added 2026-12-01 at Ashraf's request; the paper is a fixed 2014 publication, so the 12-month release rule is waived for it |
 
 How to use a source:
 1. Clone it on the personal Mac, find one example close to the lesson.

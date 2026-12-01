@@ -80,4 +80,4 @@ You already design for this at account level: multi-AZ everything, an odd number
 
 ## Sources
 
-- Diego Ongaro and John Ousterhout, "In Search of an Understandable Consensus Algorithm" (the Raft paper), and the etcd documentation on cluster sizing and hardware: not opened this cycle, not checked. Add them to `docs/enterprise-patterns.md` after opening (proposed under the source rule).
+- Diego Ongaro and John Ousterhout, "In Search of an Understandable Consensus Algorithm" (the Raft paper), and the etcd documentation on cluster sizing, hardware and disaster recovery. Both are in `docs/enterprise-patterns.md` (added 2026-12-01). Not opened this cycle, not checked.

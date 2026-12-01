@@ -66,3 +66,4 @@ This is the disaster-recovery runbook you would write for any state store: sched
 ## Sources
 
 - Kubernetes docs pages on kubeadm upgrade, etcd operations, certificates, CSR, Helm and Kustomize (kubernetes.io, allowed in the exam): not opened this cycle, not checked.
+- etcd docs (etcd.io) "Disaster recovery" and "Hardware recommendations", listed in `docs/enterprise-patterns.md`: not opened this cycle, not checked.
