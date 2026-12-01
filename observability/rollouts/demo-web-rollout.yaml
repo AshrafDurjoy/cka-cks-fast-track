@@ -1,0 +1,48 @@
+# Canary version of demo-web for Argo Rollouts. Status: not run.
+# Argo Rollouts controller version not checked; install it pinned (see observability/rollouts/README.md).
+# Without a traffic router, setWeight is approximated by the ratio of canary to stable pods.
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: web
+  namespace: demo-web
+spec:
+  replicas: 4
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27.3
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              memory: 64Mi
+  strategy:
+    canary:
+      steps:
+        - setWeight: 25
+        - pause: {duration: 2m}
+        - analysis:
+            templates:
+              - templateName: error-ratio
+        - setWeight: 50
+        - pause: {duration: 2m}
+        - analysis:
+            templates:
+              - templateName: error-ratio
+        - setWeight: 100

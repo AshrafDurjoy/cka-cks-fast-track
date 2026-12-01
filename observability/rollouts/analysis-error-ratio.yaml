@@ -1,0 +1,20 @@
+# Fails the canary when more than 1% of demo-web requests are 5xx over 2 minutes. Status: not run.
+# Prometheus address is the kube-prometheus-stack service from observability/install.sh (name not checked).
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: error-ratio
+  namespace: demo-web
+spec:
+  metrics:
+    - name: error-ratio
+      interval: 30s
+      count: 4
+      failureLimit: 1
+      successCondition: result[0] < 0.01
+      provider:
+        prometheus:
+          address: http://kps-kube-prometheus-stack-prometheus.monitoring.svc:9090
+          query: |
+            sum(rate(nginx_ingress_controller_requests{exported_namespace="demo-web",status=~"5.."}[2m]))
+            / sum(rate(nginx_ingress_controller_requests{exported_namespace="demo-web"}[2m]))

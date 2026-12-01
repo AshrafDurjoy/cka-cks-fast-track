@@ -35,10 +35,47 @@ class PrometheusRules(unittest.TestCase):
         for name, d in self.docs:
             for g in d["spec"]["groups"]:
                 for r in g["rules"]:
-                    yield name, g["name"], r
+                    if "alert" in r:
+                        yield name, g["name"], r
+
+    def records(self):
+        for name, d in self.docs:
+            for g in d["spec"]["groups"]:
+                for r in g["rules"]:
+                    if "record" in r:
+                        yield name, r
+
+    def test_every_rule_is_an_alert_or_a_recording(self):
+        for name, d in self.docs:
+            for g in d["spec"]["groups"]:
+                for r in g["rules"]:
+                    with self.subTest(file=name, rule=r.get("alert") or r.get("record")):
+                        self.assertTrue(("alert" in r) != ("record" in r))
+                        self.assertTrue(r.get("expr", "").strip())
+
+    def test_recording_rule_names_follow_level_metric_operation(self):
+        for name, r in self.records():
+            self.assertRegex(r["record"], r"^[a-z_]+:[a-z_]+:[a-z0-9_]+$", r["record"])
+
+    def test_slo_burn_rate_alerts_use_both_windows(self):
+        rules = {r["alert"]: r for _, _, r in self.alerts()}
+        fast, slow = rules["DemoWebErrorBudgetFastBurn"], rules["DemoWebErrorBudgetSlowBurn"]
+        self.assertIn("14.4", fast["expr"])
+        self.assertIn("rate1h", fast["expr"])
+        self.assertIn("rate5m", fast["expr"])
+        self.assertEqual(fast["labels"]["severity"], "page")
+        self.assertIn("6", slow["expr"])
+        self.assertIn("rate6h", slow["expr"])
+        self.assertIn("rate30m", slow["expr"])
+        self.assertEqual(slow["labels"]["severity"], "warning")
+
+    def test_every_recorded_window_is_defined(self):
+        recorded = {r["record"] for _, r in self.records()}
+        for window in ("rate5m", "rate30m", "rate1h", "rate6h"):
+            self.assertIn(f"sli:demo_web_errors:{window}", recorded)
 
     def test_at_least_two_rule_files(self):
-        self.assertGreaterEqual(len(self.docs), 2)
+        self.assertGreaterEqual(len(self.docs), 3)
 
     def test_every_doc_is_a_prometheusrule_in_monitoring(self):
         for name, d in self.docs:

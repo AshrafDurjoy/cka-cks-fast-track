@@ -1,0 +1,50 @@
+# SLO rules for demo-web. Status: not run.
+# SLI source: ingress-nginx request metrics (nginx_ingress_controller_requests, label status). Metric and
+# label names are not checked; confirm on the ingress-nginx monitoring docs and adjust the selector.
+# Burn-rate thresholds follow the multiwindow pattern in the Google SRE Workbook (from memory, not checked).
+# SLO: 99.5% of requests succeed (non-5xx) over 28 days. Error budget ratio = 0.005.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: slo-demo-web
+  namespace: monitoring
+spec:
+  groups:
+    - name: slo-demo-web-recording
+      rules:
+        - record: sli:demo_web_errors:rate5m
+          expr: |
+            sum(rate(nginx_ingress_controller_requests{exported_namespace="demo-web",status=~"5.."}[5m]))
+            / sum(rate(nginx_ingress_controller_requests{exported_namespace="demo-web"}[5m]))
+        - record: sli:demo_web_errors:rate30m
+          expr: |
+            sum(rate(nginx_ingress_controller_requests{exported_namespace="demo-web",status=~"5.."}[30m]))
+            / sum(rate(nginx_ingress_controller_requests{exported_namespace="demo-web"}[30m]))
+        - record: sli:demo_web_errors:rate1h
+          expr: |
+            sum(rate(nginx_ingress_controller_requests{exported_namespace="demo-web",status=~"5.."}[1h]))
+            / sum(rate(nginx_ingress_controller_requests{exported_namespace="demo-web"}[1h]))
+        - record: sli:demo_web_errors:rate6h
+          expr: |
+            sum(rate(nginx_ingress_controller_requests{exported_namespace="demo-web",status=~"5.."}[6h]))
+            / sum(rate(nginx_ingress_controller_requests{exported_namespace="demo-web"}[6h]))
+    - name: slo-demo-web-alerts
+      rules:
+        - alert: DemoWebErrorBudgetFastBurn
+          # 14.4x burn spends about 2% of the 28-day budget in 1 hour.
+          expr: sli:demo_web_errors:rate1h > (14.4 * 0.005) and sli:demo_web_errors:rate5m > (14.4 * 0.005)
+          for: 2m
+          labels:
+            severity: page
+          annotations:
+            summary: "demo-web is burning its error budget 14x too fast: users are seeing errors now"
+            runbook: observability/runbooks/demo-web-slo.md
+        - alert: DemoWebErrorBudgetSlowBurn
+          # 6x burn spends about 5% of the 28-day budget in 6 hours.
+          expr: sli:demo_web_errors:rate6h > (6 * 0.005) and sli:demo_web_errors:rate30m > (6 * 0.005)
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "demo-web error budget burning 6x too fast over 6 hours: fix within the working day"
+            runbook: observability/runbooks/demo-web-slo.md
