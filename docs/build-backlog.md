@@ -55,7 +55,7 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B22 | Add a "Sources" section to every lesson README citing the public sources in `docs/enterprise-patterns.md` that it borrows from (open each source first; mark unopened ones not checked). Never employer material | all | all | Every lesson README has Sources | written |
 | B23 | arm64 image check: list every pinned image in the repo (YAML, scripts, Helm values) in `docs/images.md`, and `tools/check-arm64.sh` (bats test first) that runs `docker manifest inspect` per image and prints arm64 yes/no. Mark each image "not checked" until run on the M1. Replace any image known to lack arm64 | all | none | Script plus table | written |
 | B24 | Free M1 path for GPU and EKS lessons in `docs/m1-free-path.md` and `gpu/fake/`: fake GPUs in kind (patch node status with an `nvidia.com/gpu` extended resource, verify.sh first), Kueue and time-slicing practice on fake GPUs, llama.cpp native on Metal for serving, a fake metrics exporter for the GPU cost rules, and for EKS: kind plus `terraform test` mocks plus LocalStack community for IAM and S3 only (EKS in LocalStack is paid, not checked). Add a "Free M1 path" line to each paid GPU or EKS README | M13, M20-M23, M08 | none | Every paid lesson has a free path | written |
-| B25 | M19 coding to interview level: `coding/phase1/` with 20 timed medium problems (Python, tests first), a Go set of 8 (`coding/go/`, table tests), a timing log template | M19 | months 2-4 | Tests and blanks | todo |
+| B25 | M19 coding to interview level: `coding/phase1/` with 20 timed medium problems (Python, tests first), a Go set of 8 (`coding/go/`, table tests), a timing log template | M19 | months 2-4 | Tests and blanks | written |
 | B26 | M24 interview loops: `docs/interview-loops.md` (loop stages per employer track from docs/employers.md, prep checklist per stage, debrief template, offer comparison table). No pay figures unless printed in an ad | M24 | months 2-4 | Templates | todo |
 | B27 | M25 coding gate: `coding/gate/` with 12 mediums in pairs, a 45-minute runner script, and a gate log (4 passes in a row) | M25 | months 5-12 | Runner plus tests | todo |
 | B28 | M26 Linux internals and network stack: `linux/deep/` lessons on cgroups v2, namespaces, TCP tuning and conntrack, eBPF basics, perf and flame graphs, each runnable in a Colima VM | M26 | months 5-12 | One lesson each | todo |
@@ -95,4 +95,5 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B21: Phase 1 GPU materials (time-slicing, Kueue, KEDA on queue depth, GPU cost rules) with tests | bfd2bd9 |
 | 2026-12-01 | B22: Sources sections added to 61 lesson READMEs (all marked not checked unless opened) | b21a171 |
 | 2026-12-01 | B23: arm64 image list and check script | ba0a307 |
-| 2026-12-01 | B24: free M1 path doc, fake GPU scenario and exporter, floating tags pinned | see git log |
+| 2026-12-01 | B24: free M1 path doc, fake GPU scenario and exporter, floating tags pinned | f4b088d |
+| 2026-12-01 | B25: M19 coding set, 20 Python mediums and 8 Go problems with tests, timing log | see git log |
