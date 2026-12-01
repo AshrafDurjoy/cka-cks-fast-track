@@ -8,6 +8,9 @@ Reads `kubectl get pods,pdb -A -o json` and says which budgets would stop `kubec
 - overlapping-pdbs: one pod is selected by more than one budget in its namespace. The eviction API refuses such pods
   (AKS troubleshooting guide, search snippet, page not opened).
 - matches-no-pods (warning): a budget selects nothing.
+- do-not-disrupt-pod (warning): pods with karpenter.sh/do-not-disrupt "true", which stop Karpenter removing their node (search
+  snippets; the Karpenter disruption page opened did not reach its pod-level section).
+- bare-pod (warning): pods with no controller, so nothing recreates them after a drain (kubectl drain asking for --force is from memory).
 - status-disagrees (warning): status.disruptionsAllowed differs from what the spec gives, so the controller may be behind.
 
 Not covered: a budget cannot stop node pressure, shutdown or hardware failure, because those skip the Eviction API
@@ -117,6 +120,25 @@ def check(data):
             add("block", "overlapping-pdbs", ns, "+".join(names),
                 f"budgets {', '.join(names)} all select {', '.join(sorted(pod_names)[:5])}"
                 + (" and more" if len(pod_names) > 5 else "") + "; the eviction API refuses these pods")
+    for ns, plist in pods.items():
+        dnd, bare = [], []
+        for p in plist:
+            md = p["metadata"]
+            ann, owners = md.get("annotations") or {}, md.get("ownerReferences") or []
+            if ann.get("kubernetes.io/config.mirror") or any(o.get("kind") == "DaemonSet" for o in owners):
+                continue
+            if str(ann.get("karpenter.sh/do-not-disrupt", "")).lower() == "true":
+                dnd.append(md["name"])
+            if not owners:
+                bare.append(md["name"])
+        if dnd:
+            add("warn", "do-not-disrupt-pod", ns, "pods",
+                f"{len(dnd)} pod{'s carry' if len(dnd) != 1 else ' carries'} karpenter.sh/do-not-disrupt: {', '.join(sorted(dnd)[:5])}"
+                + (" and more" if len(dnd) > 5 else "") + f"; Karpenter will not voluntarily remove {'their nodes' if len(dnd) != 1 else 'its node'} while {'they run' if len(dnd) != 1 else 'it runs'}")
+        if bare:
+            add("warn", "bare-pod", ns, "pods",
+                f"{len(bare)} pod{'s' if len(bare) != 1 else ''} with no controller: {', '.join(sorted(bare)[:5])}"
+                + (" and more" if len(bare) > 5 else "") + f"; nothing recreates {'them' if len(bare) != 1 else 'it'} after a drain, and kubectl drain asks for --force (from memory)")
     findings.sort(key=lambda f: (f["severity"] != "block", f["namespace"], f["pdb"], f["kind"]))
     return findings
 

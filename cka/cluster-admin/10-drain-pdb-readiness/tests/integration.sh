@@ -11,6 +11,11 @@ grep -q 'no-disruption-allowed' <<<"$out" || fail "missing no-disruption finding
 grep -q 'overlapping-pdbs' <<<"$out" || fail "missing overlap finding"
 python3 "$HERE/pdb_check.py" < "$HERE/fake/fixed.json" | grep -q 'No drain blockers' || fail "fixed fixture not clean"
 echo '{"x":1}' | python3 "$HERE/pdb_check.py" >/dev/null 2>&1 && fail "bad input accepted"
+# B80: consolidation blockers are warnings, they name the pods and do not change the exit code
+rc=0; out="$(python3 "$HERE/pdb_check.py" < "$HERE/fake/consolidation.json")" || rc=$?
+[[ $rc -eq 0 ]] || fail "warnings alone should exit 0, got $rc"
+grep -q 'do-not-disrupt-pod .*train-0' <<<"$out" || fail "do-not-disrupt pod not named"
+grep -q 'bare-pod .*debug-shell' <<<"$out" || fail "bare pod not named"
 # the lab's namespace, budgets and fix must match what the fixtures describe
 grep -q 'NS=cka-adm-10' "$HERE/setup.sh" || fail "setup namespace"
 grep -q 'minAvailable: 3' "$HERE/setup.sh" || fail "setup budget a"
