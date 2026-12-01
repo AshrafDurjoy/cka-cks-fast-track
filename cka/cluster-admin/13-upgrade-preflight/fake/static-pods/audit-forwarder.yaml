@@ -1,0 +1,28 @@
+# A static pod that reads its settings from a Secret and a ConfigMap. Fine before v1.37, refused from v1.37.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: audit-forwarder
+  namespace: kube-system
+spec:
+  hostNetwork: true
+  containers:
+    - name: forwarder
+      image: busybox:1.36.1
+      command: ["sh", "-c", "sleep 3600"]
+      envFrom:
+        - configMapRef:
+            name: forwarder-config
+      volumeMounts:
+        - name: tls
+          mountPath: /etc/tls
+          readOnly: true
+        - name: logs
+          mountPath: /var/log/audit
+  volumes:
+    - name: tls
+      secret:
+        secretName: forwarder-tls
+    - name: logs
+      hostPath:
+        path: /var/log/kubernetes/audit
