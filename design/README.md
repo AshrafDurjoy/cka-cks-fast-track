@@ -25,6 +25,7 @@ Status: not run. Plan day 27 (3 designs, 40 minutes each, spoken and recorded). 
 | `19-cost-chargeback.md` | Spend per team across accounts, clusters and GPUs |
 | `20-paging-incidents.md` | Alert routing, escalation, incident records |
 | `21-serving-sizing.md` | 70B model at 150 ms TTFT and 40 tokens/s (with `tools/python/sizing.py`) |
+| `22-gpu-buying.md` | Buying GPUs for training plus inference: commitments, blocks, spot, regret (with `gpu/cost/commit.py`) |
 
 The 40-minute shape, every time:
 1. Requirements and what is out of scope (5 minutes).
