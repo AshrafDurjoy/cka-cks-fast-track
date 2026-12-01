@@ -2,7 +2,7 @@
 
 ## One line
 
-Land a £500k total-pay offer as a Staff AI infrastructure engineer in the UK, via a Senior AI infra role first. AI and GPU infrastructure is the target and the theme of every module. The skills come from what real UK ads ask for. I learn from working solutions, then prove it by rebuilding cold.
+Land a £500k total-pay offer as a Staff AI infrastructure engineer in the UK. That is a lab or big-tech outcome 18 to 36 months out, via a Senior AI infra role first. The 12-month checkpoint is the first senior offer at a higher-paying employer type (AI company, GPU cloud, trading firm, big tech), not £500k. AI and GPU infrastructure is the target and the theme of every module. The skills come from what real UK ads ask for. I learn from working solutions, then prove it by rebuilding cold.
 
 Full path, phases, gates and every module (each with a GPU angle): `docs/roadmap.md`.
 
@@ -36,6 +36,19 @@ What it means:
 Pay stated in the ads: Anthropic Staff £325-485k; Wise Staff and Lead £135-182k plus stock; Microsoft AI Senior £93.5-161.8k base; Lloyds Lead £93-109k.
 
 Limits: 20 ads is a small sample, several were weak fits, some were read through job-board copies, and many live ads had already been removed. Recount every quarter.
+
+## What the deep research changed (`docs/research/synthesis.md`)
+
+Sources opened, small samples, medium confidence unless stated.
+
+- **My edge sells under other words.** "Landing zone plus AI" is asked for in 0 of 44 ads (two counts). Say "Terraform, networking, security and cost at enterprise scale, applied to AI and GPU platforms". The regulated-AI angle is real (BoE/FCA, SS1/23) but shows no pay premium, so it is a plus, not the headline.
+- **Staying in enterprise caps pay.** London platform median about £87.5k, 90th percentile about £100-115k. Contract medians £540-575 a day, flat to down 10-20% since 2024, 90th percentile £779. Claims of £900-1,100 a day are not supported. Contracting is not clearly better after IR35 and gaps.
+- **Pay rises 2 to 4 times by employer type, not by skill.** Lab ads: £194-485k base. Big tech and trading-firm totals are self-reported, tiny samples. Do not plan on equity-inflated levels.fyi totals as cash. Trading-firm infrastructure pay: not found.
+- **Coding is tested almost everywhere.** Estimated prep (my judgement, not sourced): 120-200 hours for a practical SRE bar, 300-600 for Google SRE or Meta production engineer, 400-700 for lab-level coding.
+- **Reachable in 12 months (judgement):** neoclouds yes; trading Linux and systems roles plausible but selective; Google SRE and Meta production engineer plausible with 300-600 hours; AI labs 18 to 36 months via an intermediate role.
+- **AI platform skills are a plus** (model serving in 6 of 20 ads), not the core. The core is Python, Kubernetes depth, Linux and networking, observability.
+
+Still to verify: ITJobsWatch medians for Kubernetes, Python, Go and GPU against Terraform; one recruiter conversation per target group; 20 more trading-firm ads.
 
 ## Learning goal
 
