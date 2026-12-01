@@ -50,6 +50,12 @@ Status: not run. Answer each out loud, no notes, 2 minutes, then check against t
 29. **How do you let a regulated firm use hosted models safely?** Listen for: approved regions and models, private endpoints, invocation logging that cannot be turned off, data classification, cost tags, tested guardrails. Lesson: `terraform/modules/ai-guardrails`.
 30. **Design the platform for 50 teams to deploy their own models.** Listen for: self-service with guardrails (CRD or templates), shared GPU pools with quotas, standard serving runtime, SLOs per model, observability and cost per team. Lesson: `design/01-model-serving-platform.md`.
 
+## AI infrastructure additions (sweep cycle 7, reported questions)
+
+31. **One slow network link is dragging a 2,000-GPU training job. How do you find it and what do you do?** Every step waits for the slowest rank at all-reduce, so one bad link sets everyone's step time. Find it: per-rank step and all-reduce arrival times (the straggler arrives last every step), `nccl-tests` all_reduce_perf between node pairs, NIC counters (errors, retransmits, link speed below spec), switch port errors. Act: cordon and drain the node, restart from the last checkpoint on a spare (design 13), open a hardware ticket with the evidence. Prevent: a burn-in NCCL test before a node joins a large job, and topology-aware placement (`gpu/networking`, B55).
+32. **Size serving for a 70B model at 150 ms TTFT and 40 tokens/s.** See `design/21-serving-sizing.md` and `python3 -m tools.python.sizing`: FP8 on 2 GPUs meets decode and 32 streams; prefill of long prompts misses 150 ms, so add prefix caching, chunked prefill or a separate prefill pool.
+33. **Design a GPU-aware pod scheduler as classes.** `coding/gpu_scheduler.py`: best fit to keep whole nodes free, minimal preemption of lower priority, a clear reason when nothing fits. Extend with topology and gang submit.
+
 ## Use
 
 - Day 28 (plan): all 30, timed, record which ones you could not answer cleanly.
