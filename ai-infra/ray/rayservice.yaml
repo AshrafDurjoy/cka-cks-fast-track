@@ -1,0 +1,63 @@
+# Ray Serve on its own Ray cluster, with replica autoscaling on queued requests. Status: not run.
+# The app code comes from a ConfigMap mounted in every pod (PYTHONPATH), because the repo is private:
+#   kubectl -n ai-ray-01 create configmap serve-app --from-file=ai-infra/ray/serve_app.py
+apiVersion: ray.io/v1
+kind: RayService
+metadata:
+  name: linear
+  namespace: ai-ray-01
+spec:
+  serveConfigV2: |
+    applications:
+      - name: linear
+        route_prefix: /
+        import_path: serve_app:app
+        deployments:
+          - name: Linear
+            autoscaling_config:
+              min_replicas: 1
+              max_replicas: 4
+              target_ongoing_requests: 2
+            ray_actor_options:
+              num_cpus: 0.5
+  rayClusterConfig:
+    rayVersion: "2.40.0"
+    headGroupSpec:
+      rayStartParams:
+        dashboard-host: "0.0.0.0"
+      template:
+        spec:
+          containers:
+            - name: ray-head
+              image: rayproject/ray:2.40.0-aarch64
+              env:
+                - {name: PYTHONPATH, value: /home/ray/app}
+              volumeMounts:
+                - {name: app, mountPath: /home/ray/app}
+              resources:
+                requests: {cpu: 500m, memory: 2Gi}
+                limits: {memory: 2Gi}
+          volumes:
+            - name: app
+              configMap: {name: serve-app}
+    workerGroupSpecs:
+      - groupName: cpu
+        replicas: 1
+        minReplicas: 1
+        maxReplicas: 3
+        rayStartParams: {}
+        template:
+          spec:
+            containers:
+              - name: ray-worker
+                image: rayproject/ray:2.40.0-aarch64
+                env:
+                  - {name: PYTHONPATH, value: /home/ray/app}
+                volumeMounts:
+                  - {name: app, mountPath: /home/ray/app}
+                resources:
+                  requests: {cpu: "1", memory: 2Gi}
+                  limits: {cpu: "1", memory: 2Gi}
+            volumes:
+              - name: app
+                configMap: {name: serve-app}
