@@ -49,4 +49,44 @@ tf-check: ## fmt, validate, tflint and terraform test for every Terraform root (
 	  echo "== $$d"; terraform -chdir=$$d fmt -check && terraform -chdir=$$d init -backend=false -input=false >/dev/null && terraform -chdir=$$d validate && (cd $$d && tflint) && terraform -chdir=$$d test || exit 1; \
 	done
 
-.PHONY: help bootstrap test lab-up lab-down lab-rebuild cks-up kubeadm-up kubeadm-down drill next report ads tf-check
+p1-up: ## Portfolio 1 on kind: cluster, observability, Argo CD, llama.cpp
+	portfolio/01-ai-ready-eks/p1.sh up
+
+p1-demo: ## Portfolio 1: canary rollback demo and model benchmark (set ROLLOUTS_VERSION)
+	portfolio/01-ai-ready-eks/p1.sh demo
+
+p1-down: ## Portfolio 1: delete the kind cluster
+	portfolio/01-ai-ready-eks/p1.sh down
+
+p1-eks-up: ## Portfolio 1 on EKS (paid: budget alarm in terraform/eks-lab first)
+	terraform -chdir=terraform/eks-lab init -input=false && terraform -chdir=terraform/eks-lab apply
+
+p1-eks-down: ## Portfolio 1 on EKS: destroy everything
+	terraform -chdir=terraform/eks-lab destroy
+
+p2-test: ## Portfolio 2: fmt, validate and terraform test for the guardrails module
+	terraform -chdir=terraform/modules/ai-guardrails fmt -check
+	terraform -chdir=terraform/modules/ai-guardrails init -backend=false -input=false >/dev/null
+	terraform -chdir=terraform/modules/ai-guardrails validate
+	terraform -chdir=terraform/modules/ai-guardrails test
+
+p2-proof: ## Portfolio 2: deny tests in a sandbox account (see SANDBOX-PROOF.md)
+	terraform/modules/ai-guardrails/tests/deny-tests.sh
+
+p2-down: ## Portfolio 2: remove sandbox policies (run from the sandbox root that applied them)
+	@echo "Destroy from the Terraform root that attached the module to the sandbox OU (SANDBOX-PROOF.md)."
+
+p3-up: ## Portfolio 3: kind cluster, then every troubleshooting and networking scenario end to end
+	labs/lab-up.sh
+	scripts/run-scenario.sh --all cka/troubleshooting cka/networking
+
+p3-down: ## Portfolio 3: delete the kind cluster
+	labs/lab-down.sh
+
+p4-test: ## Portfolio 4: unit tests for the Python and Go tools
+	python3 -m unittest discover -s tools/tests -t .
+	python3 -m unittest discover -s tools/python/tests -t .
+	cd tools/go/gpu-quota-controller/quota && go test ./...
+	@if ls tools/go/kgpu/*_test.go >/dev/null 2>&1; then cd tools/go/kgpu && go test ./...; fi
+
+.PHONY: help bootstrap test lab-up lab-down lab-rebuild cks-up kubeadm-up kubeadm-down drill next report ads tf-check p1-up p1-demo p1-down p1-eks-up p1-eks-down p2-test p2-proof p2-down p3-up p3-down p4-test
