@@ -47,7 +47,7 @@ Each module names the ad count that justifies it. GPU work appears only where it
 | M12 | Model serving: llama.cpp on kind, volume for weights, Ingress, HPA, benchmark | model serving 6 | `ai-infra/` | written (llama.cpp and Ollama) |
 | M13 | Optional GPU session 1: one GPU node, device plugin, vLLM, cost per million tokens | GPU 5 | `gpu/session-1/` | written |
 | M14 | AI guardrails module in Terraform, `terraform test` | governance 5, cost 4 | `terraform/modules/ai-guardrails` | written |
-| M15 | Distributed systems basics: Raft, replication, how etcd uses it | distributed systems 11 | `distsys/` | todo |
+| M15 | Distributed systems basics: Raft, replication, how etcd uses it | distributed systems 11 | `distsys/` | written |
 | M16 | Go taster: a small Kubernetes API CLI | Go 8 | `tools/go/` | todo |
 | M17 | System design and interview pack: 30 questions out loud, 3 designs | system design 6, interview gate | `docs/interview-questions.md` | todo |
 | M18 | CV, LinkedIn, 8 STAR stories, applications | exit criterion | `docs/cv-outline.md`, `docs/applications.md` | written (templates) |
