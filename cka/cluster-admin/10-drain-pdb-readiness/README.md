@@ -45,3 +45,7 @@ A budget says how many of the selected pods must stay Ready during voluntary dis
 - Percent values round up (from memory, not checked).
 - Karpenter and the cluster autoscaler also skip a node that holds a pod with `karpenter.sh/do-not-disrupt` (snippets) or a pod with no controller. `pdb_check.py` lists both as warnings. A NodePool budget (platform side) and a PDB (workload side) are separate controls: allowing disruption in one does not override the other (snippet).
 - Managed upgrades (AKS, EKS) drain nodes the same way, so a bad budget stalls the upgrade. Run `pdb_check.py` before one.
+
+## Checked against the installed kubectl
+
+`tools/tests/test_cli_flags.py` confirms that `kubectl drain` in kubectl v1.33.3 has `--ignore-daemonsets`, `--delete-emptydir-data`, `--timeout` and `--dry-run`. It does not run a drain.
