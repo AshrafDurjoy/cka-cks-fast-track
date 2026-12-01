@@ -1,0 +1,55 @@
+# A 4-GPU quota for team-a and three gated 2-GPU pods: two are admitted, one waits. Status: not run.
+apiVersion: gpu-quota.example/v1alpha1
+kind: TeamQuota
+metadata:
+  name: team-a
+spec:
+  team: team-a
+  maxGPUs: 4
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tools-gq-01
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: train-1
+  namespace: tools-gq-01
+  labels: {team: team-a}
+spec:
+  schedulingGates: [{name: gpu-quota.example/admit}]
+  containers:
+    - name: c
+      image: busybox:1.36.1
+      command: ["sleep", "3600"]
+      resources: {limits: {nvidia.com/gpu: 2}}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: train-2
+  namespace: tools-gq-01
+  labels: {team: team-a}
+spec:
+  schedulingGates: [{name: gpu-quota.example/admit}]
+  containers:
+    - name: c
+      image: busybox:1.36.1
+      command: ["sleep", "3600"]
+      resources: {limits: {nvidia.com/gpu: 2}}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: train-3
+  namespace: tools-gq-01
+  labels: {team: team-a}
+spec:
+  schedulingGates: [{name: gpu-quota.example/admit}]
+  containers:
+    - name: c
+      image: busybox:1.36.1
+      command: ["sleep", "3600"]
+      resources: {limits: {nvidia.com/gpu: 2}}
