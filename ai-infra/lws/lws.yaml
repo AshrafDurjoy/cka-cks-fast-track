@@ -1,0 +1,39 @@
+# LeaderWorkerSet on kind with placeholder containers: 2 replicas, each a leader plus 1 worker.
+# CHECKED (LWS v1.0.0 docs overview, opened sweep 55): LWS deploys a group of pods as a unit of
+# replication for multi-host inference; it has dual pod templates, a startup policy, gang scheduling,
+# rollout and failure handling concepts. NOT CHECKED: apiVersion and the field names below
+# (leaderWorkerTemplate, size, restartPolicy RecreateGroupOnPodRestart, startupPolicy LeaderCreated).
+# Run `kubectl explain leaderworkerset.spec` after installing. Status: not run.
+apiVersion: leaderworkerset.x-k8s.io/v1
+kind: LeaderWorkerSet
+metadata:
+  name: demo-llm
+  namespace: lws-lab
+spec:
+  replicas: 2
+  startupPolicy: LeaderCreated
+  leaderWorkerTemplate:
+    size: 2
+    restartPolicy: RecreateGroupOnPodRestart
+    leaderTemplate:
+      metadata:
+        labels: {role: leader}
+      spec:
+        containers:
+          - name: leader
+            image: busybox:1.36.1
+            command: ["sh", "-c", "echo leader of group $LWS_GROUP_INDEX; sleep 3600"]
+            resources:
+              requests: {cpu: 50m, memory: 32Mi}
+              limits: {memory: 64Mi}
+    workerTemplate:
+      metadata:
+        labels: {role: worker}
+      spec:
+        containers:
+          - name: worker
+            image: busybox:1.36.1
+            command: ["sh", "-c", "echo worker; sleep 3600"]
+            resources:
+              requests: {cpu: 50m, memory: 32Mi}
+              limits: {memory: 64Mi}
