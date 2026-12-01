@@ -1,0 +1,19 @@
+# Mock A: kind-only CKA mock, 100 points, weights match the exam (verified 2026-12-01). Status: not run.
+# domain	points	scenario
+troubleshooting	6	cka/troubleshooting/05-service-no-endpoints
+troubleshooting	6	cka/troubleshooting/06-crashloop-bad-command
+troubleshooting	6	cka/troubleshooting/07-image-pull
+troubleshooting	6	cka/troubleshooting/12-nodeport
+troubleshooting	6	cka/troubleshooting/14-pvc-pending
+cluster-admin	7	cka/cluster-admin/05-user-csr-rbac
+cluster-admin	6	cka/cluster-admin/06-helm-install
+cluster-admin	6	cka/cluster-admin/07-kustomize-overlays
+cluster-admin	6	cka/cluster-admin/08-crd-custom-resource
+networking	6	cka/networking/01-clusterip-dns
+networking	7	cka/networking/05-netpol-deny-allow-namespace
+networking	7	cka/networking/06-netpol-egress-dns-only
+workloads	5	cka/workloads/01-rollout-rollback
+workloads	5	cka/workloads/04-hpa
+workloads	5	cka/workloads/06-affinity-spread
+storage	5	cka/storage/01-storageclass-dynamic
+storage	5	cka/storage/04-statefulset-volumes
