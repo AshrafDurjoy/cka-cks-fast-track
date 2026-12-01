@@ -124,7 +124,7 @@ ML research, model training as a scientist, fine-tuning, prompt work, CUDA kerne
 - ITJobsWatch medians for Kubernetes, Python, Go and GPU against a Terraform baseline.
 - One recruiter conversation per track, to get trading-firm and neocloud pay.
 - Twenty more trading-firm ads and ten more bank and insurer ads.
-- CKA fee, pass mark, version and retake terms from the Linux Foundation page.
+- CKA pass mark (not on the CKA page; check the Candidate Handbook). Fee $445, 2 hours, two attempts, two simulator attempts and Kubernetes v1.37 were verified on 2026-12-01.
 
 ## Tracking
 

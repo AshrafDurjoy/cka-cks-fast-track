@@ -44,28 +44,28 @@ Days 7, 14, 21 and 28 are half days (3 hours: recall, write-up, applications). I
 | Day | Main topic | Coding | Build | Done when |
 | --- | --- | --- | --- | --- |
 | 1 | Lab: `make bootstrap`, `make lab-up`, `make verify`, `make selftest`. Exam aliases. Check exam facts on the Linux Foundation page and write them in `docs/tracker.md`. Pull ITJobsWatch medians for Kubernetes, Python, Go, GPU and Terraform | Setup: venv, pytest, ruff | Fix any scenario that fails selftest | Lab passes, medians recorded |
-| 2 | Pods, Deployments, rollouts, probes, requests and limits | Files, JSON, YAML, argparse | Scenarios 01, 03, 04, 09 | Each under 6 minutes |
-| 3 | Services, DNS, Ingress. Message 10 recruiters (Track E, N, T) for a short call | `subprocess` and HTTP calls | Scenarios 02, 08, 11, 12 | Same, recruiter list sent |
-| 4 | NetworkPolicy, CNI, Linux networking: how a packet moves pod to pod, iptables, conntrack | Parse `kubectl get -o json` | Scenarios 06, 13 | Same |
-| 5 | Observability: kube-prometheus-stack on kind, one alert | Script that queries the Prometheus API | Alert fires, then fixed | Screenshot in repo |
-| 6 | Config, Secrets, storage, scheduling, taints, tolerations | Kubernetes Python client: unhealthy pods | Scenarios 05, 14, 15 | Same |
-| 7 | Half day: all 15 scenarios cold, timed | | | Times in tracker |
+| 2 | Pods, Deployments, rollouts and rollbacks, probes, requests and limits, HPA (workload autoscaling is in the CKA curriculum) | Files, JSON, YAML, argparse | `cka/troubleshooting/09-readiness-probe`, plus `cka/workloads/` scenarios (todo) | Each under 6 minutes |
+| 3 | Services, DNS, Ingress, Gateway API. Message 10 recruiters (Track E, N, T) for a short call | `subprocess` and HTTP calls | `cka/networking/01` to `04`, `07` to `10`; `cka/troubleshooting/05`, `08`, `11`, `12` | Same, recruiter list sent |
+| 4 | NetworkPolicy, CNI, Linux networking: how a packet moves pod to pod, iptables, conntrack | Parse `kubectl get -o json` (`tools/python/podhealth.py`) | `cka/networking/05`, `06`, `11`; `cka/troubleshooting/13` | Same |
+| 5 | Observability: kube-prometheus-stack on kind, one alert | Script that queries the Prometheus API (`tools/python/promq.py`) | Alert fires, then fixed | Screenshot in repo |
+| 6 | Config, Secrets, storage, scheduling, taints, tolerations | Unhealthy pods and GPU capacity (`tools/python/podhealth.py`) | `cka/troubleshooting/14`, `15`, plus `cka/storage/` scenarios (todo) | Same |
+| 7 | Half day: every week 1 scenario cold, timed | | | Times in tracker |
 
 ## Week 2: Cluster admin, CKA, first applications
 
 | Day | Main topic | Coding | Build | Done when |
 | --- | --- | --- | --- | --- |
-| 8 | kubeadm lab on 2 VMs (Lima or Multipass) | Tool: report nodes and restarts | Cluster up | Cluster up |
-| 9 | etcd backup and restore, static pods | Same tool, add tests | Restore twice | Under 10 minutes |
-| 10 | kubeadm upgrade: control plane, then worker | Retry and timeout handling | Upgrade twice | Done twice |
-| 11 | RBAC, service accounts, certificates, kubeconfig. CV v1 in the ads' words. **Application wave 1: 5 sent** (Track E and N) | Timed problems | 3 RBAC tasks | CV v1, 5 sent |
-| 12 | Mock exam 1 (2 hours). Review every miss | Timed problems | Redo every missed task | Score written |
-| 13 | Mock exam 2. Weak areas only | Light | Weak-area drills | Score written |
+| 8 | kubeadm lab on 2 VMs (Lima, `labs/kubeadm/`) | Tool: report nodes and restarts | Cluster up, then `cka/troubleshooting/01` to `04` (kubelet, scheduler, API server) | Cluster up |
+| 9 | etcd backup and restore, static pods (`cka/cluster-admin/etcd-backup-restore.md`) | Same tool, add tests | Restore twice | Under 10 minutes |
+| 10 | kubeadm upgrade: control plane, then worker. Helm and Kustomize installs, CRDs and operators, HA control plane concepts (all in the CKA curriculum) | Retry and timeout handling (`tools/python/retry.py`) | Upgrade twice, one Helm and one Kustomize install | Done twice |
+| 11 | RBAC, service accounts, certificates, kubeconfig. CV v1 in the ads' words. **Application wave 1: 5 sent** (Track E and N) | Timed problems | `cka/troubleshooting/10`, plus 3 RBAC tasks | CV v1, 5 sent |
+| 12 | Mock exam 1: exam simulator attempt 1 (included with the exam). Review every miss | Timed problems | Redo every missed task | Score written |
+| 13 | Mock exam 2: simulator attempt 2. Weak areas only | Light | Weak-area drills | Score written |
 | 14 | Half day: recall, rest | | | |
-| 15 | Mock exam 3 or drills, whichever the scores need | Timed problems | | Last two mocks at least 15 points over the pass mark |
+| 15 | Mock exam 3: own 2-hour timed set from the scenario folders, or drills, whichever the scores need | Timed problems | | Last two mocks at least 15 points over the pass mark |
 | 16 | **Sit the CKA** if the gate holds, otherwise book day 22 and keep drilling | | | Result |
 
-Pass mark and retake terms: from the Linux Foundation page, not checked.
+Exam facts (verified 2026-12-01, training.linuxfoundation.org CKA page): exam only $445; 2 hours; two exam attempts and two exam simulator attempts included; 12 months to schedule; based on Kubernetes v1.37; weights Troubleshooting 30, Cluster Architecture 25, Services and Networking 20, Workloads and Scheduling 15, Storage 10. Pass mark: not shown on that page, not checked.
 
 ## Week 3: Platform build (Project 1)
 
@@ -95,7 +95,7 @@ Cloud: personal sandbox account, budget alarm applied first, `terraform destroy`
 
 ## Money (my decision, prices not checked)
 
-- CKA exam fee, from the Linux Foundation page.
+- CKA exam: $445 exam only (verified 2026-12-01 on the Linux Foundation page). Cyber Week discounts were showing that day.
 - EKS sandbox, days 17 to 20: budget alarm first, destroy every evening.
 - GPU session 1 (day 23): optional, 2 to 4 hours, budget alarm first.
 
