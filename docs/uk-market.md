@@ -43,3 +43,26 @@ LLM infra comes last on purpose. It pays the most, but it sits on top of items 1
 ## Next check
 
 Open 10 real UK ads (banks, insurers, large retail, fintech) and count skill mentions. Replace this table with your own counts.
+
+## Step 0, first pass (2026-12-01): ads that fit "cloud foundation plus AI"
+
+Source: search snippets only. No full ad opened yet. Counts below are NOT final.
+
+| Role (company) | Where | What the snippet says | Fits my edge |
+| --- | --- | --- | --- |
+| Cloud Platform Engineering Lead (Schroders) | UK | Build, operate and secure an AI-first AWS cloud platform in a regulated enterprise | Strong |
+| Senior Cloud Platform Engineer (i.AI) | UK gov | Cloud platform for AI products in public services, secure and reliable | Strong |
+| AI Cloud DevOps and Platform Engineer (Capgemini) | London | Deploy and run AI and GenAI on AWS and Azure | Good |
+| Senior Platform Engineer (Capsa AI) | UK | Kubernetes, GitOps, Terraform, ArgoCD, Helm, Istio, guardrails, GPU/ML workloads | Good |
+| Lead Cloud Platform Engineer (a bank) | UK | Platform for digital, data and emerging AI | Good |
+| Senior Cloud and AI Platform Engineer (CreateFuture) | UK | Cloud engineering standards, AI platform | Good |
+| Cloud Platform Engineer (BAE Systems) | Leeds | AWS infrastructure as code with Terraform or CloudFormation | Partial |
+| Cloud Foundations Engineer (EITACIES) | Location not shown | Landing zones, account provisioning, SCPs, Terraform modules | Exact skills, location unknown |
+| Principal Engineer, Cloud Platform (GuideWell) | Likely US | Landing zones, account vending, guardrails | Exact skills, probably not UK |
+
+First read:
+- Enterprise ads that ask for an AI-ready cloud platform exist (Schroders, i.AI, a bank).
+- Landing zone and SCP skills are named in "cloud foundations" ads. The two I found may not be UK.
+- Kubernetes, Terraform, GitOps and observability repeat in almost every ad.
+
+Still to do: open each ad in full, confirm location and pay, reach 10 UK ads, then count.
