@@ -5,7 +5,6 @@
 # the cluster: etcdctl endpoint status and alarm list are read only. Status: not run.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
-ROOT="$(cd "$HERE/../../.." && pwd)"
 CTX="${KUBE_CONTEXT:-kubeadm-lab}"
 export KUBECONFIG="${KUBEADM_KUBECONFIG:-$HOME/.kube/kubeadm-lab.config}"
 POD="${ETCD_POD:-etcd-k8s-cp}"      # static pod name is etcd-<node name>, from memory
