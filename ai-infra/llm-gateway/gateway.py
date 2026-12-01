@@ -1,0 +1,126 @@
+"""LLM gateway core: per-team rate limits and token budgets, least-in-flight routing with
+fallback, and Prometheus metrics. No HTTP here, so it is fully unit tested. Status: unit tested.
+The HTTP server with streaming is server.py.
+"""
+
+import time
+from collections import defaultdict
+
+
+class TokenBucket:
+    def __init__(self, rate, capacity, clock=time.monotonic):
+        self.rate, self.capacity, self.clock = rate, capacity, clock
+        self.tokens, self.last = float(capacity), clock()
+
+    def take(self):
+        now = self.clock()
+        self.tokens = min(self.capacity, self.tokens + (now - self.last) * self.rate)
+        self.last = now
+        if self.tokens >= 1:
+            self.tokens -= 1
+            return True
+        return False
+
+
+class Limiter:
+    def __init__(self, rate, capacity, clock=time.monotonic):
+        self.buckets = defaultdict(lambda: TokenBucket(rate, capacity, clock))
+
+    def allow(self, team):
+        return self.buckets[team].take()
+
+
+class Budgets:
+    """Token budget per team per period; reset() is called by the period job."""
+
+    def __init__(self, limits):
+        self.limits, self.used = dict(limits), defaultdict(int)
+
+    def has_room(self, team):
+        return team in self.limits and self.used[team] < self.limits[team]
+
+    def charge(self, team, usage):
+        self.used[team] += int(usage.get("prompt_tokens", 0)) + int(usage.get("completion_tokens", 0))
+
+    def reset(self):
+        self.used.clear()
+
+
+class Router:
+    def __init__(self, backends, cooldown=30, clock=time.monotonic):
+        self.backends, self.cooldown, self.clock = list(backends), cooldown, clock
+        self.in_flight = {b: 0 for b in backends}
+        self.failed_at = {}
+
+    def healthy(self, b):
+        t = self.failed_at.get(b)
+        return t is None or self.clock() - t >= self.cooldown
+
+    def order(self):
+        ok = [b for b in self.backends if self.healthy(b)] or list(self.backends)
+        return sorted(ok, key=lambda b: (self.in_flight[b], self.backends.index(b)))
+
+    def pick(self):
+        return self.order()[0]
+
+    def mark_failed(self, b):
+        self.failed_at[b] = self.clock()
+
+    def mark_ok(self, b):
+        self.failed_at.pop(b, None)
+
+
+def valid(body):
+    return isinstance(body, dict) and isinstance(body.get("model"), str) and isinstance(body.get("messages"), list)
+
+
+class Gateway:
+    def __init__(self, backends, budgets, rate, burst, send, clock=time.monotonic, cooldown=30):
+        self.router = Router(backends, cooldown, clock)
+        self.budgets = Budgets(budgets)
+        self.limiter = Limiter(rate, burst, clock)
+        self.send = send  # send(url, body) -> (status, json_body)
+        self.requests = defaultdict(int)
+        self.tokens = defaultdict(int)
+
+    def _count(self, team, code):
+        self.requests[(team or "unknown", code)] += 1
+        return code
+
+    def handle(self, team, body):
+        if not team or team not in self.budgets.limits:
+            return self._count(team, 403), {"error": "unknown team"}
+        if not valid(body):
+            return self._count(team, 400), {"error": "need model (string) and messages (list)"}
+        if not self.budgets.has_room(team):
+            return self._count(team, 402), {"error": "token budget used up for this period"}
+        if not self.limiter.allow(team):
+            return self._count(team, 429), {"error": "rate limited"}
+        for url in self.router.order():
+            self.router.in_flight[url] += 1
+            try:
+                status, resp = self.send(url, body)
+            except OSError:
+                status, resp = 599, {"error": "backend unreachable"}
+            finally:
+                self.router.in_flight[url] -= 1
+            if status < 500:
+                self.router.mark_ok(url)
+                usage = resp.get("usage", {}) if isinstance(resp, dict) else {}
+                self.budgets.charge(team, usage)
+                self.tokens[team] += int(usage.get("prompt_tokens", 0)) + int(usage.get("completion_tokens", 0))
+                return self._count(team, status), resp
+            self.router.mark_failed(url)
+        return self._count(team, 502), {"error": "all backends failed"}
+
+    def metrics(self):
+        lines = ["# TYPE gateway_requests_total counter"]
+        for (team, code), n in sorted(self.requests.items()):
+            lines.append(f'gateway_requests_total{{team="{team}",code="{code}"}} {n}')
+        lines.append("# TYPE gateway_tokens_total counter")
+        for team, n in sorted(self.tokens.items()):
+            lines.append(f'gateway_tokens_total{{team="{team}"}} {n}')
+        lines.append("# TYPE gateway_backend_in_flight gauge")
+        for b, n in self.router.in_flight.items():
+            lines.append(f'gateway_backend_in_flight{{backend="{b}"}} {n}')
+        return "\n".join(lines) + "\n"
