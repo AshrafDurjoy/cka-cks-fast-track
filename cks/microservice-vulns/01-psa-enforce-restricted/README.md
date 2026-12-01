@@ -20,7 +20,7 @@ Your task:
 NS=cks-mv-01
 kubectl --context kind-cks label ns $NS --overwrite \
   pod-security.kubernetes.io/enforce=restricted \
-  pod-security.kubernetes.io/enforce-version=v1.34
+  pod-security.kubernetes.io/enforce-version=v1.37
 
 # Existing pods keep running. A rollout creates new pods, which are now rejected:
 kubectl --context kind-cks -n $NS rollout restart deploy/web
@@ -56,7 +56,7 @@ Pod Security Admission (PSA) is a built-in admission controller. It reads labels
 | Label | What it does |
 | --- | --- |
 | `pod-security.kubernetes.io/enforce=restricted` | Rejects pods that break the profile. The API call fails. |
-| `pod-security.kubernetes.io/enforce-version=v1.34` | Pins the rule set to the 1.34 definition. Without it the value is `latest`, so a cluster upgrade can silently tighten the rules and break deploys. |
+| `pod-security.kubernetes.io/enforce-version=v1.37` | Pins the rule set to the 1.37 definition. Without it the value is `latest`, so a cluster upgrade can silently tighten the rules and break deploys. |
 | `audit` and `warn` modes | Not used here. See scenario 02. |
 
 Enforcement applies to pods only. A Deployment with a bad template is accepted; the ReplicaSet controller then fails to create pods. That is why you check `FailedCreate` events on the ReplicaSet, not errors on `kubectl apply`. Running pods are never evicted when you add the label.
@@ -77,7 +77,7 @@ Pod-level `securityContext` sets defaults for every container. Container-level f
 How to check:
 
 - `kubectl get ns cks-mv-01 --show-labels` shows the labels.
-- `kubectl -n cks-mv-01 describe rs` shows `violates PodSecurity "restricted:v1.34"` with the exact fields to fix.
+- `kubectl -n cks-mv-01 describe rs` shows `violates PodSecurity "restricted:v1.37"` with the exact fields to fix.
 - `kubectl run ... --dry-run=server` sends the pod through admission without saving it. This is the fastest test in the exam.
 
 ## Break it and redo

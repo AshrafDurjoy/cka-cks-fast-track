@@ -9,7 +9,7 @@ source "$REPO_ROOT/labs/versions.env"
 source "$DOMAIN_DIR/versions.env"
 KIND_CLUSTER=${KIND_CLUSTER:-cks}
 KIND_CP=${KIND_CP:-cks-control-plane}
-# Pod Security Admission version label, for example v1.34 from KUBE_VERSION=v1.34.0.
+# Pod Security Admission version label, for example v1.37 from KUBE_VERSION=v1.37.0.
 PSA_VERSION="${KUBE_VERSION%.*}"
 
 require_tool() {
