@@ -14,7 +14,7 @@ git config user.email "AshrafDurjoy@users.noreply.github.com"
 make bootstrap      # installs colima, docker CLI, kind, kubectl, helm, k9s, terraform, awscli, shellcheck
 make lab-up         # starts Colima, creates a 3-node kind cluster named "cka"
 make verify         # 4 checks, all should say PASS
-make selftest       # proves the 7 troubleshooting scenarios are valid (takes a few minutes)
+make selftest       # proves the 10 troubleshooting scenarios are valid (takes a few minutes)
 ```
 
 If `make selftest` shows BAD for a scenario, fix the scenario first and note it in `docs/tracker.md`. That is a real bug in the repo, found by the test.

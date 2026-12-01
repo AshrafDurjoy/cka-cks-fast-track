@@ -1,3 +1,5 @@
+# kind cluster "cka": 1 control plane + 2 workers. Status: not run.
+# The node image comes from labs/versions.env and is passed by lab-up.sh with --image.
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 nodes:
@@ -11,6 +13,9 @@ nodes:
     extraPortMappings:
       - containerPort: 80
         hostPort: 8080
+        protocol: TCP
+      - containerPort: 443
+        hostPort: 8443
         protocol: TCP
   - role: worker
   - role: worker
