@@ -11,6 +11,8 @@ The single work queue for building this repo. It connects the goal, roadmap, pla
 5. `docs/research/*`, `docs/ad-count-2026-12.md`: evidence. Read only.
 6. `docs/conventions.md`: how every file is written (scenario layout, script rules, labels).
 
+Public enterprise sources and the work-only checklist: `docs/enterprise-patterns.md`.
+
 Older docs (`plan.md`, `study-plan.md`, `uk-market.md`, `frontier-labs-london.md`, `ai-infra-track.md`) lose to the files above. Do not rewrite items 1-3 without asking Ashraf.
 
 ## Rules for every item
@@ -50,6 +52,7 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B19 | `docs/interview-questions.md`: 30 questions with "listen for" lines, at least 8 on serving and GPU; `design/` 3 system designs with a 40-minute script each | M17 | 27, 28 | 30 questions, 3 designs | todo |
 | B20 | CKS remaining domains (cluster-hardening, system-hardening, supply-chain, runtime) and the missing READMEs for `cks/cluster-setup/03`, `04`. Low priority: CKS is deferred until 5 ads name it | phase 1+ | none | To convention | todo |
 | B21 | Phase 1 modules M19-M23 materials (GPU scheduling, Kueue, vLLM at scale, GPU cost) | M19-M23 | after day 30 | One folder each | todo |
+| B22 | Add a "Sources" section to every lesson README citing the public sources in `docs/enterprise-patterns.md` that it borrows from (open each source first; mark unopened ones not checked). Never employer material | all | all | Every lesson README has Sources | todo |
 
 ## Done log
 
@@ -68,4 +71,5 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B09: coding practice set, 30 problems, tests, blank tool | 50493f5 |
 | 2026-12-01 | B10: gitops (OIDC roles, workflow template, Argo CD app of apps, rollback lesson) | 27051a6 |
 | 2026-12-01 | B11: SLO, burn-rate rules, runbook and incident templates, canary with analysis | d3b1a3b |
-| 2026-12-01 | B12: security (Pod Security restricted, IRSA with terraform test, Trivy CI template) | see git log |
+| 2026-12-01 | B12: security (Pod Security restricted, IRSA with terraform test, Trivy CI template) | ab62fef |
+| 2026-12-01 | Enterprise patterns: public sources per lesson and a work-only checklist | see git log |
