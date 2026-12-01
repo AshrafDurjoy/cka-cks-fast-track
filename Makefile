@@ -89,4 +89,8 @@ p4-test: ## Portfolio 4: unit tests for the Python and Go tools
 	cd tools/go/gpu-quota-controller/quota && go test ./...
 	@if ls tools/go/kgpu/*_test.go >/dev/null 2>&1; then cd tools/go/kgpu && go test ./...; fi
 
-.PHONY: help bootstrap test lab-up lab-down lab-rebuild cks-up kubeadm-up kubeadm-down drill next report ads tf-check p1-up p1-demo p1-down p1-eks-up p1-eks-down p2-test p2-proof p2-down p3-up p3-down p4-test
+site: ## Browse the course in a web page at http://127.0.0.1:8000/site/
+	python3 tools/site/build_index.py
+	python3 -m http.server 8000 --bind 127.0.0.1
+
+.PHONY: help bootstrap test lab-up lab-down lab-rebuild cks-up kubeadm-up kubeadm-down drill next report ads tf-check p1-up p1-demo p1-down p1-eks-up p1-eks-down p2-test p2-proof p2-down p3-up p3-down p4-test site
