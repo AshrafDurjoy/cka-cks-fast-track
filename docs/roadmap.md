@@ -1,105 +1,96 @@
-# Roadmap and materials: until a £500k offer
+# Roadmap: from enterprise cloud foundation to a top-paid UK infrastructure role
 
-Every module has a GPU angle. Status: `todo`, `written` (files exist, not run) or `run` (you ran it on your Mac or in a sandbox and it worked).
+Goal and evidence: `GOAL.md`. Employers: `docs/employers.md`. Status: `todo`, `written` (files exist, not run) or `run` (run on the personal Mac or a sandbox and worked). Nothing in this repo is `run` until I run it.
 
-## Is £500k realistic?
+## What the data says about pay and reach
 
-Evidence from the 20-ad count and searches (snippets marked):
-- The highest stated pay in a read ad: Anthropic Staff Cluster Infrastructure, £325-485k **base**. Total pay with equity is higher (not stated in the ad).
-- Levels.fyi snippets: OpenAI London median total about $518k, Meta Staff London median about $507k, Citadel London software engineer median about £320k (snippet only).
-- So £500k total pay exists in London, at **Staff level** in frontier labs, top trading firms and big tech. It does not exist at enterprise Senior level (ads seen: £93-182k).
+| Step | Evidence | Status |
+| --- | --- | --- |
+| Enterprise platform pay in London: median about £87.5k (n=109), 90th percentile about £100-115k | `docs/research/pay.md` (checked) | checked |
+| Ads with printed pay: Lloyds £92.7-109.1k; Wise £135-182k plus RSUs; Microsoft AI £93.5-161.8k base; OpenAI ChatGPT Infrastructure £194-280k base; Anthropic Staff £325-485k base | `docs/ad-count-2026-12.md`, `docs/research/ads.md` | checked |
+| Contract medians £540-575 a day, flat to down 10-20% since 2024; platform 90th percentile £779 | `docs/research/pay.md` | checked |
+| Trading-firm infrastructure pay in London | not found | gap |
+| £500k total pay | exists at Staff level in labs, top trading firms and big tech, from self-reported totals only | snippet only |
 
-What it takes (inference from the ads, not a guarantee):
-1. Staff-level scope: you led infrastructure that many teams depend on, with numbers.
-2. Coding and system design that pass a top-tier onsite.
-3. Deep, current AI infrastructure: GPU clusters, scheduling, distributed training and inference at scale.
-
-Honest timeline: 2-4 years for most people from a Senior cloud role. The plan below aims for the fast end and has gates, so you know early if it is slipping.
+Conclusion: staying in enterprise caps pay at about £100-180k. The jump is a change of employer type, in steps.
 
 ## Phases
 
-| Phase | When | Target | Pay seen | Gate |
+| Phase | When | Target employers | Gate | If the gate fails |
 | --- | --- | --- | --- | --- |
-| 0 | Holiday month | Market ready for Senior AI infra | | CKA, 4 projects, 10 applications |
-| 1 | Months 2-6 | Senior AI / ML platform or GPU infra role | £120-180k (Wise, Microsoft AI bands) | Offer accepted |
-| 2 | Months 6-18 | Senior or Staff at an AI company, GPU cloud or trading-firm platform team | £180-300k total (Google Staff SRE base £180-198k, hedge fund platform £180k base) | Offer at band A |
-| 3 | Months 18-36 | Staff infrastructure at a frontier lab or top trading firm | £325-485k base, £500k+ total | **£500k offer** |
+| 0 | Holiday month | Track E and N applications, a few Track T | CKA passed or sat, 3 projects, 12 applications, 5 recruiter conversations | Two more weeks on the weakest item, keep applying |
+| 1 | Months 2 to 4 | Track E top (Wise-type fintech, bank AI platform teams), Track N (Together AI, Nscale, Isomorphic, Wayve, Faculty, Microsoft AI), Track T (G-Research, Man, DRW, XTX) | Offer 20% above current pay, with Kubernetes or AI or GPU daily | Widen to consultancies with AI practices, apply to 10 more, redo the weakest skill |
+| 2 | Months 5 to 12 | In the new role: lead one platform project with measured results | 300 coding hours logged; 2 medium problems in 45 minutes four times in a row; one Staff-scope project with numbers | Move hours from new topics to coding |
+| 3 | Months 12 to 36 | Track L (Anthropic, OpenAI, Google, Meta), top Track T | Onsite passed; offer; total pay confirmed on a real offer | Recount ads, re-plan, stay one more year in Track N or T |
 
-Phase 1 is a stepping stone. The real goal of phase 1 is a job where you run GPU or AI infrastructure every day, because phase 3 hires on that experience.
-
-## GPU in every module
-
-GPU cannot run on the laptop (kind has no GPU). Local work uses CPU and simulates GPU scheduling. Real GPU work runs in short, time-boxed cloud sessions. **Every GPU session is your spending decision.** Budget alarm first, destroy after, cost written in `docs/gpu-spend.md`.
+Judgement, not sourced: prep of 120-200 hours reaches a practical SRE coding bar; 300-600 hours for Google SRE or Meta production engineer; 400-700 for lab-level coding. Labs look like 18 to 36 months via an intermediate role.
 
 ## Modules
 
+Each module names the ad count that justifies it. GPU work appears only where it applies, because GPU appears in 5 of 20 ads, mostly labs and GPU companies.
+
 ### Phase 0: holiday month (`docs/30-day-plan.md`)
 
-| # | Module | GPU angle | Materials | Status |
+| # | Module | Why (ads of 20) | Materials | Status |
 | --- | --- | --- | --- | --- |
-| M01 | Lab setup | Note what kind cannot do (no GPU) and why | `scripts/`, `Makefile`, `docs/START-HERE.md` | written |
-| M02 | Kubernetes core and troubleshooting 01-15 | Scenario 15: pin a model to the GPU node with labels and taints | `cka/troubleshooting/01-15` | written |
-| M03 | Cluster admin and scenarios 16-20 | Scenario: GPU node drained for upgrade, model pod rescheduled | `cka/troubleshooting/16-20`, kubeadm lab | todo |
-| M04 | Observability | GPU metrics: DCGM exporter metric names, GPU utilisation and memory alerts (simulated locally with a fake exporter) | `observability/` | todo |
-| M05 | Python tools with tests | Tool: report GPU requests vs capacity per node from the Kubernetes API | `tools/python/` | todo |
-| M06 | Terraform EKS, GitOps, CI/CD | GPU node group with taints, NVIDIA device plugin via ArgoCD | `terraform/eks-lab`, `gitops/` | written (EKS), todo (GitOps) |
-| M07 | Model serving on CPU (llama.cpp) | Same manifests made GPU-ready: `nvidia.com/gpu` limits, tolerations, node selector | `ai-infra/stage1-*` | written (Ollama), todo (llama.cpp) |
-| M08 | Benchmark tool | TTFT, p50, p95, tokens per second, memory; GPU fields for later runs | `tools/python/bench/` | todo |
-| M09 | **GPU session 1** (2-4 hours) | One GPU node on EKS, NVIDIA GPU Operator, vLLM, same benchmark, cost per million tokens | `ai-infra/gpu-session-1/` | todo |
-| M10 | AI guardrails | GPU instance cost-tag guardrail proven | `terraform/modules/ai-guardrails` | written |
-| M11 | Go basics and a Kubernetes CLI | CLI lists GPU allocation per node and pod | `tools/go/` | todo |
-| M12 | Interview pack | 30 questions, at least 8 on GPU and serving | `docs/interview-questions.md` | todo |
-| M13 | CV and stories | Stories framed with GPU and AI infra words from the ads | `docs/cv-notes.md` | todo |
+| M01 | Lab setup (Colima, kind, one rebuild script) | foundation | `scripts/`, `labs/`, `Makefile`, `docs/START-HERE.md` | written |
+| M02 | Python tools and coding practice, every day | Python 14 | `tools/` | written (parts), todo (rest) |
+| M03 | Kubernetes troubleshooting, scenarios 01-15 | Kubernetes 13, on-call 7 | `cka/troubleshooting/` | written |
+| M04 | Networking and Linux: Services, DNS, NetworkPolicy, iptables, conntrack, tcpdump | networking 10, Linux 6 | `cka/networking/` | written |
+| M05 | Observability: kube-prometheus-stack, one alert fires and is fixed | observability 12 | `observability/` | todo |
+| M06 | Cluster admin: kubeadm, etcd, upgrade, RBAC, certificates | Kubernetes 13 | `cka/cluster-admin/`, `labs/kubeadm/` | written |
+| M07 | CKA mocks and exam | structure for Kubernetes | `cka/` | written |
+| M08 | Terraform EKS, remote state, budget alarm first | Terraform 9 | `terraform/eks-lab` | written |
+| M09 | CI/CD and GitOps: GitHub Actions, ArgoCD, one rollback | CI/CD 9, GitOps 3 | `gitops/` | todo |
+| M10 | SLOs, runbook, incident write-up, canary | on-call 7 | `observability/` | todo |
+| M11 | Security: IRSA, Pod Security, image scan in CI | security 6 | `cks/` (reference) | todo |
+| M12 | Model serving: llama.cpp on kind, volume for weights, Ingress, HPA, benchmark | model serving 6 | `ai-infra/` | written (Ollama), todo (llama.cpp) |
+| M13 | Optional GPU session 1: one GPU node, device plugin, vLLM, cost per million tokens | GPU 5 | `ai-infra/gpu-session-1/` | todo |
+| M14 | AI guardrails module in Terraform, `terraform test` | governance 5, cost 4 | `terraform/modules/ai-guardrails` | written |
+| M15 | Distributed systems basics: Raft, replication, how etcd uses it | distributed systems 11 | `distsys/` | todo |
+| M16 | Go taster: a small Kubernetes API CLI | Go 8 | `tools/go/` | todo |
+| M17 | System design and interview pack: 30 questions out loud, 3 designs | system design 6, interview gate | `docs/interview-questions.md` | todo |
+| M18 | CV, LinkedIn, 8 STAR stories, applications | exit criterion | `docs/cv-outline.md`, `docs/applications.md` | written (templates) |
 
-### Phase 1: months 2-6 (about 10 hours a week, plus the day job)
+### Phase 1: months 2 to 4 (about 10 hours a week alongside job search or the new job)
 
-| # | Module | GPU angle | Materials | Status |
-| --- | --- | --- | --- | --- |
-| M14 | GPU scheduling on Kubernetes | Device plugin, GPU Operator, time-slicing, MIG, node feature discovery | `gpu/scheduling/` | todo |
-| M15 | Batch and queueing | Kueue quotas per team, fair share, preemption of GPU jobs | `gpu/kueue/` | todo |
-| M16 | Inference at scale | vLLM: KV cache, continuous batching, tensor parallel, autoscaling on queue depth (KEDA), prefix caching | `ai-infra/vllm/` | todo |
-| M17 | GPU observability and cost | DCGM dashboards, idle-GPU alert, cost per team, chargeback report | `gpu/cost/` | todo |
-| M18 | Coding to interview level | Problems in Python, then Go, timed | `coding/` | todo |
-| M19 | **GPU session 2** | Autoscaling vLLM on 2 GPUs, measured | `ai-infra/gpu-session-2/` | todo |
+| # | Module | Why | Status |
+| --- | --- | --- | --- |
+| M19 | Coding to interview level: Python then Go, timed | coding tested nearly everywhere | todo |
+| M20 | GPU scheduling on Kubernetes: device plugin, GPU Operator, time-slicing | GPU 5 | todo |
+| M21 | Batch and queueing: Kueue quotas, fair share | GPU companies, labs | todo |
+| M22 | Inference at scale: vLLM, KV cache, batching, autoscaling | model serving 6 | todo |
+| M23 | GPU observability and cost: DCGM dashboards, idle-GPU alert, chargeback | cost 4, GPU 5 | todo |
+| M24 | Interview loops for the applications that landed | all | todo |
 
-### Phase 2: months 6-18
+### Phase 2: months 5 to 12
 
-| # | Module | GPU angle | Materials | Status |
-| --- | --- | --- | --- | --- |
-| M20 | Distributed training infra | PyTorch DDP basics, NCCL, what all-reduce needs from the network, checkpointing to storage | `gpu/training/` | todo |
-| M21 | Ray and Slurm | KubeRay cluster, Slurm basics, when labs use which | `gpu/ray-slurm/` | todo |
-| M22 | GPU networking and storage | InfiniBand and RoCE basics, topology-aware scheduling, fast storage for checkpoints | `gpu/fabric/` | todo |
-| M23 | Distributed systems | Raft, replication, failure modes, etcd internals | `distsys/` | todo |
-| M24 | System design | 20 designs, at least 10 GPU-heavy (training cluster, inference platform, GPU scheduler, multi-region serving) | `design/` | todo |
-| M25 | Go Kubernetes controller | Controller that reclaims idle GPU pods | `tools/go/gpu-reclaimer/` | todo |
-| M26 | **GPU session 3** | Multi-node training run (2 nodes), NCCL test, measured | `gpu/training/session-3/` | todo |
+| # | Module | Why | Status |
+| --- | --- | --- | --- |
+| M25 | Coding gate: 2 medium problems in 45 minutes, four times in a row | labs and trading bar | todo |
+| M26 | Linux internals and network stack depth | trading ads: Linux required in 5 of 6 | todo |
+| M27 | System design: 20 designs, spoken and reviewed | labs and trading | todo |
+| M28 | Go Kubernetes controller with tests | labs, Together AI | todo |
+| M29 | Training infrastructure basics: NCCL, checkpoint storage, one 2-node run | labs | todo |
+| M30 | Staff-scope project in the day job with numbers (public description only) | Track L bar | todo |
 
-### Phase 3: months 18-36
+### Phase 3: months 12 to 36
 
-| # | Module | GPU angle | Materials | Status |
-| --- | --- | --- | --- | --- |
-| M27 | Staff-level stories | Each story: scope, teams affected, GPU hours or money saved, incidents prevented | `docs/staff-stories.md` | todo |
-| M28 | Fleet-scale thinking | Thousands of GPUs: failure rates, node health checks, automatic drain and replace | `design/fleet/` | todo |
-| M29 | Open-source contribution | One merged PR to a GPU or Kubernetes project (Kueue, KubeRay, vLLM, GPU Operator) | links | todo |
-| M30 | Top-tier interview loop | Mock onsites, referrals, 15 applications to band S | `docs/applications.md` | todo |
-
-## Gates (check each quarter)
-
-| By | Must be true | If not |
+| # | Module | Status |
 | --- | --- | --- |
-| Month 1 | CKA passed, 10 applications sent | Spend 2 more weeks on gaps, keep applying |
-| Month 6 | In a role that runs GPU or AI infra | Apply wider: GPU clouds, AI start-ups, consultancies with AI practices |
-| Month 12 | Coding target met 4 times in a row | Move hours from new topics to coding |
-| Month 18 | Band A offer, or Staff-level scope in current role | Stay one more year, lead a GPU platform project |
-| Month 24-36 | Band S onsites passed | Recount ads and re-plan |
+| M31 | Staff stories: scope, teams, money or hours saved | todo |
+| M32 | One merged pull request to a Kubernetes or GPU project | todo |
+| M33 | Mock onsites, referrals, 15 applications to Track L and top Track T | todo |
 
-## Spend (all your decision)
+## Quarterly review
+
+Recount 20 fresh ads from `docs/employers.md`, update `docs/ad-count-*.md`, apply the shift rules in `GOAL.md`. Update the pay table only from ads or recruiters, never from search snippets.
+
+## Spend (all my decision, prices not checked)
 
 | Item | When |
 | --- | --- |
-| CKA exam | Holiday week 2 |
-| EKS sandbox (no GPU) | Holiday week 3, destroyed nightly |
-| GPU sessions 1-3 | Time-boxed, 2-8 hours each |
-| CKS exam | Phase 1 or 2, if the recount supports it |
-
-Check current prices before each item. I have not checked them.
+| CKA exam | Days 16 to 22 of the holiday month |
+| EKS sandbox, no GPU | Week 3, destroyed nightly |
+| GPU session 1 | Optional, 2 to 4 hours, budget alarm first |
+| CKS exam | Only if the recount shows 5 or more ads naming it |

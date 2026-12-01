@@ -4,12 +4,12 @@ Status: draft. Fill only with things you have actually done and can show. Every 
 
 ## Headline
 
-Enterprise cloud foundation engineer, Kubernetes (CKA, CKS) and AI platform. I build the landing zone, guardrails and platform that let regulated firms run AI workloads safely.
+Senior platform engineer: Terraform, networking, security and cost at enterprise scale, plus Kubernetes (CKA, date) and AI platform work (model serving, GPU). Lead with Python, Kubernetes and observability, the skills the ads ask for most. Landing zones are evidence, not the headline: 0 of about 41 ads asked for them.
 
 ## Summary (3 lines)
 
 1. Years building AWS multi-account foundations: landing zones, Control Tower, account vending, SCPs, Terraform at scale, Transit Gateway and DNS, CI/CD for infrastructure.
-2. Kubernetes: CKA (date), CKS (date). Runs platform workloads with GitOps, observability and security controls.
+2. Kubernetes: CKA (date). CKS only if the quarterly recount asks for it. Runs platform workloads with GitOps, observability and security controls.
 3. AI platform: serves models on Kubernetes with autoscaling, network isolation and cost controls, and writes the landing zone guardrails AI services need.
 
 ## Evidence section (link each)

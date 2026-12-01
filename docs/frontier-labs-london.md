@@ -1,5 +1,7 @@
 # Frontier labs in London: what they hire for
 
+> Status: snippet only. Superseded by `docs/employers.md` (Track L) and `docs/research/ads.md`, which opened the ads.
+
 Source: web search snippets, 2026-12-01. Full ads not opened.
 
 | Company | London role seen | What the snippet says | Pay seen |

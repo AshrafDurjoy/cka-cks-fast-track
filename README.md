@@ -5,7 +5,7 @@ Top-down, 80/20 plan for the CKA and then the CKS exam.
 ## Goal
 
 Pass the CKA and CKS, and use them to learn and build AI / LLM infra on Kubernetes.
-Passing is the checkpoint. The build is the point. See `docs/ai-infra-track.md`. What to learn first is ranked by UK job ads in `docs/uk-market.md`.
+Passing is the checkpoint. The build is the point. See `docs/ai-infra-track.md`. What to learn first is ranked by UK job ads in `docs/ad-count-2026-12.md`. The current goal, plan and employers are in `GOAL.md`, `docs/roadmap.md`, `docs/30-day-plan.md` and `docs/employers.md`.
 
 ## Method (top-down)
 

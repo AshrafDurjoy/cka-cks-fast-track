@@ -1,5 +1,7 @@
 # UK market: what to learn, ranked by ads
 
+> Status: the ad counts are now in `docs/ad-count-2026-12.md` (20 ads) and `docs/research/ads.md` (24 ads), with employers in `docs/employers.md`. The manual 10-ad method below is optional.
+
 ## Step 0: my counts (replace the snippet section below once done)
 
 Status: not run. Counts below are empty until you open and save real ads.
