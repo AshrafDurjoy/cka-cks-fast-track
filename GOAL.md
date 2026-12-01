@@ -41,7 +41,7 @@ Limits: 20 ads is a small sample, several were weak fits, some were read through
 
 Learn, in this order, the skills the ads ask for most:
 
-1. Kubernetes operations, proven by the CKA.
+1. Kubernetes operations. The CKA is a structured way to learn it, not a hiring signal (named in 1 of 24 ads). Python and Linux depth rank level with it.
 2. Python, every day, at tool-building and coding-interview level.
 3. Observability, on-call and SRE practice.
 4. Terraform and CI/CD, with GitOps.
@@ -57,8 +57,8 @@ Learn, in this order, the skills the ads ask for most:
 | --- | --- | --- | --- | --- |
 | 0 | Holiday month | Market ready for Senior AI infra | | CKA, 4 projects, 10 applications |
 | 1 | Months 2-6 | Senior AI / ML platform or GPU infra role at enterprises, fintech, GPU and AI companies | £93-182k in the ads | Offer, in a job that runs GPU or AI infra daily |
-| 2 | Months 6-18 | Senior or Staff at an AI company, GPU cloud or trading-firm platform team | £180k+ base (snippets) | Band A offer, or Staff-level scope in current role |
-| 3 | Months 18-36 | Staff infrastructure at a frontier lab or top trading firm | £325-485k base in one lab ad, £500k+ total | **£500k offer** |
+| 2 | Months 6-18 | Senior or Staff at an AI company, GPU cloud or trading-firm platform team | £180k+ base (unverified, snippet only) | Band A offer, or Staff-level scope in current role |
+| 3 | Months 18-36 | Staff infrastructure at a frontier lab or top trading firm | £325-485k base in one lab ad. Total pay and trading-firm infrastructure pay unverified (no checked source) | **£500k offer** |
 
 Most people take 2-4 years to make this climb from a Senior cloud role (my estimate, not a guarantee). The gates show early if it is slipping.
 
@@ -87,7 +87,7 @@ Day by day: `docs/30-day-plan.md`.
 | Week | Focus | Ends with |
 | --- | --- | --- |
 | 1 | Kubernetes core, 15 scenarios, Prometheus alert. Python daily | 15 scenarios timed |
-| 2 | kubeadm, etcd, upgrade, RBAC, 2 mocks | **CKA on day 14** |
+| 2 | kubeadm, etcd, upgrade, RBAC, 2 mocks | **CKA booked for day 14 to 21, move it if mocks are under the pass mark** |
 | 3 | Terraform EKS, GitHub Actions, ArgoCD, SLOs, canary, security, llama.cpp benchmark, GPU session 1 (vLLM on one GPU node) | Project 1 runs, CPU vs GPU numbers |
 | 4 | Go, Linux and networking, guardrails, write-ups, CV, system design, interview questions | **10 applications on day 30** |
 
