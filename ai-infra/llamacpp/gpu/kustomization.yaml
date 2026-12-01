@@ -1,0 +1,9 @@
+# GPU-ready overlay: same Deployment, one NVIDIA GPU, GPU node only. Status: not run.
+# Use with a CUDA build of the server image (tag naming not checked) and add -ngl <layers> to args
+# so layers are offloaded to the GPU.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../
+patches:
+  - path: patch-gpu.yaml
