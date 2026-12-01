@@ -1,0 +1,24 @@
+# One Lima VM that stands in for a bare-metal server. Start three from it:
+#   for n in bm-cp bm-w1 bm-w2; do limactl start --name "$n" --tty=false labs/baremetal/lima-node.yaml; done
+# Status: not run. Field names from memory of Lima 1.x; the user-v2 network lets VMs reach each other
+# (not checked); reaching MetalLB IPs from the Mac needs socket_vmnet (not checked).
+arch: aarch64
+vmType: vz
+cpus: 2
+memory: 3GiB
+disk: 20GiB
+images:
+  - location: https://cloud-images.ubuntu.com/releases/24.04/release/ubuntu-24.04-server-cloudimg-arm64.img
+    arch: aarch64
+networks:
+  - lima: user-v2
+containerd:
+  system: false
+  user: false
+provision:
+  - mode: system
+    script: |
+      #!/bin/bash
+      set -eux
+      # Node baseline is applied by Ansible (labs/ansible), the same way it would be on real servers.
+      apt-get update && apt-get install -y python3
