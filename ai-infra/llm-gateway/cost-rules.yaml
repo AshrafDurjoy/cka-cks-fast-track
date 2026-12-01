@@ -1,0 +1,30 @@
+# Cost per million tokens per team, from gateway metrics and a GPU-hour price. Status: not run.
+# Formula seen in the sweep (snippet, spheron.network): CPM = GPU price per hour / (tokens per second x 3600 / 1e6).
+# gpu_hourly_price_gbp is a constant here; set it from your real price (not checked).
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: llm-gateway-cost
+  namespace: monitoring
+spec:
+  groups:
+    - name: llm-gateway-cost
+      rules:
+        - record: team:gateway_tokens_per_second:rate1h
+          expr: sum by (team) (rate(gateway_tokens_total[1h]))
+        - record: gateway:gpu_hourly_price_gbp
+          expr: vector(2.0)
+        - record: gateway:cost_per_million_tokens_gbp
+          expr: |
+            scalar(gateway:gpu_hourly_price_gbp)
+            / (sum(team:gateway_tokens_per_second:rate1h) * 3600 / 1e6)
+        - record: team:gateway_cost_gbp:1h
+          expr: |
+            team:gateway_tokens_per_second:rate1h * 3600 / 1e6
+            * scalar(gateway:cost_per_million_tokens_gbp)
+        - alert: GatewayTeamNearBudget
+          expr: sum by (team) (increase(gateway_requests_total{code="402"}[15m])) > 0
+          labels: {severity: info}
+          annotations:
+            summary: "{{ $labels.team }} hit its token budget in the last 15 minutes"
+            runbook: observability/runbooks/pod-restarting.md
