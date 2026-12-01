@@ -7,6 +7,11 @@ Status: not run. Plan day 27 (3 designs, 40 minutes each, spoken and recorded). 
 | `01-model-serving-platform.md` | Internal LLM serving for 50 teams |
 | `02-multi-tenant-cluster.md` | Shared Kubernetes for 20 teams |
 | `03-observability-pipeline.md` | Metrics, logs and traces at fleet scale |
+| `04-gpu-training-scheduler.md` | 2,000 GPUs shared by 6 teams, gang scheduling |
+| `05-checkpoint-storage.md` | 1 TB checkpoints every 30 minutes |
+| `06-model-distribution.md` | 300 GB of weights to 1,000 workers in 15 minutes |
+| `07-rate-limiter.md` | Per-key limits across 50 gateways |
+| `08-cicd-500-services.md` | CI/CD and GitOps for 500 services |
 
 The 40-minute shape, every time:
 1. Requirements and what is out of scope (5 minutes).
