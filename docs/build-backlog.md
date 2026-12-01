@@ -150,4 +150,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B49: keyless signing, SBOM and SLSA attestations, Kyverno enforcement, VEX, six test levels (part 1 ec78cd7) | f0a8403 |
 | 2026-12-01 | B50: v1.37 labs 07 gang scheduling, 08 HPA scale to zero, 09 sidecar resize, six-level map (parts 75eac0f, f8d4cce) | b13626d |
 | 2026-12-01 | B51: AI infra interview pack, GPU scheduler, sizing calculator, design 21, questions 31-33 (parts 2ef45fb, f6a7bd0) | 3bf4326 |
-| 2026-12-01 | B52: golden path, Backstage template, skeleton, renderer, Crossplane v2 TeamSpace, six-level map (parts d30c9ec, 4d77b6d) | see git log |
+| 2026-12-01 | B52: golden path, Backstage template, skeleton, renderer, Crossplane v2 TeamSpace, six-level map (parts d30c9ec, 4d77b6d) | c019605 |

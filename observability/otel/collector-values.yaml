@@ -1,0 +1,57 @@
+# OpenTelemetry Collector (opentelemetry-collector Helm chart) for kind, namespace otel.
+# OTLP in; k8sattributes adds pod, namespace and deployment; memory_limiter first, batch last;
+# high-cardinality attributes are deleted from metrics but kept on traces. Status: not run.
+# Chart keys and processor fields from memory, not checked. Image tag and arm64 build not checked.
+mode: deployment
+image:
+  repository: otel/opentelemetry-collector-contrib
+  tag: "0.115.1"
+presets:
+  kubernetesAttributes:
+    enabled: true
+resources:
+  limits: {memory: 512Mi}
+  requests: {cpu: 100m, memory: 256Mi}
+config:
+  receivers:
+    otlp:
+      protocols:
+        grpc: {endpoint: "0.0.0.0:4317"}
+        http: {endpoint: "0.0.0.0:4318"}
+  processors:
+    memory_limiter:
+      check_interval: 1s
+      limit_percentage: 80
+      spike_limit_percentage: 20
+    k8sattributes:
+      extract:
+        metadata: [k8s.namespace.name, k8s.pod.name, k8s.deployment.name, k8s.node.name]
+    attributes/drop-high-cardinality:
+      actions:
+        - {key: user_id, action: delete}
+        - {key: request_id, action: delete}
+        - {key: http.url, action: delete}
+        - {key: k8s.pod.uid, action: delete}
+    filter/drop-health:
+      error_mode: ignore
+      traces:
+        span:
+          - 'attributes["http.route"] == "/healthz"'
+    batch:
+      timeout: 5s
+  exporters:
+    otlp/tempo:
+      endpoint: tempo.otel.svc:4317
+      tls: {insecure: true}
+    prometheus:
+      endpoint: "0.0.0.0:8889"
+  service:
+    pipelines:
+      traces:
+        receivers: [otlp]
+        processors: [memory_limiter, k8sattributes, filter/drop-health, batch]
+        exporters: [otlp/tempo]
+      metrics:
+        receivers: [otlp]
+        processors: [memory_limiter, k8sattributes, attributes/drop-high-cardinality, batch]
+        exporters: [prometheus]
