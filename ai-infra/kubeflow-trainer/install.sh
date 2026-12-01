@@ -7,6 +7,9 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 CTX="${KUBE_CONTEXT:-kind-cka}"
 TRAINER_VERSION="${TRAINER_VERSION:-}"
 [[ -n "$TRAINER_VERSION" ]] || { echo "Set TRAINER_VERSION (pin it; v2.4 or later for workload-aware scheduling)." >&2; exit 1; }
+# shellcheck source=../../lib/resources.sh
+source "$(cd "$(dirname "$0")/../.." && pwd)/lib/resources.sh"
+require_resources 4000 10 "Kubeflow trainer" 4096
 kubectl --context "$CTX" apply --server-side \
   -k "github.com/kubeflow/trainer.git/manifests/overlays/manager?ref=${TRAINER_VERSION}"
 kubectl --context "$CTX" -n kubeflow-system rollout status deploy/kubeflow-trainer-controller-manager --timeout=180s

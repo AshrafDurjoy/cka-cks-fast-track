@@ -10,6 +10,7 @@ bootstrap: ## Install tools from Brewfile (new laptop)
 
 test: ## Offline tests: unit tests, bats structure tests, shellcheck
 	python3 -m unittest discover -s tools/tests -t .
+	bash lib/tests/resources_test.sh
 	bats labs/tests/lab.bats tests/scenarios.bats
 	@if [ -d labs/kubeadm/tests ]; then bats labs/kubeadm/tests; fi
 	@if [ -d cks/_lab/tests ]; then bats cks/_lab/tests; fi

@@ -5,6 +5,13 @@
 # clusters. Status: not run.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck source=../../../lib/resources.sh
+source "$(cd "$(dirname "$0")/../../.." && pwd)/lib/resources.sh"
+if [[ "${MULTIKUEUE:-0}" == 1 ]]; then
+  require_resources 8000 15 "Kueue topology lab with MultiKueue (two clusters)" 9216
+else
+  require_resources 5000 12 "Kueue topology lab" 6144
+fi
 # shellcheck source=../../../lib/common.sh
 source "$HERE/../../lib/common.sh"
 export KUBE_CONTEXT=kind-tas

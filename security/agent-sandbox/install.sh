@@ -11,6 +11,9 @@ CLUSTER="${KIND_CLUSTER:-cka}"
 for v in AGENT_SANDBOX_VERSION GVISOR_RELEASE; do
   [[ -n "${!v:-}" ]] || { echo "Pin $v in security/agent-sandbox/versions.env first." >&2; exit 1; }
 done
+# shellcheck source=../../lib/resources.sh
+source "$(cd "$(dirname "$0")/../.." && pwd)/lib/resources.sh"
+require_resources 4000 10 "agent sandbox (gVisor)" 4096
 ARCH="$(uname -m)"; [[ "$ARCH" == arm64 ]] && ARCH=aarch64
 BASE="https://storage.googleapis.com/gvisor/releases/release/${GVISOR_RELEASE}/${ARCH}"
 

@@ -11,6 +11,9 @@ need() { [[ -n "${!1:-}" ]] || { echo "Set $1 (pin it)." >&2; exit 1; }; }
 k() { kubectl --context "$CTX" "$@"; }
 
 need KWOK_VERSION
+# shellcheck source=../../lib/resources.sh
+source "$(cd "$(dirname "$0")/../.." && pwd)/lib/resources.sh"
+require_resources 4000 10 "scheduler bakeoff" 4096
 REL="https://github.com/kubernetes-sigs/kwok/releases/download/${KWOK_VERSION}"
 k apply -f "$REL/kwok.yaml"
 k apply -f "$REL/stage-fast.yaml"
