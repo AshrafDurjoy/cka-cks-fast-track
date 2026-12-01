@@ -165,4 +165,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B58: agent sandbox, policy checker, gVisor RuntimeClass, Agent Sandbox template, pool and claim, six-level map (part 81dd31a) | f70925e |
 | 2026-12-01 | B59: control plane at scale, APF scenario 09, Go 429 backoff client, etcd notes, six-level map (part 2dce437) | 53bac82 |
 | 2026-12-01 | B60: idle GPU cost, SM-activity idle finder, reaper, team cost, rules, six-level map (parts bb65d56, 2e7cc9e) | 0f575d5 |
-| 2026-12-01 | B61: engine upgrade drill, compat checker, canary gate, Argo Rollout, CPU drill, runbook, six-level map (parts 6d07c05, 869aeb0) | see git log |
+| 2026-12-01 | B61: engine upgrade drill, compat checker, canary gate, Argo Rollout, CPU drill, runbook, six-level map (parts 6d07c05, 869aeb0) | 493e623 |
