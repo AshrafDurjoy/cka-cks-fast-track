@@ -1,0 +1,22 @@
+# One shared pool of 4 GPUs for both teams, with fair sharing inside a cohort. Status: not run.
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ClusterQueue
+metadata:
+  name: gpu-shared
+spec:
+  namespaceSelector: {}
+  cohort: ml
+  queueingStrategy: BestEffortFIFO
+  preemption:
+    withinClusterQueue: LowerPriority
+  resourceGroups:
+    - coveredResources: ["cpu", "memory", "nvidia.com/gpu"]
+      flavors:
+        - name: gpu-node
+          resources:
+            - name: cpu
+              nominalQuota: 32
+            - name: memory
+              nominalQuota: 128Gi
+            - name: nvidia.com/gpu
+              nominalQuota: 4

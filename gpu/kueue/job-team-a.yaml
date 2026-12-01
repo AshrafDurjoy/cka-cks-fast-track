@@ -1,0 +1,27 @@
+# A small GPU job that waits in the queue until quota allows it. Status: not run.
+# Kueue unsuspends it when admitted. Image is a placeholder workload (not checked for GPU use).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: train-small
+  namespace: team-a
+  labels:
+    kueue.x-k8s.io/queue-name: gpu
+spec:
+  suspend: true
+  parallelism: 1
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: train
+          image: busybox:1.36.1
+          command: ["sh", "-c", "echo pretend training; sleep 120"]
+          resources:
+            requests:
+              cpu: "1"
+              memory: 2Gi
+            limits:
+              memory: 2Gi
+              nvidia.com/gpu: 1

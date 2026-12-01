@@ -57,10 +57,10 @@ Each module names the ad count that justifies it. GPU work appears only where it
 | # | Module | Why | Status |
 | --- | --- | --- | --- |
 | M19 | Coding to interview level: Python then Go, timed | coding tested nearly everywhere | todo |
-| M20 | GPU scheduling on Kubernetes: device plugin, GPU Operator, time-slicing | GPU 5 | todo |
-| M21 | Batch and queueing: Kueue quotas, fair share | GPU companies, labs | todo |
-| M22 | Inference at scale: vLLM, KV cache, batching, autoscaling | model serving 6 | todo |
-| M23 | GPU observability and cost: DCGM dashboards, idle-GPU alert, chargeback | cost 4, GPU 5 | todo |
+| M20 | GPU scheduling on Kubernetes: device plugin, GPU Operator, time-slicing | GPU 5 | written |
+| M21 | Batch and queueing: Kueue quotas, fair share | GPU companies, labs | written |
+| M22 | Inference at scale: vLLM, KV cache, batching, autoscaling | model serving 6 | written |
+| M23 | GPU observability and cost: DCGM dashboards, idle-GPU alert, chargeback | cost 4, GPU 5 | written |
 | M24 | Interview loops for the applications that landed | all | todo |
 
 ### Phase 2: months 5 to 12
