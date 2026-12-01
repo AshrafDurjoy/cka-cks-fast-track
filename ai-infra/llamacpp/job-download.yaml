@@ -1,0 +1,43 @@
+# Downloads the GGUF weights once into the models PVC. Status: not run.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: download-model
+  namespace: llm
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: download
+          image: busybox:1.36.1
+          env:
+            - name: MODEL_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: model-source
+                  key: MODEL_URL
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+              case "$MODEL_URL" in *"<org>"*) echo "Set MODEL_URL in the model-source ConfigMap first"; exit 1;; esac
+              if [ -s /models/model.gguf ]; then echo "model.gguf already present"; exit 0; fi
+              wget -O /models/model.gguf.part "$MODEL_URL"
+              mv /models/model.gguf.part /models/model.gguf
+              ls -lh /models
+          volumeMounts:
+            - name: models
+              mountPath: /models
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: models

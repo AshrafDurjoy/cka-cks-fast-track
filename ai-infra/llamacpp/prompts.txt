@@ -1,0 +1,8 @@
+Explain what a Kubernetes Service does in two sentences.
+Write a Python function that reverses a string, with one test.
+List three causes of CrashLoopBackOff and how to tell them apart.
+Summarise why a readiness probe and a liveness probe are different.
+What is a KV cache in an LLM server, in plain words?
+Give a short checklist for upgrading a kubeadm cluster.
+Explain error budgets to a product manager in four sentences.
+What does an AWS service control policy do, and what does it not do?
