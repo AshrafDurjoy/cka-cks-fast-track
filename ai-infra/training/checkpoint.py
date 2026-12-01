@@ -74,6 +74,11 @@ def latest_complete(root):
     return None
 
 
+def latest_complete_at(root, step):
+    """step if that step is complete, else None."""
+    return step if _complete(root, step) else None
+
+
 def read(root, step):
     with open(_manifest_path(root, step)) as f:
         names = json.load(f)["shards"]

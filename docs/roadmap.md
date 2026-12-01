@@ -71,7 +71,7 @@ Each module names the ad count that justifies it. GPU work appears only where it
 | M26 | Linux internals and network stack depth | trading ads: Linux required in 5 of 6 | written |
 | M27 | System design: 20 designs, spoken and reviewed | labs and trading | written |
 | M28 | Go Kubernetes controller with tests | labs, Together AI | written |
-| M29 | Training infrastructure basics: NCCL, checkpoint storage, one 2-node run | labs | todo |
+| M29 | Training infrastructure basics: NCCL, checkpoint storage, one 2-node run | labs | written |
 | M30 | Staff-scope project in the day job with numbers (public description only) | Track L bar | todo |
 
 ### Phase 3: months 12 to 36
