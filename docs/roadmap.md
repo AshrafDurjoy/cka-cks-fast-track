@@ -61,7 +61,7 @@ Each module names the ad count that justifies it. GPU work appears only where it
 | M21 | Batch and queueing: Kueue quotas, fair share | GPU companies, labs | written |
 | M22 | Inference at scale: vLLM, KV cache, batching, autoscaling | model serving 6 | written |
 | M23 | GPU observability and cost: DCGM dashboards, idle-GPU alert, chargeback | cost 4, GPU 5 | written |
-| M24 | Interview loops for the applications that landed | all | todo |
+| M24 | Interview loops for the applications that landed | all | written |
 
 ### Phase 2: months 5 to 12
 
