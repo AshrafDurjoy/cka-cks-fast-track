@@ -52,6 +52,14 @@ kubectl -n cka-net-04 exec client -- curl -s -m 3 http://<pod-ip>:5678   # bypas
 
 Curling the pod IP directly splits the problem in two: if the pod answers but the Service does not, the fault is in the Service (selector, port, endpoints). If the pod does not answer, the fault is in the pod.
 
+Other causes of "no endpoints" you should rule out in the same pass:
+
+- Pods are not Ready (failing readiness probe). Endpoints appear with `ready: false`.
+- The Service is in a different namespace from the pods. Selectors never cross namespaces.
+- The Service has no selector at all. Then Kubernetes creates no slices and expects you to manage them (used for external backends).
+- A NetworkPolicy blocks the client. Endpoints look fine, curl times out. See scenarios 05 and 06.
+- `targetPort` is a name (for example `http`) that does not exist in the pod's `ports` list.
+
 What `verify.sh` tests: the slice has 2 ready endpoints that equal the current `app=api` pod IPs, the slice port is 5678, the Deployment was not changed, and curl to `http://api` returns `api-ok`.
 
 ## Break it and redo

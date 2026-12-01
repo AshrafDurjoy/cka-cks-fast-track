@@ -4,7 +4,7 @@ set -euo pipefail
 
 LAB_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$LAB_DIR/../.." && pwd)"
-# shellcheck source=../../labs/versions.env
+# shellcheck source-path=SCRIPTDIR source=../../labs/versions.env
 source "$REPO_ROOT/labs/versions.env"
 CLUSTER_NAME=cks
 

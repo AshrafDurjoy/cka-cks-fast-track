@@ -10,7 +10,8 @@
 
 CKS_LAB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CKS_REPO_ROOT="$(cd "$CKS_LAB_DIR/../.." && pwd)"
-export KUBE_CONTEXT="${KUBE_CONTEXT:-kubeadm-lab}"
+# KUBEADM_CONTEXT, not KUBE_CONTEXT, so an exported kind-cks context never leaks into kubeadm scenarios.
+export KUBE_CONTEXT="${KUBEADM_CONTEXT:-kubeadm-lab}"
 export KUBECONFIG="${KUBEADM_KUBECONFIG:-$HOME/.kube/kubeadm-lab.config}"
 LAB_SSH="${LAB_SSH:-$CKS_REPO_ROOT/labs/kubeadm/ssh.sh}"
 CP_NODE="${CP_NODE:-k8s-cp}"
@@ -165,6 +166,6 @@ rerun_job() {
   local ns=$1 job=$2 manifest=$3
   kc -n "$ns" delete job "$job" --ignore-not-found --wait=true >/dev/null
   kc -n "$ns" apply -f "$manifest" >/dev/null
-  kc -n "$ns" wait --for=condition=complete "job/$job" --timeout=300s >/dev/null
+  kc -n "$ns" wait --for=condition=complete "job/$job" --timeout=300s >/dev/null || return 1
   kc -n "$ns" logs "job/$job"
 }

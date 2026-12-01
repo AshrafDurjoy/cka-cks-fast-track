@@ -2,114 +2,104 @@
 
 ## One line
 
-Be hireable as a Senior Cloud Platform Engineer for AI workloads in the UK. My Cloud Foundation work is the base. Kubernetes and the AI platform go on top. I learn only from working solutions, and I learn only the 20% that UK job ads ask for most.
+Become hireable as a UK Senior Cloud Platform Engineer for AI workloads, building on my Cloud Foundation strengths with Kubernetes, model serving and AI platform operations. Learn from working solutions, and focus on the skills real UK job ads ask for most.
 
-## What "market ready" means (the finish line)
-
-I am market ready when all of these are true:
+## Market ready when
 
 1. CKA passed.
-2. I can serve an open-weights model behind an OpenAI-compatible API with two engines (llama.cpp on CPU, vLLM), explain the trade-offs (model size vs memory, quantisation, KV cache, continuous batching, context length), and show a benchmark table: time to first token, p50/p95 latency, tokens per second, memory, cost per million tokens.
-3. Three portfolio projects run from one command, and I can explain each one in 2 minutes and in 10 minutes.
-4. I can draw each project's architecture from memory and defend every choice.
-5. I can fix 20 broken-cluster scenarios, each in under 6 minutes.
-6. I can answer 30 scenario-style interview questions out loud, without notes.
-7. 10 real UK ads checked: I meet at least 80% of the required skills in each.
-8. CV and LinkedIn rewritten around one line: "enterprise cloud foundation plus Kubernetes plus model serving plus AI platform".
+2. I have served an open-weights model with llama.cpp (on the laptop) and vLLM (on one short cloud GPU run), behind an OpenAI-compatible API.
+3. I can explain quantisation, KV cache, batching, context length and memory sizing in plain words.
+4. I have measured, with one named load tool and the same prompt set for every run: time to first token (TTFT), p50 and p95 latency, tokens per second, memory, and cost per million tokens (from the GPU run).
+5. I can run and explain three portfolio projects, in 2 minutes and in 10 minutes.
+6. I can draw and defend each project's architecture from memory.
+7. I can fix 20 timed Kubernetes incidents, each in under 6 minutes.
+8. I can answer 30 interview questions without notes, including serving questions (KV cache, batching, memory sizing, GPU choice).
+9. I meet at least 80% of the required skills in each of 10 real UK ads.
+10. CV and LinkedIn are positioned as "enterprise cloud foundation plus Kubernetes plus model serving plus AI platform".
 
-The CKS comes after this line. It adds a pay premium, but it is not needed to start applying.
+The CKS follows after applications begin.
 
-## The 80/20: what I learn, and what I cut
+## Focus (the 20%)
 
-Learn (the 20% that shows up in most ads):
+| Skill | Proof |
+| --- | --- |
+| Kubernetes operations, CKA | 20 scenarios, exam |
+| Terraform for EKS | Project 1 |
+| ArgoCD, canary and rollback | Project 1 |
+| Prometheus and Grafana | Project 1 |
+| Kubernetes security basics: RBAC, NetworkPolicy, Pod Security | Projects 1 and 3 |
+| Model serving: llama.cpp, vLLM | Project 1, serving benchmark |
+| Serving performance and capacity concepts | Benchmark write-up, interview answers |
+| AI landing-zone guardrails | Project 2 |
 
-| Skill | Why | Proof |
-| --- | --- | --- |
-| Kubernetes operations | In almost every platform ad | CKA plus 20 scenarios |
-| Terraform for EKS | Most named IaC tool, and I already know it | Project 1 |
-| GitOps with ArgoCD | Named in most platform ads | Project 1 |
-| Prometheus and Grafana | On-call and reliability | Project 1 |
-| Kubernetes security basics: RBAC, NetworkPolicy, Pod Security | Regulated firms ask first | Projects 1 and 3 |
-| Model serving engines: llama.cpp server, vLLM, OpenAI-compatible API | AI platform ads name vLLM and inference serving | Serving lab, Project 1 |
-| Serving concepts: quantisation, KV cache, batching, context length, memory sizing | They decide node size, GPU choice and cost | Serving lab benchmark |
-| Serving on Kubernetes: weights on a volume, readiness on model load, autoscale on concurrency, canary between model versions | The "AI platform" part of the role | Project 1 |
-| AI guardrails in a landing zone | My edge. Few AI engineers have it | Project 2 |
+**Ad check (week 0):** llama.cpp and vLLM stay in the plan only if each one appears in at least 2 of the 10 counted ads. If one misses, drop it and use the one that passes, or a named alternative that does.
 
-Cut for now (low return, or not asked for in the ads):
+**Deferred:** Go and operators, KubeRay, distributed GPU training, deep service mesh, CUDA and kernel work, training and fine-tuning, ML theory, prompt engineering, and anything in fewer than 2 of the 10 ads.
 
-- Go and writing operators.
-- KubeRay, Kueue, multi-node GPU training.
-- Service mesh deep dives.
-- Model training, fine-tuning, ML theory, prompt engineering, model quality evaluation.
-- Inference kernels and CUDA. KServe beyond reading one working example.
-- Any tool that appears in fewer than 2 of my 10 counted ads.
+## Learning method (every lesson)
 
-## How I learn (the only method)
+1. **Run** a working solution.
+2. **Inspect** every field and command.
+3. **Explain** it in plain language. If I cannot, I open the official docs. No guessing.
+4. **Break** it on purpose and read the failure.
+5. **Rebuild** it from memory, under a real stopwatch.
+6. **Tie it back** to Cloud Foundation work.
 
-Every lesson follows the same six steps. No step is skipped.
+Rules:
+- Mark every command "run" or "not run".
+- Verify facts against official sources I opened. Anything else is "not checked".
+- Write tests before the script.
+- Public or invented examples only. No L&G material and no secrets.
+- No real cloud spend without an explicit decision. A budget alarm goes in before any cloud build. Destroy resources after each run.
 
-1. **Run it.** Start from a solution that works. Run it and watch it work.
-2. **Read it.** Go through every line: each YAML field, each flag, each resource.
-3. **Explain it.** Write in plain words what each part does and why it is there. If I cannot explain a line, I look it up in the official docs. I do not guess.
-4. **Break it.** Change one thing on purpose. Watch how it fails. Read the error.
-5. **Rebuild it.** Fix it from memory, timed. Then rebuild the whole thing from a blank file.
-6. **Tie it back.** One line: where would this show up in my Cloud Foundation work?
+## Portfolio
 
-Rules that keep it honest:
+| Project | What it is |
+| --- | --- |
+| 1. AI-ready EKS platform | Terraform EKS, ArgoCD, Prometheus and Grafana, a model served from a weights volume, autoscaling, canary and rollback, NetworkPolicy, Pod Security, budget alarm |
+| 2. AI landing-zone guardrails | Terraform SCPs for AI (regions, approved models, logging, GPU cost tags, VPC only), Bedrock invocation logging, VPC endpoints. Tested with `terraform test`, applied in a sandbox, each deny proven |
+| 3. Kubernetes incident playbook | 20 runnable scenarios with break, check, fix, explanation and my real timed results |
 
-- No guessing. A fact comes from a run I did or an official doc I opened. Anything else is marked "not checked".
-- Every command in the repo is marked "run" or "not run".
-- Times are real stopwatch times.
-- Scripts get tests first.
-- Nothing from L&G systems, accounts or internal docs goes in this repo.
+Each project has a README, an architecture diagram, one-command up and down, measured results, and a failure-and-fix write-up.
 
-## The three portfolio projects (these are my interview stories)
+## Serving benchmark (part of Project 1)
 
-| Project | What it is | Shows |
-| --- | --- | --- |
-| 1. AI-ready EKS platform | Terraform builds EKS. ArgoCD deploys apps. Prometheus watches. A small model is served by vLLM or llama.cpp from a weights volume, behind a Service, autoscaled on concurrency, with a canary to a second model version and rollback, serving metrics in Prometheus, NetworkPolicy, Pod Security and a budget alarm | I can run a platform that AI teams use |
-| 2. AI landing zone guardrails | Terraform: SCPs for AI (regions, approved models, logging, GPU cost tags, VPC only), Bedrock invocation logging, VPC endpoints. Tested with `terraform test`, applied in a sandbox | I can make AI safe to adopt in a regulated firm |
-| 3. Kubernetes incident playbook | 20 runnable broken-cluster scenarios. Each has break, check, fix, explanation and my timed result | I can be on call for Kubernetes |
+| Run | Where | Server | Measures |
+| --- | --- | --- | --- |
+| A | Laptop, kind on Colima, CPU | llama.cpp server | TTFT, p50, p95, tokens per second, memory |
+| B | EKS, one GPU node, short run | vLLM | Same, plus cost per million tokens |
 
-Each project needs: a README with an architecture diagram, one-command up and down, measured numbers, and a "what broke and how I fixed it" section.
+- Same model family and prompt set for both runs. Quantisation level written down.
+- One load tool for both runs, named in the README, with its exact command.
+- Run B: budget alarm first, time-boxed, cluster destroyed after, cost recorded from the bill.
+- Not checked yet: whether vLLM runs on the laptop's Arm Linux CPU. Run B on GPU avoids depending on it.
 
-## Plan (12 weeks, about 10 hours a week)
+## 12-week sequence (about 10 hours a week)
 
 | Week | Focus | Done when |
 | --- | --- | --- |
-| 0 | Set up the Mac. `make lab-up`, `make verify`, `make selftest`. Check exam facts on the CNCF pages. Count skills in 10 UK ads | Lab works. Ad counts written in `docs/uk-market.md` |
-| 1 | Troubleshooting scenarios 01-10, using the six-step method | Each fixed in under 6 minutes |
-| 2 | Networking: Services, DNS, Ingress, NetworkPolicy. Scenarios 11-15 | Same |
-| 3 | Cluster admin: kubeadm upgrade, etcd backup and restore, RBAC. Scenarios 16-20 | Restore done twice, timed |
-| 4 | Workloads, scheduling, storage. CKA mock 1 | Mock score written down |
-| 5 | CKA mocks 2 and 3. Book and sit the CKA | **CKA passed** |
-| 6 | Project 1, part 1: Terraform EKS in a sandbox, budget first, ArgoCD | App deployed from Git, cluster destroyed by code |
-| 7 | Model serving lab, local on kind: llama.cpp and vLLM CPU, same prompts, 2 quantisations, load test. Then Project 1, part 2: serve on EKS, Prometheus, Grafana, alert, HPA, canary, NetworkPolicy, Pod Security | Benchmark table filled from real runs. One alert fires and is fixed. Canary rolled back once |
-| 8 | Project 2: guardrails module, tests, sandbox apply, deny tests | Every guardrail proven by a real AccessDenied |
-| 9 | Project 3 write-up. All three READMEs and diagrams | Each project explained out loud in 2 and 10 minutes |
-| 10 | Interview prep: 30 questions, architecture drawings, mock interview | Answered without notes |
-| 11 | CV, LinkedIn, 10 applications matched to the ad counts | **Market ready** |
-| 12 | Start the CKS while applying | First CKS domain done |
+| 0 | Laptop lab, `make verify` and `make selftest`, CNCF exam facts, 10-ad skill counts (including llama.cpp and vLLM) | Lab works, counts written in `docs/uk-market.md` |
+| 1 | CKA troubleshooting scenarios 01-10 | Each under 6 minutes |
+| 2 | Networking, scenarios 11-15 | Same |
+| 3 | Cluster admin: kubeadm upgrade, etcd backup and restore, RBAC, scenarios 16-20 | Restore done twice, timed |
+| 4 | Workloads and storage, CKA mock 1 | Score written down |
+| 5 | CKA mocks 2 and 3, sit the exam | **CKA passed** |
+| 6 | EKS with Terraform, ArgoCD, canary and rollback | One canary promoted, one rolled back, cluster destroyed by code |
+| 7 | Serving run A on the laptop, observability, then serving run B on one GPU node | Both benchmark tables filled, GPU cost recorded, resources destroyed |
+| 8 | AI guardrails: tests, sandbox apply, deny tests | Every guardrail proven by a real AccessDenied |
+| 9 | Portfolio write-ups and diagrams | Each project explained in 2 and 10 minutes |
+| 10 | Interview practice, 30 questions including serving | Answered without notes |
+| 11 | CV, LinkedIn, 10 applications | **Market ready** |
+| 12 | Begin CKS while applying | First CKS domain done |
 
-If a week slips, cut scope inside the week. Do not move the CKA date.
+If behind, cut scope within the week. Do not move the CKA date.
 
-## After market ready (phase 2)
+## After market ready
 
-1. CKS, all six domains, using the same six-step method.
-2. GPU node pool on EKS: taints, device plugin, vLLM on one GPU, same benchmark as the serving lab, cost per hour and per million tokens. Run once, measure, destroy.
-3. Only if the ads ask for them: Python platform tooling, Go operator.
+1. Finish the CKS.
+2. Add Python or Go only if the ads justify them.
+3. Larger GPU serving work (multi-GPU, autoscaling on queue depth) only if the ads ask for it.
 
-## Not in scope
+## Tracking
 
-- Becoming an ML, LLM or AI researcher.
-- Spending real money without my explicit decision. Budget alarm before any cloud build.
-- Learning anything no ad asks for.
-
-## Weekly check (Sunday, 15 minutes)
-
-1. What did I run, and what did I only read?
-2. Which scenarios can I fix from memory, and how fast?
-3. Am I on track for the CKA date?
-4. What gets cut next week to stay on track?
-
-Tracked in `docs/tracker.md`.
+Progress in `docs/tracker.md`. Review every Sunday: what was run, what was only read, am I on track for the CKA date, what gets cut next week.
