@@ -70,7 +70,7 @@ Each module names the ad count that justifies it. GPU work appears only where it
 | M25 | Coding gate: 2 medium problems in 45 minutes, four times in a row | labs and trading bar | written |
 | M26 | Linux internals and network stack depth | trading ads: Linux required in 5 of 6 | written |
 | M27 | System design: 20 designs, spoken and reviewed | labs and trading | written |
-| M28 | Go Kubernetes controller with tests | labs, Together AI | todo |
+| M28 | Go Kubernetes controller with tests | labs, Together AI | written |
 | M29 | Training infrastructure basics: NCCL, checkpoint storage, one 2-node run | labs | todo |
 | M30 | Staff-scope project in the day job with numbers (public description only) | Track L bar | todo |
 
