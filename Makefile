@@ -15,6 +15,9 @@ test: ## Offline tests: unit tests, bats structure tests, shellcheck
 	@if [ -d labs/kubeadm/tests ]; then bats labs/kubeadm/tests; fi
 	@if [ -d cks/_lab/tests ]; then bats cks/_lab/tests; fi
 
+offline: ## Every test that needs no cluster, registry or GPU (about 90 seconds); lists the skipped ones
+	scripts/offline-regression.sh
+
 lab-up: ## Step 1: start Colima and kind cluster cka
 	labs/lab-up.sh
 
