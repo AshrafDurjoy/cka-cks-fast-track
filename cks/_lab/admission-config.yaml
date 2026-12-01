@@ -1,0 +1,26 @@
+# AdmissionConfiguration for the kind cks cluster. Status: not run.
+# Passed to kube-apiserver with --admission-control-config-file. Later scenarios (for example
+# ImagePolicyWebhook in supply-chain) add plugins here and mount extra files into
+# /etc/kubernetes/policies on cks-control-plane.
+apiVersion: apiserver.config.k8s.io/v1
+kind: AdmissionConfiguration
+plugins:
+  - name: PodSecurity
+    configuration:
+      apiVersion: pod-security.admission.config.k8s.io/v1
+      kind: PodSecurityConfiguration
+      # Defaults apply to namespaces that have no pod-security.kubernetes.io labels.
+      # enforce privileged = nothing is blocked by default, so other scenarios start clean.
+      # audit restricted = the audit log records what would break under restricted.
+      # warn baseline = kubectl prints a warning for clearly risky pods.
+      defaults:
+        enforce: privileged
+        enforce-version: latest
+        audit: restricted
+        audit-version: latest
+        warn: baseline
+        warn-version: latest
+      exemptions:
+        usernames: []
+        runtimeClasses: []
+        namespaces: ["kube-system"]
