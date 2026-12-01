@@ -1,0 +1,4 @@
+payments.shop.svc.cluster.local.
+db.shop.svc.cluster.local.
+api.stripe.com.
+example.org.
