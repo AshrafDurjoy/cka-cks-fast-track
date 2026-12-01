@@ -3,6 +3,9 @@
 Lab: EKS with a GPU node (paid, see `gpu/session-1` for the budget and teardown steps)
 Status: not run
 
+
+**Free M1 path:** see `docs/m1-free-path.md` (row for this lesson). Do the free path first, then spend only to confirm what it cannot show.
+
 ## Scenario
 
 One GPU per small inference pod wastes most of the GPU. Make one physical GPU show up as 4 schedulable `nvidia.com/gpu` units with time-slicing, run 4 small pods on it, and explain when you would use MIG instead.

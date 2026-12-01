@@ -10,6 +10,9 @@ Order:
 
 Put `alert_email = "you@example.com"` in `terraform.tfvars` (git-ignored).
 
+
+**Free M1 path:** see `docs/m1-free-path.md` (row for this lesson). Do the free path first, then spend only to confirm what it cannot show.
+
 ## Sources
 
 - `terraform-aws-modules/terraform-aws-eks` and `terraform-aws-modules/terraform-aws-vpc` examples, `aws-ia/terraform-aws-eks-blueprints`, per `docs/enterprise-patterns.md`: not opened this cycle, not checked.

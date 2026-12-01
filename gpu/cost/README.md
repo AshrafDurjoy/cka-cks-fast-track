@@ -3,6 +3,9 @@
 Lab: cluster with kube-prometheus-stack and the DCGM exporter (GPU sessions)
 Status: not run
 
+
+**Free M1 path:** see `docs/m1-free-path.md` (row for this lesson). Do the free path first, then spend only to confirm what it cannot show.
+
 ## Scenario
 
 Leadership asks which teams spend the GPU budget and how much of it is wasted. Produce per-team GPU-hours, average utilisation, a cost figure, and an alert when GPUs sit requested but idle.

@@ -3,6 +3,9 @@
 Lab: any cluster with Kueue installed. Without real GPUs, the queueing still works; admitted pods stay Pending for lack of `nvidia.com/gpu`, which is enough to see admission.
 Status: not run
 
+
+**Free M1 path:** see `docs/m1-free-path.md` (row for this lesson). Do the free path first, then spend only to confirm what it cannot show.
+
 ## Scenario
 
 Two teams share 4 GPUs. Without control, one team's jobs take all 4. Put both behind one ClusterQueue with a GPU quota, submit more jobs than fit, and watch Kueue hold the rest until quota frees up.
