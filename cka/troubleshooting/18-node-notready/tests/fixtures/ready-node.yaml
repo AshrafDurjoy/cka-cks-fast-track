@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Node
+metadata:
+  name: node-1
+status:
+  conditions:
+  - type: MemoryPressure
+    status: "False"
+  - type: DiskPressure
+    status: "False"
+  - type: PIDPressure
+    status: "False"
+  - type: Ready
+    status: "True"
+    reason: KubeletReady
+    message: kubelet is posting ready status
