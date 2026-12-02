@@ -18,6 +18,13 @@ test: ## Offline tests: unit tests, bats structure tests, shellcheck
 offline: ## Every test that needs no cluster, registry or GPU (about 90 seconds); lists the skipped ones
 	scripts/offline-regression.sh
 
+PY ?= python3
+ui: ## Course viewer on http://127.0.0.1:8501 (needs streamlit: pip install -r ui/requirements.txt)
+	$(PY) -m streamlit run ui/app.py --server.address 127.0.0.1
+
+ui-test: ## Viewer data tests plus page tests (page tests skip without streamlit)
+	$(PY) -m unittest ui/tests/test_viewer_data.py ui/tests/test_app.py
+
 lab-up: ## Step 1: start Colima and kind cluster cka
 	labs/lab-up.sh
 
@@ -97,4 +104,4 @@ site: ## Browse the course in a web page at http://127.0.0.1:8000/site/
 	python3 tools/site/build_index.py
 	python3 -m http.server 8000 --bind 127.0.0.1
 
-.PHONY: help bootstrap test lab-up lab-down lab-rebuild cks-up kubeadm-up kubeadm-down drill next report ads tf-check p1-up p1-demo p1-down p1-eks-up p1-eks-down p2-test p2-proof p2-down p3-up p3-down p4-test site
+.PHONY: help bootstrap test ui ui-test lab-up lab-down lab-rebuild cks-up kubeadm-up kubeadm-down drill next report ads tf-check p1-up p1-demo p1-down p1-eks-up p1-eks-down p2-test p2-proof p2-down p3-up p3-down p4-test site
