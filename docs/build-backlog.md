@@ -219,3 +219,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B107 | ETCD health checker: quorum, alarms, backup/restore | cka/cluster-admin/17-etcd-health | written |
 | B108 | RBAC troubleshooter: 403 Forbidden, bindings, verbs | security/rbac-troubleshooter | written |
 | B109 | PVC troubleshooter: binding, capacity, accessModes | cka/storage/pvc-troubleshooter | written |
+| B110 | DNS troubleshooter: CoreDNS, resolv.conf, ndots | cka/networking/dns-troubleshooter | written |
