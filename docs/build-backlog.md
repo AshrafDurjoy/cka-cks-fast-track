@@ -218,3 +218,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B106 | Ingress troubleshooter: backend, TLS, IngressClass | cka/services-networking/ingress-troubleshooter | written |
 | B107 | ETCD health checker: quorum, alarms, backup/restore | cka/cluster-admin/17-etcd-health | written |
 | B108 | RBAC troubleshooter: 403 Forbidden, bindings, verbs | security/rbac-troubleshooter | written |
+| B109 | PVC troubleshooter: binding, capacity, accessModes | cka/storage/pvc-troubleshooter | written |
