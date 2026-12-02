@@ -123,3 +123,4 @@ Angles to rotate through: job ads (labs, neoclouds, trading, banks), CNCF and Ku
 | 2026-12-02 | 75 | PDB scale blocker (3h loop, cycle 4) | Kubernetes Cluster Autoscaler PodDisruptionBudget scale down blocking 2026 | B99 added |
 | 2026-12-02 | 76 | Quota compliance (3h loop, cycle 5) | Kubernetes ResourceQuota LimitRange admission control best practices 2026 | B100 added |
 | 2026-12-02 | 77 | NetworkPolicy analyzer (3h loop, cycle 6) | Kubernetes NetworkPolicy troubleshooting egress ingress rules 2026 | B101 added |
+| 2026-12-02 | 78 | HPA scaling lag (3h loop, cycle 7) | Kubernetes HPA scaling lag cold start latency 2026 | B102 added |
