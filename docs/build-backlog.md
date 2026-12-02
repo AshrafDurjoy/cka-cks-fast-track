@@ -210,3 +210,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B72: dependency and CI-host defence, checker, fixtures, incident drill, six-level map | see git log |
 | B99 | PDB scale-down blocker: finds PDBs blocking Cluster Autoscaler | cka/cluster-admin/15-pdb-scale-blocker | written |
 | B100 | ResourceQuota and LimitRange compliance checker | cka/cluster-admin/16-quota-compliance | written |
+| B101 | NetworkPolicy analyzer: default deny, DNS egress, isolation | security/networkpolicy | written |
