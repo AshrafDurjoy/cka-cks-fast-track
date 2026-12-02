@@ -1,0 +1,12 @@
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: broken-secret
+  namespace: default
+spec:
+  # No refreshInterval
+  # No secretStoreRef
+  target:
+    name: my-secret
+    creationPolicy: Orphan  # Bad: orphaned secrets
+  # No data or dataFrom
