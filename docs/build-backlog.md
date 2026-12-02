@@ -216,3 +216,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B104 | Service endpoint troubleshooter: selector, readiness, ports | cka/troubleshooting/17-service-endpoints | written |
 | B105 | Node NotReady analyzer: kubelet, pressure, CNI | cka/troubleshooting/18-node-notready | written |
 | B106 | Ingress troubleshooter: backend, TLS, IngressClass | cka/services-networking/ingress-troubleshooter | written |
+| B107 | ETCD health checker: quorum, alarms, backup/restore | cka/cluster-admin/17-etcd-health | written |
