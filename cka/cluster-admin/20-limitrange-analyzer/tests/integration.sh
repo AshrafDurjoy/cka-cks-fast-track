@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+set -euo pipefail; cd "$(dirname "$0")/.."; python3 limitrange_analyzer.py >/dev/null && echo "PASS"
