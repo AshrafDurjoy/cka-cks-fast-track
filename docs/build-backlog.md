@@ -215,3 +215,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B103 | Pod Pending analyzer: resources, selectors, taints, PVC | cka/troubleshooting/16-pending-pod | written |
 | B104 | Service endpoint troubleshooter: selector, readiness, ports | cka/troubleshooting/17-service-endpoints | written |
 | B105 | Node NotReady analyzer: kubelet, pressure, CNI | cka/troubleshooting/18-node-notready | written |
+| B106 | Ingress troubleshooter: backend, TLS, IngressClass | cka/services-networking/ingress-troubleshooter | written |
