@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: bad-limits
+  namespace: prod
+spec:
+  limits:
+  - type: Container
+    max:
+      cpu: "2"
+      memory: "2Gi"
+    # Missing default and defaultRequest
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: almost-full
+  namespace: prod
+spec:
+  hard:
+    requests.cpu: "10"
+    requests.memory: "20Gi"
+status:
+  hard:
+    requests.cpu: "10"
+    requests.memory: "20Gi"
+  used:
+    requests.cpu: "9"  # 90% usage
+    requests.memory: "18Gi"  # 90% usage
