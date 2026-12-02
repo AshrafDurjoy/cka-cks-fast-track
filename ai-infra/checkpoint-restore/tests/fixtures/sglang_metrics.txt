@@ -1,0 +1,23 @@
+# HELP sglang:num_running_req Number of running requests
+# TYPE sglang:num_running_req gauge
+sglang:num_running_req{model_name="meta-llama/Llama-3.1-8B-Instruct"} 4
+# HELP sglang:num_waiting_req Number of waiting requests
+# TYPE sglang:num_waiting_req gauge
+sglang:num_waiting_req{model_name="meta-llama/Llama-3.1-8B-Instruct"} 1
+# HELP sglang:gen_throughput Generation throughput (tokens/s)
+# TYPE sglang:gen_throughput gauge
+sglang:gen_throughput{model_name="meta-llama/Llama-3.1-8B-Instruct"} 2500.5
+# HELP sglang:token_usage Token usage percentage (similar to KV cache)
+# TYPE sglang:token_usage gauge
+sglang:token_usage{model_name="meta-llama/Llama-3.1-8B-Instruct"} 0.38
+# Synthetic metric for testing: total GPU memory in bytes
+# HELP sglang:gpu_memory_bytes Total GPU memory allocated
+# TYPE sglang:gpu_memory_bytes gauge
+sglang:gpu_memory_bytes{model_name="meta-llama/Llama-3.1-8B-Instruct"} 21474836480
+# Synthetic metric: KV cache memory in bytes
+# HELP sglang:kv_cache_memory_bytes KV cache memory allocated
+# TYPE sglang:kv_cache_memory_bytes gauge
+sglang:kv_cache_memory_bytes{model_name="meta-llama/Llama-3.1-8B-Instruct"} 6442450944
+# HELP sglang:cache_hit_rate RadixAttention cache hit rate
+# TYPE sglang:cache_hit_rate gauge
+sglang:cache_hit_rate{model_name="meta-llama/Llama-3.1-8B-Instruct"} 0.72

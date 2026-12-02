@@ -1,0 +1,35 @@
+# HELP vllm:gpu_cache_usage_perc GPU KV-cache usage percentage
+# TYPE vllm:gpu_cache_usage_perc gauge
+vllm:gpu_cache_usage_perc{model_name="Qwen/Qwen2.5-7B-Instruct"} 0.42
+# HELP vllm:num_requests_running Number of requests currently being processed
+# TYPE vllm:num_requests_running gauge
+vllm:num_requests_running{model_name="Qwen/Qwen2.5-7B-Instruct"} 8
+# HELP vllm:num_requests_waiting Number of requests waiting in the queue
+# TYPE vllm:num_requests_waiting gauge
+vllm:num_requests_waiting{model_name="Qwen/Qwen2.5-7B-Instruct"} 2
+# HELP vllm:gpu_prefix_cache_hit_rate GPU prefix cache hit rate
+# TYPE vllm:gpu_prefix_cache_hit_rate gauge
+vllm:gpu_prefix_cache_hit_rate{model_name="Qwen/Qwen2.5-7B-Instruct"} 0.65
+# HELP vllm:num_preemptions_total Number of preemptions
+# TYPE vllm:num_preemptions_total counter
+vllm:num_preemptions_total{model_name="Qwen/Qwen2.5-7B-Instruct"} 12
+# HELP vllm:prompt_tokens_total Total prompt tokens processed
+# TYPE vllm:prompt_tokens_total counter
+vllm:prompt_tokens_total{model_name="Qwen/Qwen2.5-7B-Instruct"} 1250000
+# HELP vllm:generation_tokens_total Total generation tokens processed
+# TYPE vllm:generation_tokens_total counter
+vllm:generation_tokens_total{model_name="Qwen/Qwen2.5-7B-Instruct"} 450000
+# HELP vllm:cache_config_num_gpu_blocks Number of GPU blocks allocated for KV cache
+# TYPE vllm:cache_config_num_gpu_blocks gauge
+vllm:cache_config_num_gpu_blocks{model_name="Qwen/Qwen2.5-7B-Instruct"} 2048
+# HELP vllm:cache_config_num_cpu_blocks Number of CPU blocks allocated for KV cache
+# TYPE vllm:cache_config_num_cpu_blocks gauge
+vllm:cache_config_num_cpu_blocks{model_name="Qwen/Qwen2.5-7B-Instruct"} 512
+# Synthetic metric for testing: total GPU memory in bytes
+# HELP vllm:gpu_memory_bytes Total GPU memory allocated
+# TYPE vllm:gpu_memory_bytes gauge
+vllm:gpu_memory_bytes{model_name="Qwen/Qwen2.5-7B-Instruct"} 17179869184
+# Synthetic metric: KV cache memory in bytes (2048 blocks * 2MB per block)
+# HELP vllm:kv_cache_memory_bytes KV cache memory allocated
+# TYPE vllm:kv_cache_memory_bytes gauge
+vllm:kv_cache_memory_bytes{model_name="Qwen/Qwen2.5-7B-Instruct"} 4294967296
