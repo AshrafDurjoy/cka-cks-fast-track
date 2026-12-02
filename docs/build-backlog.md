@@ -217,3 +217,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B105 | Node NotReady analyzer: kubelet, pressure, CNI | cka/troubleshooting/18-node-notready | written |
 | B106 | Ingress troubleshooter: backend, TLS, IngressClass | cka/services-networking/ingress-troubleshooter | written |
 | B107 | ETCD health checker: quorum, alarms, backup/restore | cka/cluster-admin/17-etcd-health | written |
+| B108 | RBAC troubleshooter: 403 Forbidden, bindings, verbs | security/rbac-troubleshooter | written |

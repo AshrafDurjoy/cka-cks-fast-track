@@ -129,3 +129,4 @@ Angles to rotate through: job ads (labs, neoclouds, trading, banks), CNCF and Ku
 | 2026-12-02 | 81 | Node NotReady (3h loop, cycle 10) | Kubernetes node notready kubelet troubleshooting 2024 | B105 added |
 | 2026-12-02 | 82 | Ingress (3h loop, cycle 11) | Kubernetes Ingress troubleshooting 503 404 2024 | B106 added |
 | 2026-12-02 | 83 | ETCD health (3h loop, cycle 12) | Kubernetes etcd health check backup restore 2024 | B107 added |
+| 2026-12-02 | 84 | RBAC (3h loop, cycle 13) | Kubernetes RBAC troubleshooting forbidden 403 2024 | B108 added |
