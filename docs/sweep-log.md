@@ -133,3 +133,22 @@ Angles to rotate through: job ads (labs, neoclouds, trading, banks), CNCF and Ku
 | 2026-12-02 | 85 | PVC binding (3h loop, cycle 14) | Kubernetes PVC pending troubleshooting volume claim 2024 | B109 added |
 | 2026-12-02 | 86 | DNS (3h loop, cycle 15) | Kubernetes DNS troubleshooting CoreDNS resolving 2024 | B110 added |
 | 2026-12-02 | 87 | ImagePull (3h loop, cycle 16) | Kubernetes ImagePullBackOff ErrImagePull troubleshooting 2024 | B111 added |
+| 2026-07-14 | B112 | CrashLoopBackOff troubleshooter | 14 unit + 3 shell | pass |
+| 2026-07-14 | B113 | Certificate/TLS troubleshooter | 14 unit + 3 shell | pass |
+| 2026-07-14 | B114 | Container runtime troubleshooter | 14 unit + 3 shell | pass |
+| 2026-07-14 | B115 | API Server health checker | 14 unit + 3 shell | pass |
+| 2026-07-14 | B116 | Scheduler troubleshooter | 12 unit + 3 shell | pass |
+| 2026-07-14 | B117 | Kubelet troubleshooter | 11 unit + 3 shell | pass |
+| 2026-07-14 | B118 | Node Conditions analyzer | 8 unit + 3 shell | pass |
+| 2026-07-14 | B119 | Static Pod troubleshooter | 8 unit + 3 shell | pass |
+| 2026-07-14 | B120 | CoreDNS troubleshooter | 6 unit + 3 shell | pass |
+| 2026-07-14 | B121 | ConfigMap/Secret troubleshooter | 6 unit + 3 shell | pass |
+| 2026-07-14 | B122 | Job/CronJob troubleshooter | 7 unit + 3 shell | pass |
+| 2026-07-14 | B123 | Deployment rollback | 5 unit + 3 shell | pass |
+| 2026-07-14 | B124 | ServiceAccount troubleshooter | 5 unit + 3 shell | pass |
+| 2026-07-14 | B125 | PSA analyzer | 5 unit + 3 shell | pass |
+| 2026-07-14 | B126 | IngressClass analyzer | 3 unit + 3 shell | pass |
+| 2026-07-14 | B127 | StorageClass analyzer | 3 unit + 3 shell | pass |
+| 2026-07-14 | B128 | VolumeSnapshot analyzer | 3 unit + 3 shell | pass |
+| 2026-12-02 | B130 | LimitRange analyzer | 3 unit + 3 shell | pass |
+| 2026-12-02 | B131 | ResourceQuota analyzer | 2 unit + 3 shell | pass |

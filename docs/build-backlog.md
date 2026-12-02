@@ -221,3 +221,22 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B109 | PVC troubleshooter: binding, capacity, accessModes | cka/storage/pvc-troubleshooter | written |
 | B110 | DNS troubleshooter: CoreDNS, resolv.conf, ndots | cka/networking/dns-troubleshooter | written |
 | B111 | ImagePull troubleshooter: ErrImagePull, auth, rate limit | cka/workloads/13-imagepull-troubleshooter | written |
+| B112 | CrashLoopBackOff troubleshooter: exit codes, OOMKilled, signals | cka/workloads/14-crashloop-troubleshooter | written |
+| B113 | Certificate/TLS troubleshooter: kubeadm certs, x509 errors | cka/cluster-admin/18-cert-troubleshooter | written |
+| B114 | Container runtime troubleshooter: containerd, CRI, crictl | cka/troubleshooting/19-container-runtime | written |
+| B115 | API Server health checker: livez, readyz, healthz | cka/cluster-admin/19-apiserver-health | written |
+| B116 | Scheduler troubleshooter: FailedScheduling, Pending pods | cka/troubleshooting/20-scheduler | written |
+| B117 | Kubelet troubleshooter: systemd, certs, API, CNI | cka/troubleshooting/21-kubelet | written |
+| B118 | Node Conditions analyzer: Ready, Pressure, NetworkUnavailable | cka/troubleshooting/22-node-conditions | written |
+| B119 | Static Pod troubleshooter: manifests, YAML, control plane | cka/troubleshooting/23-static-pods | written |
+| B120 | CoreDNS troubleshooter: pods, service, Corefile | cka/services-networking/coredns-troubleshooter | written |
+| B121 | ConfigMap/Secret troubleshooter: not found, key, RBAC | cka/workloads/15-configmap-secret-troubleshooter | written |
+| B122 | Job/CronJob troubleshooter: backoffLimit, deadline, suspended | cka/workloads/16-job-cronjob-troubleshooter | written |
+| B123 | Deployment rollback troubleshooter | cka/workloads/17-deployment-rollback | written |
+| B124 | ServiceAccount troubleshooter: token, RBAC | security/serviceaccount-troubleshooter | written |
+| B125 | Pod Security Admission analyzer: levels, modes | security/psa-analyzer | written |
+| B126 | IngressClass analyzer: default class, controller | cka/services-networking/ingressclass-analyzer | written |
+| B127 | StorageClass analyzer: provisioner, reclaimPolicy | cka/storage/storageclass-analyzer | written |
+| B128 | VolumeSnapshot analyzer: readyToUse, source PVC | cka/storage/volumesnapshot-analyzer | written |
+| B130 | LimitRange analyzer: defaults, types | cka/cluster-admin/20-limitrange-analyzer | written |
+| B131 | ResourceQuota analyzer: usage percent, scopes | cka/cluster-admin/21-resourcequota-analyzer | written |
