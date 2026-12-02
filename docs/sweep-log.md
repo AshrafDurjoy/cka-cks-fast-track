@@ -125,3 +125,4 @@ Angles to rotate through: job ads (labs, neoclouds, trading, banks), CNCF and Ku
 | 2026-12-02 | 77 | NetworkPolicy analyzer (3h loop, cycle 6) | Kubernetes NetworkPolicy troubleshooting egress ingress rules 2026 | B101 added |
 | 2026-12-02 | 78 | HPA scaling lag (3h loop, cycle 7) | Kubernetes HPA scaling lag cold start latency 2026 | B102 added |
 | 2026-12-02 | 79 | Pod Pending (3h loop, cycle 8) | Kubernetes pod stuck Pending scheduling troubleshooting 2026 | B103 added |
+| 2026-12-02 | 80 | Service endpoints (3h loop, cycle 9) | Kubernetes Service endpoints selector debugging 2026 | B104 added |

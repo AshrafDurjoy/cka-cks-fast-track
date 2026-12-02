@@ -213,3 +213,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B101 | NetworkPolicy analyzer: default deny, DNS egress, isolation | security/networkpolicy | written |
 | B102 | HPA scaling lag analyzer: estimates lag, cold start, recommendations | ai-infra/hpa-analyzer | written |
 | B103 | Pod Pending analyzer: resources, selectors, taints, PVC | cka/troubleshooting/16-pending-pod | written |
+| B104 | Service endpoint troubleshooter: selector, readiness, ports | cka/troubleshooting/17-service-endpoints | written |
