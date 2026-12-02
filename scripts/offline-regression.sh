@@ -33,6 +33,7 @@ run "unittest distsys/tests" python3 -m unittest discover -s distsys/tests -t di
 while IFS= read -r f; do
   case "$f" in
     ./coding/tests/* | ./distsys/tests/* | ./tools/python/tests/* | ./tools/tests/* | ./gitops/tests/*) continue ;;
+    ./ui/tests/test_app.py) continue ;; # needs streamlit; run with `make ui-test`, a skip here would count as a pass
   esac
   run "python3 ${f#./}" python3 "$f"
 done < <(find . -path ./.git -prune -o -name 'test_*.py' -print | sort)
