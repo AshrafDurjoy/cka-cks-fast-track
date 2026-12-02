@@ -208,3 +208,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | 2026-12-01 | B70: GPU scheduler bake-off, trace, simulator, replay, kwok fleet, design 24, six-level map (parts b73640e, 4ce7188, 78e5a67) | 691f1bd |
 | 2026-12-01 | B71: platform metrics, DORA four keys, adoption, git reader, weekly report, dashboard JSON, six-level map (parts fa94bc2, b4cd805) | ac7dc0d |
 | 2026-12-01 | B72: dependency and CI-host defence, checker, fixtures, incident drill, six-level map | see git log |
+| B99 | PDB scale-down blocker: finds PDBs blocking Cluster Autoscaler | cka/cluster-admin/15-pdb-scale-blocker | written |
