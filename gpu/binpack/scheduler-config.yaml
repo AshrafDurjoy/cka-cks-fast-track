@@ -1,0 +1,21 @@
+# A second scheduler profile that packs GPU pods onto the fullest node that fits. Status: not run.
+# Pods opt in with spec.schedulerName: gpu-pack. API version and field names from memory (not checked).
+# kind: pass it to the control plane with a kubeadm patch (README); EKS cannot change kube-scheduler config,
+# so there you run this as a second scheduler Deployment.
+apiVersion: kubescheduler.config.k8s.io/v1
+kind: KubeSchedulerConfiguration
+profiles:
+  - schedulerName: default-scheduler
+  - schedulerName: gpu-pack
+    pluginConfig:
+      - name: NodeResourcesFit
+        args:
+          scoringStrategy:
+            type: MostAllocated
+            resources:
+              - name: nvidia.com/gpu
+                weight: 10
+              - name: cpu
+                weight: 1
+              - name: memory
+                weight: 1

@@ -1,0 +1,6 @@
+# ansible-lint settings. Status: not run.
+profile: production
+exclude_paths:
+  - roles/k8s_node/molecule/
+skip_list:
+  - command-instead-of-shell   # the two shell tasks need pipes and set -o pipefail

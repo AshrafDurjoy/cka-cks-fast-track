@@ -1,0 +1,70 @@
+# Namespace, quota, default-deny network policy, Deployment and Service for the new service.
+# The image is set by CI to a digest. Status: not run.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ${{ values.name }}
+  labels:
+    team: ${{ values.team }}
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: default
+  namespace: ${{ values.name }}
+spec:
+  hard: {requests.cpu: "2", requests.memory: 4Gi, pods: "20"}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: ${{ values.name }}
+spec:
+  podSelector: {}
+  policyTypes: [Ingress]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${{ values.name }}
+  namespace: ${{ values.name }}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: ${{ values.name }}}}
+  template:
+    metadata:
+      labels:
+        app: ${{ values.name }}
+        team: ${{ values.team }}
+        cost-centre: ${{ values.costCentre }}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: app
+          image: ghcr.io/ashrafdurjoy/${{ values.name }}:replaced-by-ci
+          ports: [{containerPort: 8080, name: http}]
+          readinessProbe:
+            httpGet: {path: /, port: http}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 128Mi}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ${{ values.name }}
+  namespace: ${{ values.name }}
+spec:
+  selector: {app: ${{ values.name }}}
+  ports: [{name: http, port: 80, targetPort: http}]

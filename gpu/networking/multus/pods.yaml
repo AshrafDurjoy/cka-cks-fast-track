@@ -1,0 +1,33 @@
+# Two "rank" pods on the same kind node, each with eth0 (cluster network) and net1 (fabric).
+# Same node because a bridge is node-local; real RDMA fabrics span nodes. Status: not run.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: rank-0
+  namespace: gpu-networking
+  labels: {app: ranks}
+  annotations:
+    k8s.v1.cni.cncf.io/networks: fabric
+spec:
+  nodeSelector: {kubernetes.io/hostname: cka-control-plane}
+  containers:
+    - name: c
+      image: busybox:1.36.1
+      command: ["sleep", "3600"]
+      securityContext: {capabilities: {add: ["NET_RAW"]}}
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: rank-1
+  namespace: gpu-networking
+  labels: {app: ranks}
+  annotations:
+    k8s.v1.cni.cncf.io/networks: fabric
+spec:
+  nodeSelector: {kubernetes.io/hostname: cka-control-plane}
+  containers:
+    - name: c
+      image: busybox:1.36.1
+      command: ["sleep", "3600"]
+      securityContext: {capabilities: {add: ["NET_RAW"]}}

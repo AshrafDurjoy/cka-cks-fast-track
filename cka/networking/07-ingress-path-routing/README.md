@@ -3,6 +3,8 @@
 Lab: kind-cka
 Status: not run
 
+Note: the community ingress-nginx controller used here was announced as retired on 11 Nov 2025 and its repository was archived in March 2026 (search snippets, pages not opened). This lab still teaches the Ingress API, which the exam covers, and a lab cluster that is deleted afterwards is not exposed. Do not copy this controller into a real cluster. For the move to Gateway API see `cka/networking/12-ingress-to-gateway/`.
+
 ## Scenario
 
 `setup.sh` installs the ingress-nginx controller (pinned `controller-v1.12.1`, kind provider manifest) and creates, in namespace `cka-net-07`, Services `alpha` and `beta` (port 80, http-echo replying `alpha-ok` and `beta-ok`) and a `client` pod.

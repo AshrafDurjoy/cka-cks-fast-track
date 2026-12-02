@@ -30,6 +30,7 @@ LAB_LIVE=1 SCENARIO_GLOB='cka/troubleshooting/*' bats tests/scenarios.bats   # s
 | 13 | NetworkPolicy allow rule with a label typo | kind, CNI must enforce policy | 4 |
 | 14 | PVC Pending on a missing StorageClass | kind | 6 |
 | 15 | Pin a model to the GPU node (label and taint) | kind, touches a node | 6 |
+| 16 | kubectl debug: ephemeral container on a pod with no shell, and a CrashLoopBackOff copy | kind | 8 |
 
 Top-down loop for each one:
 1. Read the README Solution and Explanation. Run `solution.sh` once and watch it work.

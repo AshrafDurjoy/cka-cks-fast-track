@@ -18,3 +18,5 @@ Order on day 5:
 3. Write one new rule from a blank file, run the tests, apply it.
 
 Grafana's password in `values-kind.yaml` is a local-only placeholder. Never expose Grafana or Prometheus beyond a port-forward.
+
+- `rule-lint/` (B91): checks alert rule files for patterns that parse but misfire. Offline. Run it before you load rules.

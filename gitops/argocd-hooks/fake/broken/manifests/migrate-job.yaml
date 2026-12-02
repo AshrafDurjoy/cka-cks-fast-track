@@ -1,0 +1,14 @@
+# Planted fault: a schema migration that is an ordinary Job, so nothing orders it before the Deployment.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-migrate
+  namespace: shop
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: busybox:1.36.1
+          command: ["sh", "-c", "echo running schema migration"]

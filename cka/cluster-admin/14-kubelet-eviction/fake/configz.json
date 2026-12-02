@@ -1,0 +1,2 @@
+{"kubeletconfig": {"kubeReserved": {"memory": "1Gi"}, "systemReserved": {"memory": "1Gi"},
+ "evictionHard": {"memory.available": "100Mi", "nodefs.available": "10%"}}}

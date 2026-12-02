@@ -1,0 +1,76 @@
+# Predictive scaling lab on kind (namespace predictive-lab): the CPU stand-in server from
+# ai-infra/vllm-upgrade/cpu-demo, a KEDA ScaledObject with a weekday-morning cron window started 10
+# minutes early plus a CPU trigger for surprises, and a warm pool of low-priority placeholder pods that
+# hold room and are preempted when real replicas arrive. Status: not run.
+apiVersion: v1
+kind: Namespace
+metadata: {name: predictive-lab}
+---
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata: {name: warm-pool}
+value: -10
+preemptionPolicy: Never
+globalDefault: false
+description: Placeholder pods that hold capacity and are evicted first.
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: warm-pool, namespace: predictive-lab}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: warm-pool}}
+  template:
+    metadata: {labels: {app: warm-pool}}
+    spec:
+      priorityClassName: warm-pool
+      terminationGracePeriodSeconds: 0
+      containers:
+        - name: pause
+          image: registry.k8s.io/pause:3.10
+          resources:
+            requests: {cpu: 500m, memory: 256Mi}
+            limits: {memory: 256Mi}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: server, namespace: predictive-lab}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: server}}
+  template:
+    metadata: {labels: {app: server}}
+    spec:
+      containers:
+        - name: server
+          image: python:3.12.8-slim
+          command: ["python3", "/code/server.py"]
+          env: [{name: DELAY_MS, value: "20"}]
+          ports: [{containerPort: 8000}]
+          readinessProbe: {httpGet: {path: /health, port: 8000}}
+          resources:
+            requests: {cpu: 500m, memory: 128Mi}
+            limits: {memory: 256Mi}
+          volumeMounts: [{name: code, mountPath: /code}]
+      volumes:
+        - name: code
+          configMap: {name: server-code}
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: {name: server, namespace: predictive-lab}
+spec:
+  scaleTargetRef: {name: server}
+  minReplicaCount: 1
+  maxReplicaCount: 8
+  cooldownPeriod: 300
+  triggers:
+    - type: cron
+      metadata:
+        timezone: Europe/London
+        start: "50 8 * * 1-5"
+        end: "0 12 * * 1-5"
+        desiredReplicas: "6"
+    - type: cpu
+      metricType: Utilization
+      metadata: {value: "70"}

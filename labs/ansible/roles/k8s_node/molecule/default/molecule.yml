@@ -1,0 +1,25 @@
+# Status: not run. Driver and platform keys from memory of Molecule 6 (not checked).
+# Run: cd labs/ansible/roles/k8s_node && molecule test   (needs Docker via Colima, pulls ubuntu:24.04)
+driver:
+  name: docker
+platforms:
+  - name: k8s-node-test
+    image: ubuntu:24.04
+    pre_build_image: false
+    command: sleep infinity
+provisioner:
+  name: ansible
+  inventory:
+    host_vars:
+      k8s-node-test:
+        k8s_node_in_container: true
+scenario:
+  test_sequence:
+    - destroy
+    - create
+    - converge
+    - idempotence
+    - verify
+    - destroy
+verifier:
+  name: ansible

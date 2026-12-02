@@ -1,0 +1,7 @@
+# Status: not run. Matches labs/versions.env KUBEADM_MINOR.
+k8s_node_minor: "1.36"
+k8s_node_in_container: false   # true in Molecule: skip steps a container cannot do (swap, modprobe, sysctl -p, services)
+k8s_node_sysctls:
+  net.ipv4.ip_forward: 1
+  net.bridge.bridge-nf-call-iptables: 1
+  net.bridge.bridge-nf-call-ip6tables: 1

@@ -1,0 +1,17 @@
+# Fixed: SyncFail is the phase that runs when a sync fails.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: notify-team
+  namespace: shop
+  annotations:
+    argocd.argoproj.io/hook: SyncFail
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: notify
+          image: busybox:1.36.1
+          command: ["sh", "-c", "echo sync failed, telling the team"]

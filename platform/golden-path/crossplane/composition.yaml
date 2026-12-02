@@ -1,0 +1,47 @@
+# Composition for TeamSpace. Crossplane v2 composes plain Kubernetes objects directly (no
+# provider-kubernetes Object wrapper). Status: not run. Field names from memory, not checked.
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+  name: teamspace
+spec:
+  compositeTypeRef:
+    apiVersion: platform.ashrafdurjoy.dev/v1alpha1
+    kind: TeamSpace
+  mode: Pipeline
+  pipeline:
+    - step: patch-and-transform
+      functionRef:
+        name: function-patch-and-transform
+      input:
+        apiVersion: pt.fn.crossplane.io/v1beta1
+        kind: Resources
+        resources:
+          - name: namespace
+            base:
+              apiVersion: v1
+              kind: Namespace
+              metadata:
+                labels:
+                  pod-security.kubernetes.io/enforce: restricted
+            patches:
+              - {type: FromCompositeFieldPath, fromFieldPath: metadata.name, toFieldPath: metadata.name}
+              - {type: FromCompositeFieldPath, fromFieldPath: spec.team, toFieldPath: "metadata.labels[team]"}
+              - {type: FromCompositeFieldPath, fromFieldPath: spec.costCentre, toFieldPath: "metadata.labels[cost-centre]"}
+          - name: quota
+            base:
+              apiVersion: v1
+              kind: ResourceQuota
+              metadata: {name: default}
+              spec: {hard: {pods: "50"}}
+            patches:
+              - {type: FromCompositeFieldPath, fromFieldPath: metadata.name, toFieldPath: metadata.namespace}
+              - {type: FromCompositeFieldPath, fromFieldPath: spec.cpu, toFieldPath: "spec.hard[requests.cpu]"}
+          - name: default-deny
+            base:
+              apiVersion: networking.k8s.io/v1
+              kind: NetworkPolicy
+              metadata: {name: default-deny-ingress}
+              spec: {podSelector: {}, policyTypes: [Ingress]}
+            patches:
+              - {type: FromCompositeFieldPath, fromFieldPath: metadata.name, toFieldPath: metadata.namespace}

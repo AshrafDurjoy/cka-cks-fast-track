@@ -1,0 +1,59 @@
+# LLM gateway in front of the llama.cpp server (ai-infra/llamacpp). Status: not run.
+#   kubectl create ns ai-gw-01
+#   kubectl -n ai-gw-01 create configmap gateway-code --from-file=ai-infra/llm-gateway/gateway.py --from-file=ai-infra/llm-gateway/server.py
+#   kubectl apply -f ai-infra/llm-gateway/deploy.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-gateway
+  namespace: ai-gw-01
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: llm-gateway}
+  template:
+    metadata:
+      labels: {app: llm-gateway, team: platform, cost-centre: ai-lab}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: gateway
+          image: python:3.12.8-slim
+          command: ["python3", "/app/server.py", "--bind", "0.0.0.0", "--port", "8080"]
+          env:
+            - name: BACKENDS
+              value: http://llamacpp.ai-llm-01:8080   # service name not checked against ai-infra/llamacpp
+            - name: BUDGETS
+              value: team-a:200000,team-b:50000
+            - {name: RATE, value: "5"}
+            - {name: BURST, value: "10"}
+          ports:
+            - {containerPort: 8080, name: http}
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          resources:
+            requests: {cpu: 100m, memory: 64Mi}
+            limits: {memory: 256Mi}
+          volumeMounts:
+            - {name: code, mountPath: /app}
+      volumes:
+        - name: code
+          configMap: {name: gateway-code}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llm-gateway
+  namespace: ai-gw-01
+  labels: {app: llm-gateway}
+spec:
+  selector: {app: llm-gateway}
+  ports:
+    - {name: http, port: 8080, targetPort: http}

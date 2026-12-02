@@ -48,6 +48,10 @@ for tool in limactl kubectl; do
   command -v "$tool" >/dev/null || { echo "$tool not found. Run scripts/bootstrap-mac.sh first." >&2; exit 1; }
 done
 
+# shellcheck source=../../lib/resources.sh
+source "$LAB_DIR/../../lib/resources.sh"
+require_resources 9500 25 "kubeadm lab (2 Lima VMs, 8 GiB)"
+
 on() { "$SSH" "$1" -- bash -s; }
 
 ensure_vm() {

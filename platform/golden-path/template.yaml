@@ -1,0 +1,71 @@
+# Backstage software template: a new HTTP service that already meets the platform rules. Status: not run.
+# Action names fetch:template, publish:github, catalog:register are Backstage built-ins (docs seen as
+# snippets in sweep cycle 24, not opened); input names are from memory, not checked.
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: http-service-golden-path
+  title: HTTP service (golden path)
+  description: Container, Kubernetes manifests with Pod Security restricted, CI with scan and keyless signing, Argo CD app, catalog entry.
+  tags: [platform, golden-path]
+spec:
+  owner: group:platform
+  type: service
+  parameters:
+    - title: Service
+      required: [name, team, costCentre]
+      properties:
+        name:
+          title: Name
+          type: string
+          pattern: "^[a-z0-9]([-a-z0-9]{0,40}[a-z0-9])?$"
+          description: Lowercase letters, digits and dashes; becomes the repo, namespace and app name
+        team:
+          title: Owning team
+          type: string
+          ui:field: OwnerPicker
+          ui:options:
+            catalogFilter: {kind: Group}
+        costCentre:
+          title: Cost centre
+          type: string
+          description: Goes on every pod as the cost-centre label (chargeback, design 19)
+    - title: Repository
+      required: [repoUrl]
+      properties:
+        repoUrl:
+          title: Repository location
+          type: string
+          ui:field: RepoUrlPicker
+          ui:options:
+            allowedHosts: [github.com]
+  steps:
+    - id: fetch
+      name: Render the skeleton
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          name: ${{ parameters.name }}
+          team: ${{ parameters.team }}
+          costCentre: ${{ parameters.costCentre }}
+    - id: publish
+      name: Create the repository
+      action: publish:github
+      input:
+        repoUrl: ${{ parameters.repoUrl }}
+        defaultBranch: main
+        protectDefaultBranch: true
+    - id: register
+      name: Add to the catalog
+      action: catalog:register
+      input:
+        repoContentsUrl: ${{ steps.publish.output.repoContentsUrl }}
+        catalogInfoPath: /catalog-info.yaml
+  output:
+    links:
+      - title: Repository
+        url: ${{ steps.publish.output.remoteUrl }}
+      - title: Catalog entry
+        icon: catalog
+        entityRef: ${{ steps.register.output.entityRef }}

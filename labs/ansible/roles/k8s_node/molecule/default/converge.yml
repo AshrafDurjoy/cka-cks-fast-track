@@ -1,0 +1,10 @@
+# Status: not run.
+- name: Converge
+  hosts: all
+  become: true
+  pre_tasks:
+    - name: Python and apt cache for a bare image
+      ansible.builtin.raw: test -e /usr/bin/python3 || (apt-get update && apt-get install -y python3)
+      changed_when: false
+  roles:
+    - role: k8s_node

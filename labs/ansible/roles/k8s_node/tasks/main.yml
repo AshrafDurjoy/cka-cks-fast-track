@@ -1,0 +1,86 @@
+# Prepare an Ubuntu node for kubeadm. Idempotent. Status: not run.
+- name: Swap off now
+  ansible.builtin.command: swapoff -a
+  when: not k8s_node_in_container and ansible_swaptotal_mb | default(0) | int > 0
+  changed_when: true
+
+- name: Swap off at boot
+  ansible.builtin.replace:
+    path: /etc/fstab
+    regexp: '^([^#].*\sswap\s.*)$'
+    replace: '# \1'
+  when: not k8s_node_in_container
+
+- name: Kernel modules load at boot
+  ansible.builtin.copy:
+    dest: /etc/modules-load.d/kubernetes.conf
+    content: "overlay\nbr_netfilter\n"
+    mode: "0644"
+
+- name: Kernel modules load now
+  community.general.modprobe:
+    name: "{{ item }}"
+    state: present
+  loop: [overlay, br_netfilter]
+  when: not k8s_node_in_container
+
+- name: Sysctls for pod networking
+  ansible.builtin.copy:
+    dest: /etc/sysctl.d/99-kubernetes.conf
+    content: |
+      {% for k, v in k8s_node_sysctls.items() %}
+      {{ k }} = {{ v }}
+      {% endfor %}
+    mode: "0644"
+  notify: Apply sysctls
+
+- name: Packages for the repo and containerd
+  ansible.builtin.apt:
+    name: [apt-transport-https, ca-certificates, curl, gpg, containerd]
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: containerd default config
+  ansible.builtin.shell: |
+    set -o pipefail
+    mkdir -p /etc/containerd
+    containerd config default > /etc/containerd/config.toml
+  args:
+    creates: /etc/containerd/config.toml
+    executable: /bin/bash
+
+- name: containerd uses the systemd cgroup driver
+  ansible.builtin.replace:
+    path: /etc/containerd/config.toml
+    regexp: 'SystemdCgroup = false'
+    replace: 'SystemdCgroup = true'
+  notify: Restart containerd
+
+- name: Kubernetes apt key
+  ansible.builtin.shell: |
+    set -o pipefail
+    mkdir -p /etc/apt/keyrings
+    curl -fsSL https://pkgs.k8s.io/core:/stable:/v{{ k8s_node_minor }}/deb/Release.key | gpg --dearmor -o /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+  args:
+    creates: /etc/apt/keyrings/kubernetes-apt-keyring.gpg
+    executable: /bin/bash
+
+- name: Kubernetes apt source pinned to one minor
+  ansible.builtin.copy:
+    dest: /etc/apt/sources.list.d/kubernetes.list
+    content: "deb [signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/v{{ k8s_node_minor }}/deb/ /\n"
+    mode: "0644"
+
+- name: kubeadm, kubelet and kubectl
+  ansible.builtin.apt:
+    name: [kubeadm, kubelet, kubectl]
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Hold them so apt upgrade cannot move the cluster version
+  ansible.builtin.dpkg_selections:
+    name: "{{ item }}"
+    selection: hold
+  loop: [kubeadm, kubelet, kubectl]

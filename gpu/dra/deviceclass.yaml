@@ -1,0 +1,10 @@
+# A class of devices from one driver. On a real cluster the driver usually creates this.
+# Status: not run. Driver name matches the Kubernetes example DRA driver (not checked).
+apiVersion: resource.k8s.io/v1
+kind: DeviceClass
+metadata:
+  name: gpu.example.com
+spec:
+  selectors:
+    - cel:
+        expression: device.driver == "gpu.example.com"

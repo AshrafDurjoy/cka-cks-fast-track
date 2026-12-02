@@ -24,6 +24,7 @@ Status: not run. Standard library only. Python appears in 14 of the 20 counted a
 | `graphs.py` | count_islands, apply_order, fewest_hops | BFS, topological sort |
 | `heaps.py` | k_largest, merge_sorted, schedule | least item first |
 | `infra_parsing.py` | count_levels, status_summary, not_ready_pods, overlapping_cidrs, semver_sort | practical scripting round |
+| `gpu_scheduler.py` | Cluster.submit (best fit), minimal preemption, finish, utilisation | object-oriented design round (reported AI infra question) |
 
 Tests: `coding/tests/test_basics.py`, `test_algorithms.py`, `test_infra_parsing.py`.
 

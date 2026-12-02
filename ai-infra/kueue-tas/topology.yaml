@@ -1,0 +1,49 @@
+# TAS admin objects. CHECKED (Kueue TAS concepts page, opened sweep cycle 50): a Topology plus a
+# ResourceFlavor (kueue.x-k8s.io/v1beta2) that names it in spec.topologyName enables TAS; levels in a
+# Job annotation must exist in Topology.spec.levels; a ClusterQueue whose flavors all set topologyName is
+# TAS-only. NOT CHECKED: the Topology apiVersion and the levels[].nodeLabel field name. Status: not run.
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: Topology
+metadata:
+  name: lab
+spec:
+  levels:
+    - nodeLabel: lab.example.com/topology-block
+    - nodeLabel: lab.example.com/topology-rack
+    - nodeLabel: kubernetes.io/hostname
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ResourceFlavor
+metadata:
+  name: tas-flavor
+spec:
+  nodeLabels:
+    lab.example.com/tas-node: "true"
+  topologyName: lab
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata:
+  name: tas-cq
+spec:
+  namespaceSelector: {}
+  resourceGroups:
+    - coveredResources: [cpu, memory]
+      flavors:
+        - name: tas-flavor
+          resources:
+            - {name: cpu, nominalQuota: 8}
+            - {name: memory, nominalQuota: 8Gi}
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kueue-tas
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: LocalQueue
+metadata:
+  name: tas
+  namespace: kueue-tas
+spec:
+  clusterQueue: tas-cq

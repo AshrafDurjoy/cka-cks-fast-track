@@ -1,0 +1,33 @@
+# Prometheus rules for idle GPUs and team GPU hours. Uses SM activity, not GPU_UTIL, and the exported_*
+# labels that hold the workload when dcgm-exporter is scraped without honor_labels. Profiling metrics
+# must be enabled in the exporter's collector config. Metric and label names not checked. Status: not run.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: gpu-idle
+  namespace: monitoring
+  labels:
+    release: kps
+spec:
+  groups:
+    - name: gpu-idle
+      rules:
+        - record: team:gpu_allocated:count
+          expr: count by (team) (DCGM_FI_PROF_SM_ACTIVE)
+        - record: team:gpu_used:sum
+          expr: sum by (team) (DCGM_FI_PROF_SM_ACTIVE)
+        - alert: GPUIdleHour
+          expr: max_over_time(DCGM_FI_PROF_SM_ACTIVE{exported_pod!=""}[1h]) < 0.05
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "GPU for {{ $labels.exported_namespace }}/{{ $labels.exported_pod }} idle for an hour"
+            runbook: finops/gpu-idle/README.md (python3 finops/gpu-idle/report.py)
+        - alert: TeamGPUWasteHigh
+          expr: (team:gpu_allocated:count - team:gpu_used:sum) / team:gpu_allocated:count > 0.5
+          for: 6h
+          labels:
+            severity: info
+          annotations:
+            summary: "Team {{ $labels.team }} used under half of its allocated GPUs for 6 hours"

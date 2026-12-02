@@ -1,0 +1,7 @@
+# Status: not run. Prepares every node; kubeadm init and join stay manual (they are the CKA skill).
+# Run: ansible-playbook -i labs/ansible/inventory.ini labs/ansible/site.yml
+- name: Prepare Kubernetes nodes
+  hosts: k8s
+  become: true
+  roles:
+    - role: k8s_node

@@ -1,0 +1,17 @@
+# Fixed: the migration is a PreSync hook, so it runs and must succeed before the Deployment is applied.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-migrate
+  namespace: shop
+  annotations:
+    argocd.argoproj.io/hook: PreSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: busybox:1.36.1
+          command: ["sh", "-c", "echo running schema migration"]

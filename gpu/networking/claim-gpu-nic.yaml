@@ -1,0 +1,38 @@
+# A training pod that gets one GPU and one RDMA NIC on the same PCIe root, so GPUDirect RDMA does not
+# cross the CPU interconnect. Needs real GPUs, NICs and the DRANET and GPU DRA drivers: paid, not kind.
+# Status: not run. The pcieRoot attribute name and device class names are from memory, not checked;
+# DRANET docs (snippets, sweep cycle 33) describe a CEL or matchAttribute constraint on the same PCIe root.
+apiVersion: resource.k8s.io/v1
+kind: ResourceClaimTemplate
+metadata:
+  name: gpu-plus-nic
+  namespace: gpu-networking
+spec:
+  spec:
+    devices:
+      requests:
+        - name: gpu
+          exactly:
+            deviceClassName: gpu.nvidia.com
+        - name: nic
+          exactly:
+            deviceClassName: dranet.net
+      constraints:
+        - requests: [gpu, nic]
+          matchAttribute: resource.kubernetes.io/pcieRoot
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: trainer-0
+  namespace: gpu-networking
+spec:
+  resourceClaims:
+    - name: devs
+      resourceClaimTemplateName: gpu-plus-nic
+  containers:
+    - name: train
+      image: nvcr.io/nvidia/pytorch:24.12-py3
+      command: ["sleep", "infinity"]
+      resources:
+        claims: [{name: devs}]
