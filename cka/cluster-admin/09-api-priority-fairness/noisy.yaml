@@ -1,0 +1,48 @@
+# The noisy client: a ServiceAccount that lists pods as fast as it can with curl.
+# Status: not run. Image tag and arm64 build not checked (add to docs/images.md).
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: noisy, namespace: cka-ca-09}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: list-pods, namespace: cka-ca-09}
+rules:
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: noisy-list-pods, namespace: cka-ca-09}
+subjects: [{kind: ServiceAccount, name: noisy, namespace: cka-ca-09}]
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: list-pods}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: noisy, namespace: cka-ca-09}
+spec:
+  replicas: 3
+  selector: {matchLabels: {app: noisy}}
+  template:
+    metadata: {labels: {app: noisy}}
+    spec:
+      serviceAccountName: noisy
+      containers:
+        - name: loop
+          image: curlimages/curl:8.11.1
+          command: ["sh", "-c"]
+          args:
+            - |
+              T=$(cat /var/run/secrets/kubernetes.io/serviceaccount/token)
+              CA=/var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+              while true; do
+                for i in 1 2 3 4 5 6 7 8; do
+                  curl -s -o /dev/null --cacert "$CA" -H "Authorization: Bearer $T" \
+                    https://kubernetes.default.svc/api/v1/namespaces/cka-ca-09/pods &
+                done
+                wait
+              done
+          resources:
+            requests: {cpu: 50m, memory: 32Mi}
+            limits: {cpu: 200m, memory: 64Mi}

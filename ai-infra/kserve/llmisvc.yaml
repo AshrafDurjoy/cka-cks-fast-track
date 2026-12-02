@@ -1,0 +1,30 @@
+# GPU path sketch: LLMInferenceService with direct KEDA scaling on the vLLM waiting-queue metric.
+# KServe v0.21 added spec.scaling.keda (PR 5839, release blog snippet, sweep cycle 38). Everything else
+# here (apiVersion, model and template fields, metric name) is from memory, NOT CHECKED: run
+# `kubectl explain llminferenceservice.spec` on a cluster with KServe 0.21 before using it.
+# Needs a paid GPU node. Status: not run.
+apiVersion: serving.kserve.io/v1alpha1
+kind: LLMInferenceService
+metadata:
+  name: small-llm
+  namespace: kserve-lab
+spec:
+  model:
+    uri: hf://Qwen/Qwen2.5-0.5B-Instruct
+    name: qwen-0.5b
+  replicas: 1
+  template:
+    containers:
+      - name: main
+        resources:
+          limits: {nvidia.com/gpu: "1", memory: 24Gi}
+  scaling:
+    keda:
+      minReplicaCount: 1
+      maxReplicaCount: 4
+      triggers:
+        - type: prometheus
+          metadata:
+            serverAddress: http://kps-kube-prometheus-stack-prometheus.monitoring:9090
+            query: sum(vllm:num_requests_waiting{namespace="kserve-lab"})
+            threshold: "5"

@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ${{ values.name }}
+  description: HTTP service created from the platform golden path
+  annotations:
+    argocd/app-name: ${{ values.name }}
+  tags: [golden-path]
+spec:
+  type: service
+  lifecycle: experimental
+  owner: ${{ values.team }}

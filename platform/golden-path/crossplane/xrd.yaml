@@ -1,0 +1,36 @@
+# Crossplane v2 platform API: a team asks for a TeamSpace, the platform makes the namespace, quota and
+# default-deny policy. Status: not run. v2 facts from docs snippets (sweep cycle 25), field names not checked.
+# Scope is Cluster on purpose: in v2 Namespaced is the default, but a namespaced XR can only compose
+# resources in its own namespace, so it cannot create the namespace itself.
+apiVersion: apiextensions.crossplane.io/v2
+kind: CompositeResourceDefinition
+metadata:
+  name: teamspaces.platform.ashrafdurjoy.dev
+spec:
+  scope: Cluster
+  group: platform.ashrafdurjoy.dev
+  names:
+    kind: TeamSpace
+    plural: teamspaces
+  versions:
+    - name: v1alpha1
+      served: true
+      referenceable: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [team, costCentre, cpu]
+              properties:
+                team:
+                  type: string
+                costCentre:
+                  type: string
+                cpu:
+                  type: string
+                  description: requests.cpu quota for the namespace, for example "4"
+                  x-kubernetes-validations:
+                    - rule: "self.matches('^[0-9]+$')"
+                      message: cpu must be a whole number of cores

@@ -1,0 +1,28 @@
+# Predictive model in RawDeployment mode (plain Deployment, no Knative) scaled by KEDA on CPU.
+# RawDeployment cannot scale from zero on HTTP requests (KServe 0.15 install docs snippet, sweep
+# cycle 38), so the floor is one replica. Annotation and field names from memory, not checked.
+# Status: not run. Model URI is KServe's public sklearn iris example (needs network on the M1).
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: iris-raw
+  namespace: kserve-lab
+  annotations:
+    serving.kserve.io/deploymentMode: RawDeployment
+    serving.kserve.io/autoscalerClass: keda
+spec:
+  predictor:
+    minReplicas: 1
+    maxReplicas: 3
+    autoScaling:
+      metrics:
+        - type: Resource
+          resource:
+            name: cpu
+            target: {type: Utilization, averageUtilization: 60}
+    model:
+      modelFormat: {name: sklearn}
+      storageUri: gs://kfserving-examples/models/sklearn/1.0/model
+      resources:
+        requests: {cpu: 100m, memory: 256Mi}
+        limits: {memory: 512Mi}

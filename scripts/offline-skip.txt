@@ -1,0 +1,7 @@
+# Integration scripts that cannot run without something this machine lacks. One per line: path|reason. Lines starting with # are comments.
+# Found on 2026-12-01 by running every integration.sh on the work Mac: the first failure message of each is quoted.
+gpu/binpack/tests/integration.sh|needs a kind cluster (kubectl could not reach the API server)
+gpu/dra/tests/integration.sh|needs the DRA example driver running (no ResourceSlices)
+labs/baremetal/tests/integration.sh|needs the three Lima VMs and kubectl context bm
+security/attestations/tests/integration.sh|needs IMAGE set to a signed image digest in a registry
+tools/go/jobapi/tests/integration.sh|needs a kind cluster (kubectl could not reach the API server)

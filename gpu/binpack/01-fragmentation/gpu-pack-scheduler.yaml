@@ -1,0 +1,80 @@
+# A second scheduler, gpu-pack, running beside the default one (Kubernetes docs pattern
+# "Configure Multiple Schedulers"). Status: not run. RBAC role names and image tag not checked.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: gpu-pack-scheduler
+  namespace: kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: gpu-pack-scheduler-as-kube-scheduler
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: "system:kube-scheduler"}
+subjects: [{kind: ServiceAccount, name: gpu-pack-scheduler, namespace: kube-system}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: gpu-pack-scheduler-as-volume-scheduler
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: "system:volume-scheduler"}
+subjects: [{kind: ServiceAccount, name: gpu-pack-scheduler, namespace: kube-system}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: gpu-pack-scheduler-auth-reader
+  namespace: kube-system
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: extension-apiserver-authentication-reader}
+subjects: [{kind: ServiceAccount, name: gpu-pack-scheduler, namespace: kube-system}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gpu-pack-scheduler
+  namespace: kube-system
+data:
+  config.yaml: |
+    apiVersion: kubescheduler.config.k8s.io/v1
+    kind: KubeSchedulerConfiguration
+    leaderElection:
+      leaderElect: true
+      resourceName: gpu-pack-scheduler
+      resourceNamespace: kube-system
+    profiles:
+      - schedulerName: gpu-pack
+        pluginConfig:
+          - name: NodeResourcesFit
+            args:
+              scoringStrategy:
+                type: MostAllocated
+                resources:
+                  - {name: nvidia.com/gpu, weight: 10}
+                  - {name: cpu, weight: 1}
+                  - {name: memory, weight: 1}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gpu-pack-scheduler
+  namespace: kube-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: gpu-pack-scheduler}
+  template:
+    metadata:
+      labels: {app: gpu-pack-scheduler}
+    spec:
+      serviceAccountName: gpu-pack-scheduler
+      containers:
+        - name: scheduler
+          image: registry.k8s.io/kube-scheduler:v1.37.0
+          command: ["kube-scheduler", "--config=/etc/gpu-pack/config.yaml", "-v=2"]
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+          volumeMounts:
+            - {name: config, mountPath: /etc/gpu-pack}
+      volumes:
+        - name: config
+          configMap: {name: gpu-pack-scheduler}

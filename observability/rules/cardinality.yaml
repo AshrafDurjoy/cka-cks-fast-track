@@ -1,0 +1,32 @@
+# Prometheus rules for the cardinality budget (B53). Loaded by observability/install.sh like the others.
+# Status: not run. Metric names are Prometheus built-ins from memory, not checked.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: cardinality-budget
+  namespace: monitoring
+  labels:
+    release: kps
+spec:
+  groups:
+    - name: cardinality
+      rules:
+        # Pre-aggregate the gateway counter without high-cardinality labels for dashboards.
+        - record: team:gateway_requests:rate5m
+          expr: sum by (team, code) (rate(gateway_requests_total[5m]))
+        - alert: SeriesGrowthFast
+          expr: (prometheus_tsdb_head_series - prometheus_tsdb_head_series offset 1h) / prometheus_tsdb_head_series offset 1h > 0.2
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: Head series grew over 20% in an hour
+            runbook: observability/otel/README.md (run tools/python/cardinality.py on the top metrics)
+        - alert: SeriesBudgetExceeded
+          expr: prometheus_tsdb_head_series > 1500000
+          for: 10m
+          labels:
+            severity: critical
+          annotations:
+            summary: Prometheus head series over the 1.5M budget
+            runbook: observability/otel/README.md

@@ -1,0 +1,17 @@
+# What NOT to do: a "sandbox" that is really a privileged pod with the node's filesystem and a
+# service account token. The checker must reject it (used by the unit tests and the lesson).
+apiVersion: v1
+kind: Pod
+metadata:
+  name: not-a-sandbox
+  namespace: agent-sandbox
+spec:
+  hostNetwork: true
+  containers:
+    - name: agent-code
+      image: python:3.12.8-slim
+      securityContext:
+        privileged: true
+  volumes:
+    - name: root
+      hostPath: {path: /}

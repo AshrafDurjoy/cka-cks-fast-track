@@ -1,0 +1,30 @@
+# Kueue arm: one queue with the whole fake fleet's GPUs as quota (16 nodes x 8 GPUs). Fields as in
+# ai-infra/kueue-tas (not checked). Status: not run.
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ResourceFlavor
+metadata:
+  name: kwok-gpu
+spec:
+  nodeLabels: {type: kwok}
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata:
+  name: bakeoff-cq
+spec:
+  namespaceSelector: {}
+  queueingStrategy: BestEffortFIFO
+  resourceGroups:
+    - coveredResources: [nvidia.com/gpu]
+      flavors:
+        - name: kwok-gpu
+          resources:
+            - {name: nvidia.com/gpu, nominalQuota: 128}
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: LocalQueue
+metadata:
+  name: bakeoff
+  namespace: bakeoff
+spec:
+  clusterQueue: bakeoff-cq

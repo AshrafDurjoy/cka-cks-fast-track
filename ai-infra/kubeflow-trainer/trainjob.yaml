@@ -1,0 +1,25 @@
+# Kubeflow Trainer v2 TrainJob on kind: 2 CPU PyTorch nodes with the torch-distributed runtime, plus a
+# dataset initializer step. CHECKED (Kubeflow Trainer getting-started page, opened sweep 64): the
+# torch-distributed runtime exists and a TrainJob sets the number of nodes and resources per node (SDK:
+# num_nodes, resources_per_node). NOT CHECKED: the apiVersion and YAML field names below
+# (runtimeRef, trainer.numNodes, trainer.resourcesPerNode, initializer.dataset). Run
+# `kubectl explain trainjob.spec` after installing. Status: not run.
+apiVersion: trainer.kubeflow.org/v1alpha1
+kind: TrainJob
+metadata:
+  name: ddp-cpu
+  namespace: trainer-lab
+  labels:
+    kueue.x-k8s.io/queue-name: trainer
+spec:
+  runtimeRef:
+    name: torch-distributed
+  initializer:
+    dataset:
+      storageUri: hf://datasets/ylecun/mnist
+  trainer:
+    numNodes: 2
+    command: ["torchrun", "/code/ddp_train.py", "--epochs", "1", "--backend", "gloo"]
+    resourcesPerNode:
+      requests: {cpu: "1", memory: 2Gi}
+      limits: {cpu: "1", memory: 2Gi}

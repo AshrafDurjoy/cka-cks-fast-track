@@ -1,0 +1,9 @@
+[package]
+name = "podcount"
+version = "0.1.0"
+edition = "2021"
+description = "Count pods by status and namespace from kubectl text output"
+license = "MIT"
+
+# No dependencies on purpose: builds and tests offline.
+[dependencies]

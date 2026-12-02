@@ -1,0 +1,46 @@
+# Admit an image only if CI signed it keylessly and attached an SPDX SBOM and SLSA provenance.
+# Status: not run. Field names from memory of Kyverno 1.x ClusterPolicy verifyImages (not checked);
+# newer Kyverno also offers ImageValidatingPolicy for the same job (sweep cycle 16, snippet).
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-attestations
+spec:
+  validationFailureAction: Enforce
+  webhookTimeoutSeconds: 30
+  rules:
+    - name: signed-sbom-provenance
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+              namespaces: [sec-att-01]
+      verifyImages:
+        - imageReferences: ["ghcr.io/ashrafdurjoy/*"]
+          mutateDigest: true
+          verifyDigest: true
+          attestors:
+            - entries:
+                - keyless:
+                    subject: "https://github.com/AshrafDurjoy/cka-cks-fast-track/.github/workflows/release.yml@refs/heads/main"
+                    issuer: "https://token.actions.githubusercontent.com"
+                    rekor:
+                      url: https://rekor.sigstore.dev
+          attestations:
+            - type: https://spdx.dev/Document
+              attestors:
+                - entries:
+                    - keyless:
+                        subject: "https://github.com/AshrafDurjoy/cka-cks-fast-track/.github/workflows/release.yml@refs/heads/main"
+                        issuer: "https://token.actions.githubusercontent.com"
+            - type: https://slsa.dev/provenance/v1
+              attestors:
+                - entries:
+                    - keyless:
+                        subject: "https://github.com/AshrafDurjoy/cka-cks-fast-track/.github/workflows/release.yml@refs/heads/main"
+                        issuer: "https://token.actions.githubusercontent.com"
+              conditions:
+                - all:
+                    - key: "{{ runDetails.builder.id }}"
+                      operator: Equals
+                      value: "https://github.com/AshrafDurjoy/cka-cks-fast-track/.github/workflows/release.yml"

@@ -12,6 +12,12 @@ Status: not run. Layout and rules: `docs/conventions.md`.
 | 06 | Helm: install, upgrade, roll back (local chart) | kind | 10 |
 | 07 | Kustomize: base and a prod overlay | kind | 10 |
 | 08 | CRDs and custom resources, what an operator adds | kind | 10 |
+| 09 | API Priority and Fairness: isolate a noisy client | kind | 15 |
+| 10 | Drain blocked by PodDisruptionBudgets: find and fix with pdb_check.py | kind | 10 |
+| 11 | Certificate watch: rank expiry from kubeadm and cert-manager with cert_watch.py | kubeadm | 11 |
+| 12 | etcd NOSPACE alarm: read the sizes and print the recovery order with etcd_space.py | kubeadm | 9 |
+| 13 | Upgrade preflight: removed APIs and the v1.37 static pod rule with preflight.py | kubeadm | 10 |
+| 14 | Kubelet eviction settings and allocatable memory with evict_cfg.py | none (kind or kubeadm for the optional node check) | 6 |
 
 `etcd-backup-restore.md` is the older command note for scenario 01.
 

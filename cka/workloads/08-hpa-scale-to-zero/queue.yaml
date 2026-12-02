@@ -1,0 +1,58 @@
+# A fake queue that reports its depth as a Prometheus gauge, and a worker that would drain it.
+# Set the depth with: kubectl -n cka-wl-08 set env deploy/queue DEPTH=12
+# Status: not run.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: queue
+  labels: {app: queue}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: queue}}
+  template:
+    metadata:
+      labels: {app: queue}
+      annotations: {prometheus.io/scrape: "true", prometheus.io/port: "9100"}
+    spec:
+      containers:
+        - name: queue
+          image: busybox:1.36.1
+          env: [{name: DEPTH, value: "0"}]
+          command: ["sh", "-c"]
+          args:
+            - |
+              mkdir -p /www
+              while true; do
+                printf '# TYPE queue_depth gauge\nqueue_depth{queue="jobs"} %s\n' "$DEPTH" > /www/metrics
+                sleep 5
+              done &
+              httpd -f -p 9100 -h /www
+          ports: [{containerPort: 9100, name: metrics}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: queue
+  labels: {app: queue}
+spec:
+  selector: {app: queue}
+  ports: [{name: metrics, port: 9100}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+  labels: {app: worker}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: worker}}
+  template:
+    metadata:
+      labels: {app: worker}
+    spec:
+      containers:
+        - name: worker
+          image: busybox:1.36.1
+          command: ["sh", "-c", "while true; do echo working; sleep 10; done"]
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}

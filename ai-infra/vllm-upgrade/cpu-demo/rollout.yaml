@@ -1,0 +1,84 @@
+# kind drill: the stand-in server as a Rollout with stable and canary Services and a Job analysis that
+# runs probe.py against the canary. server.py and probe.py come from ConfigMap vllm-demo-code
+# (tests/e2e.sh creates it). Status: not run.
+apiVersion: v1
+kind: Service
+metadata: {name: vllm-demo-stable, namespace: vllm-upgrade}
+spec:
+  selector: {app: vllm-demo}
+  ports: [{port: 8000, targetPort: 8000}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: vllm-demo-canary, namespace: vllm-upgrade}
+spec:
+  selector: {app: vllm-demo}
+  ports: [{port: 8000, targetPort: 8000}]
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata: {name: vllm-demo, namespace: vllm-upgrade}
+spec:
+  replicas: 4
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels: {app: vllm-demo}
+  template:
+    metadata:
+      labels: {app: vllm-demo}
+    spec:
+      containers:
+        - name: server
+          image: python:3.12.8-slim
+          command: ["python3", "/code/server.py"]
+          env:
+            - {name: VERSION, value: "v1"}
+            - {name: DELAY_MS, value: "20"}
+          ports: [{containerPort: 8000}]
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 128Mi}
+          volumeMounts: [{name: code, mountPath: /code}]
+      volumes:
+        - name: code
+          configMap: {name: vllm-demo-code}
+  strategy:
+    canary:
+      canaryService: vllm-demo-canary
+      stableService: vllm-demo-stable
+      steps:
+        - setWeight: 25
+        - analysis: {templates: [{templateName: canary-probe}]}
+        - setWeight: 50
+        - analysis: {templates: [{templateName: canary-probe}]}
+        - setWeight: 100
+---
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata: {name: canary-probe, namespace: vllm-upgrade}
+spec:
+  metrics:
+    - name: canary-p95
+      count: 1
+      failureLimit: 0
+      provider:
+        job:
+          spec:
+            backoffLimit: 0
+            template:
+              spec:
+                restartPolicy: Never
+                containers:
+                  - name: probe
+                    image: python:3.12.8-slim
+                    command: ["python3", "/code/probe.py"]
+                    env:
+                      - {name: URL, value: "http://vllm-demo-canary:8000"}
+                      - {name: N, value: "40"}
+                      - {name: MAX_P95_MS, value: "300"}
+                    volumeMounts: [{name: code, mountPath: /code}]
+                volumes:
+                  - name: code
+                    configMap: {name: vllm-demo-code}

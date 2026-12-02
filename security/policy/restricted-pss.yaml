@@ -1,0 +1,22 @@
+# Pod Security "restricted" enforced by Kyverno, so exceptions can be scoped and reported. Status: not run.
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: restricted-pss
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: restricted
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+      exclude:
+        any:
+          - resources:
+              namespaces: [kube-system, kyverno]
+      validate:
+        podSecurity:
+          level: restricted
+          version: latest

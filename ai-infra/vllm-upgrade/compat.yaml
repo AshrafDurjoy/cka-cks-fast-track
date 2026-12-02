@@ -1,0 +1,24 @@
+# Teaching compatibility table for serving engine upgrades. Status: not run.
+# CHECKED (NVIDIA CUDA Compatibility guide, opened sweep cycle 47): minor version compatibility since
+# CUDA 11 lets an app built within one major family run on a new-enough driver with some feature limits;
+# forward compatibility uses the cuda-compat-<major>-<minor> package to run a newer toolkit on an older
+# base driver across major families, subject to platform and GPU support.
+# NOT CHECKED: every number and GPU list below. Replace with the NVIDIA tables before real use.
+engines:
+  vllm-0.6.4: {cuda: "12.4"}
+  vllm-0.33.0: {cuda: "13.0"}   # sweep cycle 30: 0.33 wheels and images are CUDA 13.0 only
+# Driver major version that runs a toolkit with full features.
+full_driver:
+  "12.4": 550
+  "13.0": 580
+# Lowest driver major for minor version compatibility within a CUDA major family.
+minor_compat_driver:
+  "12": 525
+  "13": 580
+# GPU generations where the forward compatibility package is supported (data centre parts).
+forward_compat_gpus: [ampere, hopper, blackwell]
+# Lowest CUDA version that knows each GPU generation.
+gpu_min_cuda:
+  ampere: "11.0"
+  hopper: "11.8"
+  blackwell: "12.8"

@@ -1,0 +1,57 @@
+# Two identities, least privilege each. Status: not run.
+# The agent (DaemonSet, one per GPU node) may only write node status. The remediator (one Deployment)
+# may cordon and evict; it may not delete nodes or pods directly.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: fleet-health
+  labels:
+    pod-security.kubernetes.io/enforce: privileged  # the agent reads the host kernel log
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: gpu-health-agent, namespace: fleet-health}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: gpu-remediator, namespace: fleet-health}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: gpu-health-agent}
+rules:
+  - apiGroups: [""]
+    resources: [nodes/status]
+    verbs: [patch]
+  - apiGroups: [""]
+    resources: [nodes]
+    verbs: [get]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: {name: gpu-remediator}
+rules:
+  - apiGroups: [""]
+    resources: [nodes]
+    verbs: [get, list, patch]  # cordon is a patch of spec.unschedulable
+  - apiGroups: [""]
+    resources: [pods]
+    verbs: [get, list]
+  - apiGroups: [""]
+    resources: [pods/eviction]
+    verbs: [create]  # drain evicts, so PodDisruptionBudgets are respected
+  - apiGroups: [apps]
+    resources: [daemonsets]
+    verbs: [get, list]  # drain --ignore-daemonsets looks these up
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: gpu-health-agent}
+subjects: [{kind: ServiceAccount, name: gpu-health-agent, namespace: fleet-health}]
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: gpu-health-agent}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: {name: gpu-remediator}
+subjects: [{kind: ServiceAccount, name: gpu-remediator, namespace: fleet-health}]
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: gpu-remediator}

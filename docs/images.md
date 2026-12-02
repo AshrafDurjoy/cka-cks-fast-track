@@ -9,6 +9,7 @@ Regenerate the list: `tools/check-arm64.sh --list`.
 | aquasec/kube-bench:v0.15.6 | cks/cluster-setup 03, 04 | not checked | |
 | busybox:1.36.1 | most CKA scenarios, kueue job | not checked | Multi-arch on Docker Hub |
 | curlimages/curl:8.11.1 | cka/networking | not checked | |
+| registry.k8s.io/pause:3.10 | ai-infra/predictive-scaling (warm pool) | not checked | Multi-arch expected, not checked |
 | gcr.io/distroless/static-debian12:nonroot | cks/supply-chain | not checked | Tag moves: pin by digest in the lesson |
 | ghcr.io/ggml-org/llama.cpp:server-b6000 | ai-infra/llamacpp | not checked | Confirm the CPU server tag has arm64 |
 | golang:1.24.4 | cks/supply-chain | not checked | |
@@ -26,7 +27,10 @@ Regenerate the list: `tools/check-arm64.sh --list`.
 | localstack/localstack:4.0.3 | ai-infra/training | not checked | Tag and arm64 build not checked |
 | python:3.12.8-slim | ai-infra/training | not checked | Official image, multi-arch expected |
 | rayproject/ray:2.40.0-aarch64 | ai-infra/ray | not checked | aarch64 tag naming not checked |
+| ghcr.io/mlflow/mlflow:v2.19.0 | ai-infra/mlops | not checked | Tag and arm64 build not checked |
 | vllm/vllm-openai:v0.6.4 | gpu/session-1 | not checked | Runs on a paid amd64 GPU node, not the M1 |
+| otel/opentelemetry-collector-contrib:0.115.1 | observability/otel | not checked | Tag and arm64 build not checked |
+| ghcr.io/k8snetworkplumbingwg/multus-cni:v4.1.4-thick | gpu/networking (via the pinned daemonset manifest) | not checked | Tag and arm64 build not checked |
 
 ## What to do with a "no"
 

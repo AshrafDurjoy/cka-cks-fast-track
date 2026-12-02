@@ -1,0 +1,14 @@
+# A quota that fits the two workers but not the workers plus the dataset initializer. Without gang
+# admission, workers start first, hold the quota, and wait for data that the initializer can never fetch:
+# the deadlock in the Kubeflow Trainer v2.4 blog (sweep 63). Status: not run.
+apiVersion: v1
+kind: Namespace
+metadata: {name: trainer-lab}
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata: {name: lab, namespace: trainer-lab}
+spec:
+  hard:
+    requests.cpu: "2"
+    requests.memory: 5Gi

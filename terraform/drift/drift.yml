@@ -1,0 +1,48 @@
+# TEMPLATE, not active: copy to .github/workflows/drift.yml in the repo that owns the Terraform code. Status: not run.
+# Runs a read-only plan on a schedule, turns it into a drift report, and opens an issue when the report exits 1 (drift)
+# or 2 (dangerous change). The plan exit code is not used on purpose: a refresh-only plan was reported to exit 2 even with
+# no changes (hashicorp/terraform issue 36403, search snippet), so the JSON report decides.
+name: terraform-drift
+on:
+  schedule:
+    - cron: "17 5 * * 1-5"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  issues: write
+  id-token: write   # cloud login by OIDC, no stored keys
+concurrency:
+  group: terraform-drift
+  cancel-in-progress: false
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Every third-party action below: pin to a commit SHA before use (see security/dependencies).
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+      # Cloud login by OIDC goes here (for example aws-actions/configure-aws-credentials with role-to-assume). No keys.
+      - name: Plan (read only)
+        run: |
+          terraform init -input=false
+          terraform plan -input=false -lock=false -out=tfplan
+          terraform show -json tfplan > plan.json
+      - name: Report
+        id: report
+        run: |
+          set +e
+          python3 terraform/drift/drift_report.py < plan.json > report.txt
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          cat report.txt
+          exit 0
+      - name: Open an issue on drift or danger
+        if: steps.report.outputs.code == '1' || steps.report.outputs.code == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Terraform drift detected (exit ${{ steps.report.outputs.code }})" \
+            --label drift --body-file report.txt

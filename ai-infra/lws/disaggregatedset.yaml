@@ -1,0 +1,36 @@
+# DisaggregatedSet sketch: prefill and decode as separate roles that scale and roll out on their own.
+# CHECKED (LWS v1.0.0 docs, opened sweep 55): DisaggregatedSet builds on LWS for disaggregated
+# deployments with roles, slices, placement policy, independent role autoscaling and revision gating
+# with llm-d. NOT CHECKED: every field below. Read the DisaggregatedSet API reference before applying.
+# Placeholder containers only. Status: not run.
+apiVersion: disaggregatedset.x-k8s.io/v1
+kind: DisaggregatedSet
+metadata:
+  name: demo-pd
+  namespace: lws-lab
+spec:
+  roles:
+    - name: prefill
+      replicas: 2
+      template:
+        leaderWorkerTemplate:
+          size: 1
+          workerTemplate:
+            spec:
+              containers:
+                - name: prefill
+                  image: busybox:1.36.1
+                  command: ["sleep", "3600"]
+                  resources: {requests: {cpu: 50m, memory: 32Mi}, limits: {memory: 64Mi}}
+    - name: decode
+      replicas: 3
+      template:
+        leaderWorkerTemplate:
+          size: 1
+          workerTemplate:
+            spec:
+              containers:
+                - name: decode
+                  image: busybox:1.36.1
+                  command: ["sleep", "3600"]
+                  resources: {requests: {cpu: 50m, memory: 32Mi}, limits: {memory: 64Mi}}

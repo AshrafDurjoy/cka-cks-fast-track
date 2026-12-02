@@ -1,0 +1,16 @@
+# prometheus-adapter values: serve queue_depth as an external metric. Status: not run.
+# Install (chart version not checked; Prometheus from observability/install.sh):
+#   helm upgrade --install prometheus-adapter prometheus-community/prometheus-adapter -n monitoring \
+#     -f cka/workloads/08-hpa-scale-to-zero/adapter-values.yaml
+prometheus:
+  url: http://kps-kube-prometheus-stack-prometheus.monitoring.svc
+  port: 9090
+rules:
+  default: false
+  external:
+    - seriesQuery: 'queue_depth{queue!=""}'
+      resources:
+        namespaced: false
+      name:
+        as: queue_depth
+      metricsQuery: 'max(queue_depth{<<.LabelMatchers>>})'

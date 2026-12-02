@@ -1,0 +1,31 @@
+# Kueue queues for the Trainer lab. The ClusterQueue matches the namespace quota (2 CPU, 5Gi), so a job
+# that needs more than that as a whole (workers plus initializer) is held as one unit instead of
+# starting half-way and deadlocking. Raise cpu to 3 and memory to 7Gi to let it run.
+# Kueue TrainJob integration from the Trainer job-scheduling guide list (sweep 64); fields as in
+# ai-infra/kueue-tas, not checked. Status: not run.
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ResourceFlavor
+metadata:
+  name: trainer-flavor
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: ClusterQueue
+metadata:
+  name: trainer-cq
+spec:
+  namespaceSelector: {}
+  resourceGroups:
+    - coveredResources: [cpu, memory]
+      flavors:
+        - name: trainer-flavor
+          resources:
+            - {name: cpu, nominalQuota: 2}
+            - {name: memory, nominalQuota: 5Gi}
+---
+apiVersion: kueue.x-k8s.io/v1beta2
+kind: LocalQueue
+metadata:
+  name: trainer
+  namespace: trainer-lab
+spec:
+  clusterQueue: trainer-cq

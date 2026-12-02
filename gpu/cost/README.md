@@ -53,3 +53,11 @@ This is cost allocation tags and showback, one layer down: the account bill says
 ## Sources
 
 - `NVIDIA/dcgm-exporter` docs, kube-state-metrics metric docs (`docs/enterprise-patterns.md`): not opened this cycle, not checked.
+
+## Buying mix: how many GPUs to commit to (B63)
+
+Free on M1: yes (Python only). Run `python3 gpu/cost/commit.py gpu/cost/fake-demand.json --committed 1.5 --on-demand 4.0 --spot 1.2 --spot-share 0.3 --memo /tmp/memo.md`. It prints the break-even utilisation, the cheapest commitment for the hourly demand, and the regret if on-demand prices fall; `--memo` fills `capacity-memo.md`. Size to the used series from `usage_to_demand.py` (fed by the B60 idle export), not to allocation. Design walk-through: `design/22-gpu-buying.md`. Tests and the six-level map: `commit-acceptance.md`.
+
+Cloud Foundation tie-back: Savings Plans and Reserved Instances in a landing zone follow the same rule: commit to the steady baseline you actually use, cover peaks on demand, and review before renewal.
+
+Sources for this section: GKE flex-start (snippet, sweep 52), State of FinOps 2026 and the cost-per-million-tokens formula (snippets, sweep 54); prices are assumptions, not checked.
