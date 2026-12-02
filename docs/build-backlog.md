@@ -212,3 +212,4 @@ Order follows the 30-day plan: what is needed earliest comes first.
 | B100 | ResourceQuota and LimitRange compliance checker | cka/cluster-admin/16-quota-compliance | written |
 | B101 | NetworkPolicy analyzer: default deny, DNS egress, isolation | security/networkpolicy | written |
 | B102 | HPA scaling lag analyzer: estimates lag, cold start, recommendations | ai-infra/hpa-analyzer | written |
+| B103 | Pod Pending analyzer: resources, selectors, taints, PVC | cka/troubleshooting/16-pending-pod | written |
